@@ -357,6 +357,82 @@
     box.hidden = false;
   }
 
+  // Find Your Fragrance quiz: one question at a time, then the closest match.
+  // Keep the sticky page menu just below the sticky site header.
+  function headerHeight() {
+    var h = $('.site-header');
+    if (h) document.documentElement.style.setProperty('--hh', h.offsetHeight + 'px');
+  }
+
+  function quiz() {
+    var form = $('[data-quiz]'), box = $('[data-quiz-result]'), dataEl = $('#quiz-data');
+    if (!form || !box || !dataEl) return;
+    var data = JSON.parse(dataEl.textContent);
+    var steps = $$('.quiz-step', form), bars = $$('.quiz-progress span', form);
+    var back = $('[data-quiz-back]', form), next = $('[data-quiz-next]', form), err = $('[data-quiz-error]', form);
+    var at = 0;
+    function picked(step) { return $$('input:checked', step).map(function (i) { return i.value; }); }
+    function show(i) {
+      at = i;
+      steps.forEach(function (s, n) { s.hidden = n !== i; });
+      bars.forEach(function (b, n) { b.classList.toggle('on', n <= i); });
+      back.hidden = i === 0;
+      next.textContent = i === steps.length - 1 ? 'See my match' : 'Next';
+      err.textContent = '';
+    }
+    function answers() {
+      var a = {};
+      steps.forEach(function (s) { var inp = $('input', s); a[inp.name] = picked(s); });
+      return a;
+    }
+    function score(sc, a) {
+      var p = sc.profile || {}, pts = 0, why = [];
+      (a.families || []).forEach(function (f) { if ((p.families || []).indexOf(f) >= 0) { pts += 3; why.push(f); } });
+      [['mood', 'moods', 2], ['occasion', 'occasions', 2], ['season', 'seasons', 1]].forEach(function (k) {
+        var v = (a[k[0]] || [])[0];
+        if (v && (p[k[1]] || []).indexOf(v) >= 0) { pts += k[2]; why.push(v); }
+      });
+      var want = +((a.strength || [])[0] || 0);
+      if (want) pts += Math.max(0, 2 - Math.abs(want - (+p.strength || 2)));
+      return { s: sc, pts: pts, why: why };
+    }
+    function result() {
+      var a = answers();
+      var ranked = data.scents.map(function (sc, i) { var r = score(sc, a); r.i = i; return r; })
+        .sort(function (x, y) { return y.pts - x.pts || x.i - y.i; });
+      var top = ranked[0], more = ranked.slice(1, 3);
+      var why = top.why.map(function (k) { return data.labels[k]; }).filter(Boolean);
+      var pic = function (sc, cls) { var u = safeUrl(sc.image); return u ? '<img class="' + cls + '" src="' + esc(u) + '" alt="' + esc(sc.name) + '" width="800" height="800">' : ''; };
+      box.innerHTML = '<div class="quiz-match">' + pic(top.s, 'quiz-match-img') +
+        '<div class="quiz-match-copy"><p class="eyebrow">Your Glorivé match</p><h2 class="script">' + esc(top.s.name) + '</h2><p class="lede">' + esc(top.s.tagline) + '</p>' +
+        (why.length ? '<p class="eyebrow quiz-why-label">Why it suits you</p><ul class="quiz-tags">' + why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '') +
+        '<p class="quiz-tip">Begin with the body oil on damp skin, then layer the body mist for a scent that stays with you all day.</p>' +
+        '<div class="row"><a class="btn" href="/fragrances/' + esc(top.s.slug) + '/">Shop ' + esc(top.s.name) + '</a>' +
+        (top.s.oil ? '<a class="btn ghost" href="/products/' + esc(top.s.oil) + '/">View the body oil</a>' : '') + '</div></div></div>' +
+        '<div class="quiz-more"><p class="eyebrow">You may also love</p><div class="quiz-more-row">' + more.map(function (r) {
+          return '<a class="quiz-more-card" href="/fragrances/' + esc(r.s.slug) + '/">' + pic(r.s, '') + '<span class="script">' + esc(r.s.name) + '</span><span>' + esc(r.s.tagline) + '</span></a>';
+        }).join('') + '</div></div><p class="center"><button class="btn ghost" type="button" data-quiz-restart>Retake the quiz</button></p>';
+      form.hidden = true; box.hidden = false; box.focus({ preventScroll: true });
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    next.addEventListener('click', function () {
+      if (!picked(steps[at]).length) { err.textContent = 'Please choose an answer to continue.'; return; }
+      if (at < steps.length - 1) { show(at + 1); keepInView(); } else result();
+    });
+    back.addEventListener('click', function () { if (at > 0) { show(at - 1); keepInView(); } });
+    function keepInView() {
+      var hh = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hh'), 10) || 0;
+      if (form.getBoundingClientRect().top < hh + 50) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    box.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-quiz-restart]')) return;
+      form.reset(); box.hidden = true; form.hidden = false; show(0);
+      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    form.addEventListener('change', function () { err.textContent = ''; });
+    show(0);
+  }
+
   function orderPage() {
     var title = $('[data-order-title]');
     if (!title) return;
@@ -394,6 +470,8 @@
     if (t.closest('[data-menu-open]')) { setMenu(true); return; }
     if (t.closest('[data-menu-close]')) { setMenu(false); return; }
     var co = t.closest('[data-checkout]'); if (co) { checkout(co); return; }
+    var fs = t.closest('[data-finder-step]');
+    if (fs) { var tr = $('[data-finder]'); if (tr) tr.scrollBy({ left: (+fs.getAttribute('data-finder-step')) * tr.clientWidth * 0.8, behavior: 'smooth' }); return; }
     var line = t.closest('[data-line]');
     if (line) {
       var sku = line.getAttribute('data-line');
@@ -419,5 +497,8 @@
   pdp();
   forms();
   orderPage();
+  headerHeight();
+  window.addEventListener('resize', headerHeight);
+  quiz();
   if (/[?&]canceled=1/.test(location.search)) toast('Checkout was canceled. Your bag is saved.');
 })();

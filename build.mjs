@@ -49,7 +49,11 @@ function placeholder(p) {
   const art = FORMAT_ART[p.format] || FORMAT_ART['Body Oil'];
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><rect width="240" height="240" fill="#f6f0e6"/><circle cx="120" cy="132" r="78" fill="#efe5d5"/><g fill="none" stroke="#b8975a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${art}</g><text x="120" y="226" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="3" fill="#8a6a35">${esc((p.scent || p.name).toUpperCase())}</text></svg>`;
 }
-const productImages = p => (p.images && p.images.length ? p.images : [`/assets/ph/${p.slug}.svg`]);
+const RENDERS = path.join(root, 'assets/renders');
+const render = slug => (fs.existsSync(path.join(RENDERS, slug + '.webp')) ? `/assets/renders/${slug}.webp` : '');
+const productImages = p => (p.images && p.images.length ? p.images : [render(p.slug) || `/assets/ph/${p.slug}.svg`]);
+const isImg = u => isPhoto(u) || /^\/assets\/renders\//.test(u || '');
+const scentImage = s => s.image || render(`${s.slug}-body-oil`) || '';
 
 function priceHtml(p) {
   const prices = p.variants.map(v => v.price);
@@ -67,9 +71,9 @@ const navCollections = collections.filter(c => c.kind === 'scents' || P.some(p =
 
 function header(current) {
   const nav = [['/shop/', 'Shop All'], ...navCollections.filter(c => c.kind !== 'scents').slice(0, 5).map(c => [`/collections/${c.slug}/`, c.name.replace(' & Bundles', '')]),
-    ...navCollections.filter(c => c.kind === 'scents').map(c => [`/collections/${c.slug}/`, 'Fragrances']), ['/about/', 'Our Story']];
+    ...(scents.length ? [['/find-your-fragrance/', 'Find Your Scent']] : []), ['/about/', 'Our Story']];
   const li = nav.map(([h, l]) => `<li><a href="${h}"${current === h ? ' aria-current="page"' : ''}>${esc(l)}</a></li>`).join('');
-  const drawer = `<ul><li><a href="/shop/">Shop All</a></li>${navCollections.map(c => `<li class="sub"><a href="/collections/${c.slug}/">${esc(c.name)}</a></li>`).join('')}<li><a href="/about/">Our Story</a></li><li><a href="/contact/">Contact</a></li><li><a href="/order-status/">Order Status</a></li></ul>`;
+  const drawer = `<ul><li><a href="/shop/">Shop All</a></li>${scents.length ? '<li><a href="/find-your-fragrance/">Find Your Scent</a></li>' : ''}${navCollections.map(c => `<li class="sub"><a href="/collections/${c.slug}/">${esc(c.name)}</a></li>`).join('')}<li><a href="/about/">Our Story</a></li><li><a href="/contact/">Contact</a></li><li><a href="/order-status/">Order Status</a></li></ul>`;
   return `<a class="skip" href="#main">Skip to content</a>
 ${T.announcement ? `<div class="announce">${esc(T.announcement)}</div>` : ''}
 <header class="site-header">
@@ -125,7 +129,7 @@ function bagDrawer() {
 function page({ url, title, description, body, image, jsonld = [], noindex = false, current, data }) {
   const fullTitle = title ? `${title} | ${STORE}` : `${STORE} | ${T.heroTitle || 'Luxury handmade body care'}`;
   const desc = truncate(description || T.introText || T.heroText || '', 158);
-  const ogImage = image && isPhoto(image) ? sized(image, 1200) : abs('/assets/img/glorive-logo-640.png');
+  const ogImage = image && isPhoto(image) ? sized(image, 1200) : image && /^\/assets\//.test(image) ? abs(image) : abs('/assets/img/glorive-logo-640.png');
   const csp = [
     "default-src 'self'", "script-src 'self'", "style-src 'self'", "font-src 'self'",
     "img-src 'self' data: https://lh3.googleusercontent.com https://*.googleusercontent.com",
@@ -149,13 +153,13 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:image" content="${esc(ogImage)}">
 <meta property="og:type" content="${url.startsWith('/products/') ? 'product' : 'website'}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fcf9f4">
+<meta name="theme-color" content="#ffffff">
 <meta name="glorive-api" content="${esc(API)}">
 <meta name="glorive-ship" content="${esc(JSON.stringify({ flat: S.shipFlat || 0, freeOver: S.shipFreeOver || 0 }))}">
 <link rel="icon" href="/assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/store.css?v=${BUILD}">
 <script src="/assets/js/store.js?v=${BUILD}" defer></script>
 ${jsonld.map(ld).join('\n')}
@@ -178,7 +182,7 @@ function card(p, { sizes = '(min-width:1100px) 25vw, (min-width:760px) 33vw, 50v
   const first = p.variants.find(v => v.available > 0) || p.variants[0];
   const out = !inStock(p);
   const badge = out ? '<span class="badge out">Sold out</span>' : p.newArrival ? '<span class="badge">New</span>' : p.bestSeller ? '<span class="badge">Best seller</span>' : '';
-  const media = isPhoto(ims[0])
+  const media = isImg(ims[0])
     ? img(ims[0], `${p.name}`, { sizes, cls: 'photo', widths: [400, 800, 1200] }) + (ims[1] ? img(ims[1], '', { sizes, cls: 'photo alt', widths: [400, 800, 1200] }) : '')
     : `<img src="${esc(ims[0])}" alt="${esc(p.name)}" width="240" height="240" loading="lazy">`;
   const sizesHtml = p.variants.length > 1 ? `<fieldset class="sizes"><legend class="sr-only">Size for ${esc(p.name)}</legend>${p.variants.map(v => `<label><input type="radio" name="size-${esc(p.id)}" value="${esc(v.sku)}" data-sku="${esc(v.sku)}"${v.sku === first.sku ? ' checked' : ''}${v.available > 0 ? '' : ' disabled'}><span>${esc(v.label)}</span></label>`).join('')}</fieldset>` : '';
@@ -186,7 +190,7 @@ function card(p, { sizes = '(min-width:1100px) 25vw, (min-width:760px) 33vw, 50v
   <a class="card-media" href="/products/${p.slug}/">${badge}${media}</a>
   <div class="card-body">
     ${p.scent ? `<span class="card-scent">${esc(p.scent)}</span>` : ''}
-    <h3 class="card-title"><a href="/products/${p.slug}/">${esc(p.name)}</a></h3>
+    <h3 class="card-title"><a href="/products/${p.slug}/" aria-label="${esc(p.name)}">${esc(p.scent ? p.format || p.name : p.name)}</a></h3>
     <p class="card-short">${esc(p.shortDescription)}</p>
     <div class="card-price">${priceHtml(p)}</div>
     <div class="card-actions">${sizesHtml}<button class="btn ghost block" type="button" data-add="${esc(first.sku)}" data-card-add${out ? ' disabled' : ''}>${out ? 'Sold out' : 'Add to bag'}</button></div>
@@ -209,14 +213,32 @@ function skuData(list) {
 function section(title, list, { eyebrow = '', link = '', cls = '' } = {}) {
   if (!list.length) return '';
   return `<section class="section ${cls}"><div class="wrap">
-  <div class="section-head"><div>${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ''}<h2>${esc(title)}</h2></div>${link ? `<a class="link" href="${link}">View all</a>` : ''}</div>
+  <div class="section-title">${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ''}<h2>${esc(title)}</h2></div>
   ${grid(list)}
+  ${link ? `<p class="center more"><a class="btn ghost" href="${link}">View all</a></p>` : ''}
 </div></section>`;
 }
 
 function collectionTile(c) {
-  const media = c.image ? img(c.image, '', { sizes: '(min-width:900px) 25vw, 50vw', widths: [400, 800, 1200] }) : `<img class="tile-mark" src="/assets/img/glorive-logo-160.png" alt="" width="160" height="172" loading="lazy">`;
-  return `<a class="tile${c.image ? '' : ' plain'}" href="/collections/${c.slug}/">${media}<span class="tile-label"><strong>${esc(c.name)}</strong><span>Discover</span></span></a>`;
+  const first = P.find(p => p.collections.includes(c.slug));
+  const pic = c.image || (first ? productImages(first)[0] : '');
+  const media = isImg(pic) ? img(pic, '', { sizes: '(min-width:900px) 25vw, 50vw', widths: [400, 800, 1200] }) : `<img class="tile-mark" src="/assets/img/glorive-logo-160.png" alt="" width="160" height="172" loading="lazy">`;
+  return `<a class="tile${isImg(pic) ? '' : ' plain'}" href="/collections/${c.slug}/">${media}<span class="tile-label"><strong>${esc(c.name)}</strong><span>Discover</span></span></a>`;
+}
+
+function finderCard(s) {
+  const pic = scentImage(s);
+  const notes = [s.notes.top, s.notes.heart, s.notes.base].filter(Boolean).join(' · ');
+  return `<a class="finder-card" href="/fragrances/${s.slug}/">${pic ? img(pic, `${s.name} by ${STORE}`, { sizes: '(min-width:1100px) 22vw, (min-width:700px) 30vw, 72vw', widths: [400, 800], w: 800, h: 800 }) : ''}
+  <span class="finder-body"><span class="script">${esc(s.name)}</span><span class="finder-tag">${esc(s.tagline)}</span>${notes ? `<span class="finder-notes">${esc(notes)}</span>` : ''}<span class="link">Discover</span></span></a>`;
+}
+
+function finder(title, text) {
+  if (!scents.length) return '';
+  return `<section class="section finder" id="find-your-scent"><div class="section-title wrap"><p class="eyebrow">Nine signature fragrances</p><h2>${esc(title)}</h2><p>${esc(text)}</p></div>
+  <div class="finder-track" data-finder tabindex="0" aria-label="Fragrances">${scents.map(finderCard).join('')}</div>
+  <div class="finder-nav"><button type="button" data-finder-step="-1" aria-label="Previous fragrances">←</button><button type="button" data-finder-step="1" aria-label="Next fragrances">→</button></div>
+  <p class="center finder-cta"><a class="btn" href="/find-your-fragrance/#quiz">Take the fragrance quiz</a></p></section>`;
 }
 
 // ------------------------------------------------------------------ pages
@@ -235,32 +257,24 @@ const orgLd = { '@context': 'https://schema.org', '@type': 'Organization', name:
   const fresh = (P.some(p => p.newArrival) ? P.filter(p => p.newArrival) : newest).slice(0, 4);
   const seasonal = collections.find(c => c.slug === T.seasonalCollection);
   const seasonalProducts = seasonal ? P.filter(p => p.collections.includes(seasonal.slug)) : [];
-  const heroImg = T.heroImage;
-  const hero = heroImg
-    ? `<section class="hero has-media"><picture class="hero-media">${T.heroImageMobile ? `<source media="(max-width: 799px)" srcset="${esc(sized(T.heroImageMobile, 800))} 800w, ${esc(sized(T.heroImageMobile, 1200))} 1200w" sizes="100vw">` : ''}${img(heroImg, T.heroTitle || STORE, { eager: true, widths: [800, 1600, 2400], w: 1600, h: 900 })}</picture>
-  <div class="hero-copy">${T.heroEyebrow ? `<p class="eyebrow">${esc(T.heroEyebrow)}</p>` : ''}<h1>${esc(T.heroTitle)}</h1><p>${esc(T.heroText)}</p><a class="btn light" href="/shop/">${esc(T.heroButton || 'Shop now')}</a></div></section>`
-    : `<section class="hero"><div class="wrap hero-plain">
-  <div class="hero-copy">${T.heroEyebrow ? `<p class="eyebrow">${esc(T.heroEyebrow)}</p>` : ''}<h1>${esc(T.heroTitle)}</h1><p class="lede">${esc(T.heroText)}</p><a class="btn" href="/shop/">${esc(T.heroButton || 'Shop now')}</a></div>
-  <div class="hero-emblem"><picture><source type="image/webp" srcset="/assets/img/glorive-logo-320.webp 320w, /assets/img/glorive-logo-640.webp 640w" sizes="(min-width:800px) 260px, 50vw"><img src="/assets/img/glorive-logo-320.png" alt="${esc(STORE)} logo" width="320" height="344" fetchpriority="high"></picture></div>
-</div></section>`;
+  const heroImg = T.heroImage || render('hero');
+  const heroMobile = T.heroImage ? T.heroImageMobile : render('hero-mobile');
+  const seasonalImg = T.seasonalImage || (seasonalProducts[0] ? productImages(seasonalProducts[0])[0] : '');
+  const philosophyImg = T.philosophyImage || render('hero-mobile');
+  const editorial = (image, alt, inner, reverse) => `<section class="editorial${reverse ? ' reverse' : ''}"><div class="split-media">${isImg(image) ? img(image, alt, { sizes: '(min-width:900px) 50vw, 100vw', w: 1200, h: 1500 }) : ''}</div><div class="copy">${inner}</div></section>`;
   const tiles = navCollections.filter(c => c.kind !== 'scents').slice(0, 4);
-  const body = `${hero}
-<section class="section tight"><div class="wrap narrow center"><p class="eyebrow">${esc(STORE)}</p><h2>${esc(T.introTitle)}</h2><p class="lede">${esc(T.introText)}</p></div></section>
+  const body = `<section class="hero-photo">${heroImg ? `<picture>${heroMobile ? `<source media="(max-width: 799px)" srcset="${esc(sized(heroMobile, 1200))}">` : ''}${img(heroImg, `${STORE} body oil, body mist, sugar scrub and soap`, { eager: true, widths: [800, 1600, 2400], w: 2400, h: 1350 })}</picture>` : ''}</section>
+<section class="hero-text">${T.heroEyebrow ? `<p class="eyebrow">${esc(T.heroEyebrow)}</p>` : ''}<h1>${esc(T.heroTitle)}</h1><p class="lede">${esc(T.heroText)}</p>
+  <div class="row"><a class="btn" href="/shop/">${esc(T.heroButton || 'Shop now')}</a>${scents.length ? '<a class="btn ghost" href="/find-your-fragrance/#quiz">Find your scent</a>' : ''}</div></section>
 ${section(T.featuredTitle || 'Featured', featured, { eyebrow: 'Curated for you', link: '/shop/' })}
-${tiles.length ? `<section class="section cream"><div class="wrap"><div class="section-head centered"><p class="eyebrow">Shop by ritual</p><h2>Collections</h2></div><div class="tiles">${tiles.map(collectionTile).join('')}</div></div></section>` : ''}
+${finder('Find Your Scent', 'Each Glorivé fragrance carries a name that speaks to the heart. Choose the one that feels like you, then layer it from oil to mist.')}
 ${section(T.bestTitle || 'Best sellers', best, { eyebrow: 'Most loved', link: '/shop/?sort=popular' })}
-${seasonal && seasonalProducts.length ? `<section class="section champagne"><div class="wrap split">
-  <div class="split-media wide${T.seasonalImage ? '' : ' emblem'}">${T.seasonalImage ? img(T.seasonalImage, T.seasonalTitle, { sizes: '(min-width:900px) 50vw, 100vw' }) : `<img src="/assets/img/glorive-logo-320.png" alt="" width="320" height="344" loading="lazy">`}</div>
-  <div><p class="eyebrow">${esc(T.seasonalEyebrow || 'This season')}</p><h2>${esc(T.seasonalTitle || seasonal.name)}</h2><p class="lede">${esc(T.seasonalText || seasonal.description)}</p><a class="btn" href="/collections/${seasonal.slug}/">Shop the collection</a></div>
-</div></section>` : ''}
-${section(T.newTitle || 'New arrivals', fresh, { eyebrow: 'Just arrived', link: '/shop/?sort=newest' })}
-${scents.length ? `<section class="section tight"><div class="wrap"><div class="section-head centered"><p class="eyebrow">Find your fragrance</p><h2>Nine signature scents</h2></div><div class="scents">${scents.map(s => `<a class="scent" href="/fragrances/${s.slug}/"><strong>${esc(s.name)}</strong><span>${esc(s.tagline)}</span></a>`).join('')}</div></div></section>` : ''}
-<section class="section cream"><div class="wrap split reverse">
-  <div class="split-media${T.philosophyImage ? '' : ' emblem'}">${T.philosophyImage ? img(T.philosophyImage, T.philosophyTitle, { sizes: '(min-width:900px) 50vw, 100vw', w: 1200, h: 1500 }) : `<img src="/assets/img/glorive-logo-320.png" alt="" width="320" height="344" loading="lazy">`}</div>
-  <div><p class="eyebrow">${esc(T.philosophyEyebrow || 'Our philosophy')}</p><h2>${esc(T.philosophyTitle)}</h2><p class="lede">${esc(T.philosophyText)}</p><a class="link" href="/about/">Read our story</a></div>
-</div></section>
-${(C.testimonials || []).length ? `<section class="section"><div class="wrap"><div class="section-head centered"><p class="eyebrow">From our community</p><h2>${esc(T.testimonialsTitle || 'Kind words')}</h2></div><div class="quotes">${C.testimonials.slice(0, 6).map(t => `<blockquote class="quote"><p>“${esc(t.text)}”</p><footer>${esc(t.name)}${t.product ? ` · ${esc(t.product)}` : ''}</footer></blockquote>`).join('')}</div></div></section>` : ''}
-<section class="section champagne newsletter"><div class="wrap narrow">
+${seasonal && seasonalProducts.length ? editorial(seasonalImg, T.seasonalTitle, `<p class="eyebrow">${esc(T.seasonalEyebrow || 'This season')}</p><h2>${esc(T.seasonalTitle || seasonal.name)}</h2><p class="lede">${esc(T.seasonalText || seasonal.description)}</p><p><a class="btn" href="/collections/${seasonal.slug}/">Shop the collection</a></p>`) : ''}
+${tiles.length ? `<section class="section"><div class="wrap"><div class="section-title"><p class="eyebrow">Shop by ritual</p><h2>Collections</h2></div><div class="tiles">${tiles.map(collectionTile).join('')}</div></div></section>` : ''}
+${section(T.newTitle || 'New arrivals', fresh, { eyebrow: 'Just arrived', link: '/shop/?sort=newest', cls: 'tight' })}
+${editorial(philosophyImg, T.philosophyTitle, `<p class="eyebrow">${esc(T.philosophyEyebrow || 'Our philosophy')}</p><h2>${esc(T.philosophyTitle)}</h2><p class="lede">${esc(T.philosophyText)}</p><p><a class="link" href="/about/">Read our story</a></p>`, true)}
+${(C.testimonials || []).length ? `<section class="section"><div class="wrap"><div class="section-title"><p class="eyebrow">From our community</p><h2>${esc(T.testimonialsTitle || 'Kind words')}</h2></div><div class="quotes">${C.testimonials.slice(0, 6).map(t => `<blockquote class="quote"><p>“${esc(t.text)}”</p><footer>${esc(t.name)}${t.product ? ` · ${esc(t.product)}` : ''}</footer></blockquote>`).join('')}</div></div></section>` : ''}
+<section class="section newsletter"><div class="wrap narrow">
   <p class="eyebrow">Stay close</p><h2>${esc(T.newsletterTitle || 'Join us')}</h2><p class="lede">${esc(T.newsletterText)}</p>
   <form class="inline-form" data-form="subscribe" novalidate><label class="sr-only" for="nl-email">Email address</label><input id="nl-email" type="email" name="email" autocomplete="email" placeholder="Your email address" required><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" type="submit">Subscribe</button></form>
   <p class="form-note" data-note role="status"></p>
@@ -300,8 +314,8 @@ for (const c of collections) {
   const banner = c.image ? `<div class="wrap"><div class="banner">${img(c.image, c.name, { eager: true, widths: [800, 1600, 2400], w: 1600, h: 900 })}</div></div>` : '';
   let body, list = [];
   if (c.kind === 'scents') {
-    body = `<section class="page-head wrap">${crumbs}<h1>${esc(c.name)}</h1><p>${esc(c.description)}</p></section>${banner}
-<div class="wrap"><div class="scents">${scents.map(s => `<a class="scent" href="/fragrances/${s.slug}/"><strong>${esc(s.name)}</strong><span>${esc(s.tagline)}</span></a>`).join('')}</div></div><div class="section tight"></div>`;
+    body = `<section class="page-head wrap">${crumbs}<h1>${esc(c.name)}</h1><p>${esc(c.description)}</p><p><a class="btn ghost" href="/find-your-fragrance/#quiz">Not sure? Take the fragrance quiz</a></p></section>${banner}
+<div class="wrap"><div class="grid four">${scents.map(finderCard).join('')}</div></div><div class="section tight"></div>`;
   } else {
     list = P.filter(p => p.collections.includes(c.slug));
     body = `<section class="page-head wrap">${crumbs}<h1>${esc(c.name)}</h1><p>${esc(c.description)}</p></section>${banner}
@@ -315,11 +329,97 @@ for (const s of scents) {
   const url = `/fragrances/${s.slug}/`;
   const list = P.filter(p => p.scentSlug === s.slug);
   const notes = [['Top', s.notes.top], ['Heart', s.notes.heart], ['Base', s.notes.base]].filter(([, v]) => v);
-  const body = `<section class="page-head wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/collections/fragrance-collections/">Fragrances</a> / ${esc(s.name)}</p><p class="eyebrow">The fragrance</p><h1>${esc(s.name)}</h1><p class="lede">${esc(s.tagline)}</p></section>
+  const body = `<section class="page-head wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/collections/fragrance-collections/">Fragrances</a> / ${esc(s.name)}</p><div class="scent-hero"><p class="eyebrow">The fragrance</p><h1 class="script">${esc(s.name)}</h1><p class="lede">${esc(s.tagline)}</p></div></section>
 ${s.image ? `<div class="wrap"><div class="banner">${img(s.image, s.name, { eager: true, widths: [800, 1600, 2400], w: 1600, h: 900 })}</div></div>` : ''}
 ${s.story || notes.length ? `<section class="section tight"><div class="wrap narrow center">${s.story ? `<div class="prose">${paras(s.story)}</div>` : ''}${notes.length ? `<dl class="notes">${notes.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}</div></section>` : ''}
 <div class="wrap">${list.length ? grid(list, 'four') : '<p class="empty">Coming soon.</p>'}</div><div class="section tight"></div>`;
   emit(url, page({ url, title: `${s.name} Fragrance Collection`, description: `${s.name}: ${s.tagline} Shop ${s.name} body oil, body mist, sugar scrub and soap.`, body, image: s.image, data: { skus: skuData(list) } }));
+}
+
+// FIND YOUR FRAGRANCE (quiz + guide)
+const FAMILIES = [
+  ['fruity', 'Fruity & bright', 'Juicy and sunlit, like fruit picked at its sweetest moment.'],
+  ['floral', 'Soft floral', 'Tender petals and blossoms that feel graceful and feminine.'],
+  ['fresh', 'Fresh & clean', 'Airy and clear, like white linen in morning light.'],
+  ['sweet', 'Sweet & cozy', 'A creamy, comforting sweetness that wraps around you.'],
+  ['warm', 'Warm & spiced', 'Glowing spice for cooler days and candlelit evenings.'],
+  ['woody', 'Woody & musky', 'Grounded, velvety depth that lingers close to the skin.']
+];
+const MOODS = [['calm', 'Calm & restful'], ['confident', 'Confident & regal'], ['joyful', 'Joyful & hopeful'], ['comforted', 'Comforted & held']];
+const OCCASIONS = [
+  ['everyday', 'Everyday & mornings', 'Light enough for work, errands and every ordinary blessing in between.'],
+  ['worship', 'Sunday & worship', 'Graceful scents that stay close, for church, prayer and time with family.'],
+  ['evening', 'Evenings out', 'Fuller fragrances for dinners, celebrations and date nights.'],
+  ['rest', 'Rest & self-care', 'Soothing scents for bath time, bedtime and quiet moments in the Word.']
+];
+const SEASONS = [['spring', 'Spring'], ['summer', 'Summer'], ['fall', 'Fall'], ['winter', 'Winter']];
+const STRENGTHS = [['1', 'Whisper soft', 'Only someone close will notice.'], ['2', 'Soft & close', 'A gentle trail that stays near you.'], ['3', 'Noticeable', 'Present, but never overpowering.'], ['4', 'Bold', 'A signature people remember.']];
+const prof = s => s.profile || { families: [], moods: [], occasions: [], seasons: [], strength: 2 };
+const scentLinks = list => list.length ? `<p class="scent-links">${list.map(s => `<a class="script" href="/fragrances/${s.slug}/">${esc(s.name)}</a>`).join('')}</p>` : '<p class="muted">Coming soon.</p>';
+if (scents.length) {
+  const url = '/find-your-fragrance/';
+  const q = (n, total, name, title, hint, options, multi) => `<fieldset class="quiz-step" data-step="${n}"${n > 1 ? ' hidden' : ''}>
+  <legend><span class="quiz-count">Question ${n} of ${total}${hint ? ` · ${hint}` : ''}</span><span class="quiz-q">${esc(title)}</span></legend>
+  <div class="quiz-options">${options.map(([v, l, d]) => `<label class="quiz-option"><input type="${multi ? 'checkbox' : 'radio'}" name="${name}" value="${v}"><span><strong>${esc(l)}</strong>${d ? `<small>${esc(d)}</small>` : ''}</span></label>`).join('')}</div>
+</fieldset>`;
+  const steps = [
+    ['families', 'Which scent families draw you in?', 'Choose all that apply', FAMILIES, true],
+    ['mood', 'How do you want to feel when you wear it?', '', MOODS, false],
+    ['occasion', 'When will you wear it most?', '', OCCASIONS.map(([v, l]) => [v, l]), false],
+    ['season', 'Which season feels most like you?', '', SEASONS, false],
+    ['strength', 'How should your fragrance be noticed?', '', STRENGTHS, false]
+  ];
+  const quizImg = s => { const u = scentImage(s); return !u ? '' : isPhoto(u) ? sized(u, 800) : u; };
+  const quizData = {
+    scents: scents.map(s => ({ slug: s.slug, name: s.name, tagline: s.tagline, image: quizImg(s), profile: prof(s),
+      oil: (P.find(p => p.scentSlug === s.slug && /oil/i.test(p.format)) || P.find(p => p.scentSlug === s.slug) || {}).slug || '' })),
+    labels: Object.fromEntries([...FAMILIES, ...MOODS, ...OCCASIONS, ...SEASONS].map(([k, l]) => [k, l]))
+  };
+  const sub = [['intro', 'Intro'], ['quiz', 'Take the quiz'], ['discover', 'Discover'], ['occasions', 'Occasions'], ['guide', 'Fragrance guide']];
+  const ritual = [
+    ['soap', 'Cleanse', 'Begin with the soap bar in warm water. Let the lather and the scent wake you gently.'],
+    ['sugar-scrub', 'Polish', 'Two or three times a week, massage the sugar scrub over damp skin and rinse. Smooth skin holds fragrance longer.'],
+    ['body-oil', 'Nourish', 'While skin is still slightly damp, press the body oil into arms, legs and pulse points.'],
+    ['body-mist', 'Finish', 'Mist from arm’s length over your oil to layer the same fragrance. Refresh it through the day.']
+  ];
+  const ritualImg = fmt => render(`${scents[0].slug}-${fmt}`);
+  const introImg = render('hero-mobile');
+  const body = `<nav class="subnav" aria-label="On this page"><div class="wrap subnav-row"><p class="subnav-title">Find Your <span class="script">Fragrance</span></p><ul>${sub.map(([id, l]) => `<li><a href="#${id}">${l}</a></li>`).join('')}</ul></div></nav>
+<section class="ff-intro" id="intro"><div class="wrap ff-intro-row">
+  <div class="ff-intro-copy"><p class="eyebrow">The Glorivé fragrance house</p><h1>Find Your <span class="script">Fragrance</span></h1>
+  <p class="lede">Nine signature scents, each named for a moment of grace. Answer five gentle questions and we will match you with the fragrance that feels like coming home to yourself.</p>
+  <div class="row"><a class="btn" href="#quiz">Take the quiz</a><a class="btn ghost" href="#discover">Explore scent families</a></div></div>
+  ${introImg ? `<div class="ff-intro-media">${img(introImg, `${STORE} body oils and mists`, { eager: true, sizes: '(min-width:900px) 45vw, 100vw', widths: [800, 1200], w: 1080, h: 1350 })}</div>` : ''}
+</div></section>
+<section class="ff-section" id="quiz"><div class="wrap">
+  <div class="ff-card ff-head"><p class="eyebrow">01 · Take the quiz</p><h2>Which Glorivé fragrance is yours?</h2><p>Five questions, no wrong answers. Just a thoughtful way to meet your match.</p></div>
+  <form class="ff-card quiz" data-quiz novalidate>
+    <div class="quiz-progress" aria-hidden="true">${steps.map(() => '<span></span>').join('')}</div>
+    ${steps.map(([name, title, hint, opts, multi], i) => q(i + 1, steps.length, name, title, hint, opts, multi)).join('\n')}
+    <p class="quiz-error" data-quiz-error role="alert"></p>
+    <div class="quiz-actions"><button class="btn ghost" type="button" data-quiz-back hidden>Back</button><button class="btn" type="button" data-quiz-next>Next</button></div>
+  </form>
+  <div class="ff-card quiz-result" data-quiz-result hidden tabindex="-1"></div>
+  ${jsonScript('quiz-data', quizData)}
+</div></section>
+<section class="ff-section" id="discover"><div class="wrap">
+  <div class="section-title"><p class="eyebrow">02 · Discover</p><h2>The scent families</h2><p>Every fragrance belongs to a family. Find the families you love and you will always know where to begin.</p></div>
+  <div class="ff-grid three">${FAMILIES.map(([k, l, d]) => `<article class="ff-tile"><h3>${esc(l)}</h3><p>${esc(d)}</p>${scentLinks(scents.filter(s => prof(s).families.includes(k)))}</article>`).join('')}</div>
+</div></section>
+<section class="ff-section alt" id="occasions"><div class="wrap">
+  <div class="section-title"><p class="eyebrow">03 · Occasions</p><h2>A fragrance for every moment</h2><p>From quiet mornings to celebrations, here is where each scent shines.</p></div>
+  <div class="ff-grid two">${OCCASIONS.map(([k, l, d]) => `<article class="ff-tile"><h3>${esc(l)}</h3><p>${esc(d)}</p>${scentLinks(scents.filter(s => prof(s).occasions.includes(k)))}</article>`).join('')}</div>
+</div></section>
+<section class="ff-section" id="guide"><div class="wrap">
+  <div class="section-title"><p class="eyebrow">04 · Fragrance guide</p><h2>The Glorivé layering ritual</h2><p>Wear one fragrance from cleanse to finish and it becomes richer, softer and longer lasting.</p></div>
+  <ol class="ritual">${ritual.map(([fmt, t, d], i) => `<li>${ritualImg(fmt) ? img(ritualImg(fmt), '', { sizes: '(min-width:900px) 22vw, 45vw', widths: [400, 800], w: 800, h: 800 }) : ''}<p class="ritual-step">Step ${i + 1}</p><h3>${t}</h3><p>${esc(d)}</p></li>`).join('')}</ol>
+  <div class="ff-grid two guide-notes">
+    <article class="ff-tile"><h3>Oil or mist?</h3><p><strong>Body oil</strong> sits close to the skin and stays with you longest. Choose it for a soft, personal scent.</p><p><strong>Body mist</strong> is light and airy, made for refreshing through the day. Wear both for the fullest expression.</p></article>
+    <article class="ff-tile"><h3>Make it last</h3><ul class="ticks"><li>Apply to moisturized skin, since dry skin lets fragrance fade sooner.</li><li>Choose pulse points: wrists, inner elbows, behind the knees and the base of the neck.</li><li>Press, do not rub. Rubbing breaks the scent down.</li><li>Keep the 1 oz size in your bag to refresh on the go.</li></ul></article>
+  </div>
+</div></section>
+<section class="section finder-all"><div class="wrap"><div class="section-title"><p class="eyebrow">All nine</p><h2>Meet the fragrances</h2></div><div class="grid four">${scents.map(finderCard).join('')}</div></div></section>`;
+  emit(url, page({ url, title: 'Find Your Fragrance', description: `Take the ${STORE} fragrance quiz, discover the scent families and learn how to layer body oil and body mist.`, body, image: introImg }));
 }
 
 // PRODUCTS
@@ -330,7 +430,7 @@ for (const p of P) {
   const scent = scents.find(s => s.slug === p.scentSlug);
   const related = [...P.filter(x => x.id !== p.id && x.scentSlug && x.scentSlug === p.scentSlug), ...P.filter(x => x.id !== p.id && x.format === p.format && x.scentSlug !== p.scentSlug)].slice(0, 4);
   const notes = [['Top', p.notes.top], ['Heart', p.notes.heart], ['Base', p.notes.base]].filter(([, v]) => v);
-  const main = isPhoto(ims[0]) ? img(ims[0], p.name, { eager: true, cls: 'photo', sizes: '(min-width:900px) 55vw, 100vw', widths: [600, 1000, 1600] }) : `<img src="${esc(ims[0])}" alt="${esc(p.name)}" width="240" height="240">`;
+  const main = isImg(ims[0]) ? img(ims[0], p.name, { eager: true, cls: 'photo', sizes: '(min-width:900px) 55vw, 100vw', widths: [600, 1000, 1600] }) : `<img src="${esc(ims[0])}" alt="${esc(p.name)}" width="240" height="240">`;
   const thumbs = ims.length > 1 ? `<div class="thumbs">${ims.map((u, i) => `<button type="button" data-thumb="${esc(sized(u, 1600))}" data-thumb-set="${esc([600, 1000, 1600].map(w => `${sized(u, w)} ${w}w`).join(', '))}" aria-label="Show photo ${i + 1}" aria-current="${i === 0}">${img(u, '', { widths: [200, 400], sizes: '20vw', w: 200, h: 200 })}</button>`).join('')}</div>` : '';
   const sizeLabel = p.variants.length > 1 ? 'Size' : '';
   const details = [
@@ -346,7 +446,7 @@ for (const p of P) {
   <div class="gallery"><div class="gallery-main" data-main>${main}</div>${thumbs}</div>
   <div class="pdp-info">
     <p class="crumbs"><a href="/">Home</a> / <a href="/shop/">Shop</a>${p.collections[0] && collections.find(c => c.slug === p.collections[0]) ? ` / <a href="/collections/${p.collections[0]}/">${esc(collections.find(c => c.slug === p.collections[0]).name)}</a>` : ''}</p>
-    ${scent ? `<p class="eyebrow"><a href="/fragrances/${scent.slug}/">${esc(scent.name)}</a></p>` : ''}
+    ${scent ? `<p class="pdp-script"><a href="/fragrances/${scent.slug}/">${esc(scent.name)}</a></p>` : ''}
     <h1>${esc(p.name)}</h1>
     ${p.tagline ? `<p class="pdp-tagline">${esc(p.tagline)}</p>` : ''}
     <div class="pdp-price" data-price>${money(first.price)}${first.compareAt ? ` <s>${money(first.compareAt)}</s>` : ''}</div>
@@ -367,7 +467,7 @@ ${related.length ? section('You may also love', related, { cls: 'cream' }) : ''}
     description: p.seoDescription || `${p.name} by ${STORE}. ${p.shortDescription}`, body, image: ims[0],
     data: { skus: skuData([p, ...related]), product: { id: p.id, variants: p.variants } },
     jsonld: [{ '@context': 'https://schema.org', '@type': 'Product', name: p.name, sku: first.sku, description: truncate(p.description || p.shortDescription, 500),
-      image: ims.filter(isPhoto).map(u => sized(u, 1200)).concat(ims.some(isPhoto) ? [] : [abs('/assets/img/glorive-logo-640.png')]),
+      image: ims.filter(isImg).map(u => (isPhoto(u) ? sized(u, 1200) : abs(u))).concat(ims.some(isImg) ? [] : [abs('/assets/img/glorive-logo-640.png')]),
       brand: { '@type': 'Brand', name: STORE }, ...(p.format ? { category: p.format } : {}), offers: offers.length === 1 ? offers[0] : offers },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') }, { '@type': 'ListItem', position: 2, name: 'Shop', item: abs('/shop/') },
@@ -380,7 +480,7 @@ emit('/about/', page({
   url: '/about/', title: 'Our Story', description: T.aboutIntro,
   body: `<section class="page-head wrap"><p class="eyebrow">${esc(T.aboutEyebrow || 'Our story')}</p><h1>${esc(T.aboutTitle)}</h1><p class="lede">${esc(T.aboutIntro)}</p></section>
 <section class="section tight"><div class="wrap split">
-  <div class="split-media${T.aboutImage ? '' : ' emblem'}">${T.aboutImage ? img(T.aboutImage, T.aboutTitle, { eager: true, sizes: '(min-width:900px) 50vw, 100vw', w: 1200, h: 1500 }) : `<img src="/assets/img/glorive-logo-320.png" alt="${esc(STORE)} logo" width="320" height="344">`}</div>
+  <div class="split-media">${img(T.aboutImage || render('hero-mobile'), T.aboutTitle, { eager: true, sizes: '(min-width:900px) 50vw, 100vw', w: 1200, h: 1500 })}</div>
   <div class="prose dropcap-wrap">${paras(T.aboutBody).replace('<p>', '<p class="dropcap">')}<p class="pdp-tagline">${esc(T.aboutClosing)}</p></div>
 </div></section>
 ${T.aboutImage2 ? `<div class="wrap"><div class="banner">${img(T.aboutImage2, '', { widths: [800, 1600, 2400], w: 1600, h: 1067 })}</div></div>` : ''}

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-20T03:47:00.732Z",
+ "generatedAt": "2026-12-20T05:17:35.680Z",
  "settings": {
   "storeName": "Glorivé",
   "siteUrl": "https://glorive2him.com",
@@ -20,7 +20,7 @@
   "announcement": "Complimentary shipping on orders over $75",
   "heroEyebrow": "Handmade body care",
   "heroTitle": "The beauty of becoming",
-  "heroText": "Body oils, mists and scrubs made by hand for the woman learning to slow down, restore, and return to who she was created to be.",
+  "heroText": "Body oils, mists and scrubs made by hand for the woman learning to slow down, restore and return to who she was created to be.",
   "heroButton": "Shop the collection",
   "heroImage": "",
   "heroImageMobile": "",
@@ -36,7 +36,7 @@
   "seasonalImage": "",
   "philosophyEyebrow": "Our philosophy",
   "philosophyTitle": "Slow down. Restore. Become.",
-  "philosophyText": "We believe care for the body can be care for the soul. Glorivé was created for women who give so much of themselves, as an invitation to pause, to be gentle with yourself, and to remember who you are.",
+  "philosophyText": "We believe care for the body can be care for the soul. Glorivé was created for the woman who gives so much of herself: an invitation to pause, to be gentle with herself and to remember who she is.",
   "philosophyImage": "",
   "testimonialsTitle": "Kind words",
   "newsletterTitle": "Join the Glorivé circle",
@@ -44,14 +44,14 @@
   "aboutEyebrow": "Our story",
   "aboutTitle": "The heart behind Glorivé",
   "aboutIntro": "Glorivé began with a simple belief: that a woman who cares for herself is not being selfish. She is being restored.",
-  "aboutBody": "So many of us move through life tending to everyone else first. We rush, we carry, we keep going, and somewhere along the way we forget the softness we were made for.\n\nGlorivé was created as an invitation back. Back to slowness. Back to gentleness. Back to the woman you were created to be.\n\nEvery body oil, mist, scrub and soap is made by hand in small batches. Each fragrance carries a name that speaks to the heart: Selah, a pause. Covered, a promise. Return to Her, a homecoming.\n\nOur hope is that each time you reach for Glorivé, you take a breath, slow down, and remember that you are worth caring for.",
+  "aboutBody": "So many of us move through life tending to everyone else first. We rush, we carry, we keep going, and somewhere along the way we forget the softness we were made for.\n\nGlorivé was created as an invitation back. Back to slowness. Back to gentleness. Back to the woman you were created to be.\n\nEvery body oil, mist, scrub and soap is made by hand in small batches. Each fragrance carries a name that speaks to the heart: Selah, a pause. Covered, a promise. Return to Her, a homecoming.\n\nOur hope is that each time you reach for Glorivé, you take a breath, slow down and remember that you are worth caring for.",
   "aboutImage": "",
   "aboutImage2": "",
   "aboutClosing": "With love, from our hands to yours.",
   "contactIntro": "We would love to hear from you. Send us a note and we will reply within two business days.",
   "shippingPolicy": "Orders are handmade and packed with care. Please allow 2–4 business days for processing before your order ships.\n\nWe ship within the United States. Standard shipping is a flat rate, and orders over the amount shown at checkout ship free.\n\nOnce your order ships, you will receive an email with tracking information.",
   "returnsPolicy": "Because our products are personal-care items, we cannot accept returns on opened products.\n\nIf your order arrives damaged or incorrect, please contact us within 7 days of delivery with your order number and a photo, and we will make it right with a replacement or refund.\n\nRefunds are returned to the original payment method within 5–10 business days of approval.",
-  "privacyPolicy": "We collect only the information needed to fulfill your order and respond to you: your name, email, shipping and billing address. Payments are processed securely by Stripe; we never see or store your full card number.\n\nIf you join our email list, we will only use your email to send Glorivé news, and you can ask to be removed at any time.\n\nWe do not sell your information.",
+  "privacyPolicy": "We collect only the information needed to fulfill your order and respond to you: your name, email address, and shipping and billing addresses. Payments are processed securely by Stripe; we never see or store your full card number.\n\nIf you join our email list, we will only use your email to send Glorivé news, and you can ask to be removed at any time.\n\nWe do not sell your information.",
   "termsPolicy": "By placing an order you agree to pay the prices shown at checkout, including shipping and any applicable tax. Product colors and fragrance perception may vary slightly. We reserve the right to cancel and refund any order if a product becomes unavailable.",
   "orderHelp": "Need help with an order? Check its status with your order number and email, or send us a message with your order number and we will take care of you."
  },
@@ -124,7 +124,25 @@
     "heart": "",
     "base": ""
    },
-   "image": ""
+   "image": "",
+   "profile": {
+    "families": [
+     "fresh",
+     "floral"
+    ],
+    "moods": [
+     "calm"
+    ],
+    "occasions": [
+     "rest",
+     "everyday"
+    ],
+    "seasons": [
+     "spring",
+     "summer"
+    ],
+    "strength": 2
+   }
   },
   {
    "slug": "still-royalty",
@@ -136,7 +154,25 @@
     "heart": "",
     "base": ""
    },
-   "image": ""
+   "image": "",
+   "profile": {
+    "families": [
+     "woody",
+     "warm"
+    ],
+    "moods": [
+     "confident"
+    ],
+    "occasions": [
+     "evening",
+     "worship"
+    ],
+    "seasons": [
+     "fall",
+     "winter"
+    ],
+    "strength": 4
+   }
   },
   {
    "slug": "covered",
@@ -148,7 +184,26 @@
     "heart": "",
     "base": ""
    },
-   "image": ""
+   "image": "",
+   "profile": {
+    "families": [
+     "sweet",
+     "woody"
+    ],
+    "moods": [
+     "comforted",
+     "calm"
+    ],
+    "occasions": [
+     "rest",
+     "everyday"
+    ],
+    "seasons": [
+     "fall",
+     "winter"
+    ],
+    "strength": 2
+   }
   },
   {
    "slug": "veil",
@@ -160,7 +215,26 @@
     "heart": "",
     "base": ""
    },
-   "image": ""
+   "image": "",
+   "profile": {
+    "families": [
+     "floral",
+     "woody"
+    ],
+    "moods": [
+     "calm",
+     "comforted"
+    ],
+    "occasions": [
+     "worship",
+     "everyday"
+    ],
+    "seasons": [
+     "spring",
+     "winter"
+    ],
+    "strength": 1
+   }
   },
   {
    "slug": "return-to-her",
@@ -172,7 +246,26 @@
     "heart": "",
     "base": ""
    },
-   "image": ""
+   "image": "",
+   "profile": {
+    "families": [
+     "floral",
+     "fruity"
+    ],
+    "moods": [
+     "confident",
+     "joyful"
+    ],
+    "occasions": [
+     "evening",
+     "everyday"
+    ],
+    "seasons": [
+     "spring",
+     "summer"
+    ],
+    "strength": 3
+   }
   },
   {
    "slug": "mercy-mornings",
@@ -184,7 +277,25 @@
     "heart": "",
     "base": ""
    },
-   "image": ""
+   "image": "",
+   "profile": {
+    "families": [
+     "fresh",
+     "fruity"
+    ],
+    "moods": [
+     "joyful",
+     "calm"
+    ],
+    "occasions": [
+     "everyday"
+    ],
+    "seasons": [
+     "spring",
+     "summer"
+    ],
+    "strength": 2
+   }
   },
   {
    "slug": "gathered-grace",
@@ -196,7 +307,26 @@
     "heart": "",
     "base": ""
    },
-   "image": ""
+   "image": "",
+   "profile": {
+    "families": [
+     "floral",
+     "sweet"
+    ],
+    "moods": [
+     "joyful",
+     "comforted"
+    ],
+    "occasions": [
+     "worship",
+     "everyday"
+    ],
+    "seasons": [
+     "spring",
+     "fall"
+    ],
+    "strength": 3
+   }
   },
   {
    "slug": "peach-and-promise",
@@ -208,7 +338,25 @@
     "heart": "",
     "base": ""
    },
-   "image": ""
+   "image": "",
+   "profile": {
+    "families": [
+     "fruity",
+     "sweet"
+    ],
+    "moods": [
+     "joyful"
+    ],
+    "occasions": [
+     "everyday",
+     "evening"
+    ],
+    "seasons": [
+     "summer",
+     "spring"
+    ],
+    "strength": 3
+   }
   },
   {
    "slug": "spiced-offering",
@@ -220,7 +368,26 @@
     "heart": "",
     "base": ""
    },
-   "image": ""
+   "image": "",
+   "profile": {
+    "families": [
+     "warm",
+     "sweet"
+    ],
+    "moods": [
+     "comforted",
+     "confident"
+    ],
+    "occasions": [
+     "evening",
+     "rest"
+    ],
+    "seasons": [
+     "fall",
+     "winter"
+    ],
+    "strength": 4
+   }
   }
  ],
  "products": [
@@ -232,7 +399,7 @@
    "scentSlug": "selah",
    "format": "Body Oil",
    "tagline": "Pause. Breathe. Rest in the quiet.",
-   "shortDescription": "A silky body oil that leaves skin soft, nourished and softly scented.",
+   "shortDescription": "A silky body oil that leaves skin supple, nourished and delicately scented.",
    "description": "Handmade in small batches, our body oil melts into the skin and lingers as a soft, personal fragrance. Make it part of a slow evening ritual: a few quiet minutes that are only yours.",
    "notes": {
     "top": "",
@@ -280,7 +447,7 @@
    "scentSlug": "still-royalty",
    "format": "Body Oil",
    "tagline": "A reminder of who you have always been.",
-   "shortDescription": "A silky body oil that leaves skin soft, nourished and softly scented.",
+   "shortDescription": "A silky body oil that leaves skin supple, nourished and delicately scented.",
    "description": "Handmade in small batches, our body oil melts into the skin and lingers as a soft, personal fragrance. Make it part of a slow evening ritual: a few quiet minutes that are only yours.",
    "notes": {
     "top": "",
@@ -376,7 +543,7 @@
    "scentSlug": "mercy-mornings",
    "format": "Body Oil",
    "tagline": "New every morning: a gentle beginning.",
-   "shortDescription": "A silky body oil that leaves skin soft, nourished and softly scented.",
+   "shortDescription": "A silky body oil that leaves skin supple, nourished and delicately scented.",
    "description": "Handmade in small batches, our body oil melts into the skin and lingers as a soft, personal fragrance. Make it part of a slow evening ritual: a few quiet minutes that are only yours.",
    "notes": {
     "top": "",
@@ -424,7 +591,7 @@
    "scentSlug": "covered",
    "format": "Body Oil",
    "tagline": "Wrapped in grace, held in peace.",
-   "shortDescription": "A silky body oil that leaves skin soft, nourished and softly scented.",
+   "shortDescription": "A silky body oil that leaves skin supple, nourished and delicately scented.",
    "description": "Handmade in small batches, our body oil melts into the skin and lingers as a soft, personal fragrance. Make it part of a slow evening ritual: a few quiet minutes that are only yours.",
    "notes": {
     "top": "",
@@ -472,7 +639,7 @@
    "scentSlug": "veil",
    "format": "Body Oil",
    "tagline": "Soft, close and quietly sacred.",
-   "shortDescription": "A silky body oil that leaves skin soft, nourished and softly scented.",
+   "shortDescription": "A silky body oil that leaves skin supple, nourished and delicately scented.",
    "description": "Handmade in small batches, our body oil melts into the skin and lingers as a soft, personal fragrance. Make it part of a slow evening ritual: a few quiet minutes that are only yours.",
    "notes": {
     "top": "",
@@ -520,7 +687,7 @@
    "scentSlug": "return-to-her",
    "format": "Body Oil",
    "tagline": "Come home to the woman you were created to be.",
-   "shortDescription": "A silky body oil that leaves skin soft, nourished and softly scented.",
+   "shortDescription": "A silky body oil that leaves skin supple, nourished and delicately scented.",
    "description": "Handmade in small batches, our body oil melts into the skin and lingers as a soft, personal fragrance. Make it part of a slow evening ritual: a few quiet minutes that are only yours.",
    "notes": {
     "top": "",
@@ -568,7 +735,7 @@
    "scentSlug": "gathered-grace",
    "format": "Body Oil",
    "tagline": "Every small grace, gathered close.",
-   "shortDescription": "A silky body oil that leaves skin soft, nourished and softly scented.",
+   "shortDescription": "A silky body oil that leaves skin supple, nourished and delicately scented.",
    "description": "Handmade in small batches, our body oil melts into the skin and lingers as a soft, personal fragrance. Make it part of a slow evening ritual: a few quiet minutes that are only yours.",
    "notes": {
     "top": "",
@@ -616,7 +783,7 @@
    "scentSlug": "peach-and-promise",
    "format": "Body Oil",
    "tagline": "Sweet hope for the season ahead.",
-   "shortDescription": "A silky body oil that leaves skin soft, nourished and softly scented.",
+   "shortDescription": "A silky body oil that leaves skin supple, nourished and delicately scented.",
    "description": "Handmade in small batches, our body oil melts into the skin and lingers as a soft, personal fragrance. Make it part of a slow evening ritual: a few quiet minutes that are only yours.",
    "notes": {
     "top": "",
@@ -664,7 +831,7 @@
    "scentSlug": "spiced-offering",
    "format": "Body Oil",
    "tagline": "Warmth offered with an open heart.",
-   "shortDescription": "A silky body oil that leaves skin soft, nourished and softly scented.",
+   "shortDescription": "A silky body oil that leaves skin supple, nourished and delicately scented.",
    "description": "Handmade in small batches, our body oil melts into the skin and lingers as a soft, personal fragrance. Make it part of a slow evening ritual: a few quiet minutes that are only yours.",
    "notes": {
     "top": "",
