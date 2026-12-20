@@ -1,0 +1,73 @@
+# Builds the Glorivé website from the latest catalog in the owner's Google Sheet
+# and publishes it on GitHub Pages. Runs when "Publish website changes" is pressed
+# in the admin dashboard, on every push, and every 3 hours as a safety net.
+name: Build and publish website
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */3 * * *"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch the latest catalog from the store
+        env:
+          STORE_API_URL: ${{ vars.STORE_API_URL }}
+        run: |
+          if [ -z "$STORE_API_URL" ]; then
+            echo "::warning::STORE_API_URL is not set yet, so the sample catalog is used and checkout is off."
+            exit 0
+          fi
+          curl -fsSL --retry 3 "$STORE_API_URL?action=catalog" -o /tmp/catalog.json
+          node -e '
+            const fs = require("fs");
+            const j = JSON.parse(fs.readFileSync("/tmp/catalog.json", "utf8"));
+            if (!j.ok || !Array.isArray(j.data.products) || !j.data.products.length) { console.error("Catalog looks wrong; keeping the last good one."); process.exit(1); }
+            delete j.data.generatedAt;
+            fs.writeFileSync("data/catalog.json", JSON.stringify(j.data, null, 1) + "\n");
+          '
+
+      - name: Keep a history of catalog changes
+        run: |
+          git config user.name "glorive-site-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/catalog.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then git commit -m "Update catalog from the store" && git push; fi
+
+      - name: Build pages
+        env:
+          STORE_API_URL: ${{ vars.STORE_API_URL }}
+        run: node build.mjs
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

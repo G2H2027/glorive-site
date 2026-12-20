@@ -1,0 +1,1 @@
+Cormorant Garamond and Jost are licensed under the SIL Open Font License 1.1 (https://openfontlicense.org). Files from the @fontsource npm packages.
