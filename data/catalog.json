@@ -1,0 +1,2009 @@
+{
+ "version": 1,
+ "settings": {
+  "storeName": "Glorivé",
+  "siteUrl": "https://glorive2him.com",
+  "contactEmail": "",
+  "instagram": "",
+  "facebook": "",
+  "tiktok": "",
+  "pinterest": "",
+  "shipFlat": 6.95,
+  "shipFreeOver": 75,
+  "shipLabel": "Standard shipping (3–7 business days)",
+  "pickupEnabled": false,
+  "pickupLabel": "Local pickup (we will email you when it is ready)",
+  "taxMode": "none"
+ },
+ "content": {
+  "announcement": "Complimentary shipping on orders over $75",
+  "heroEyebrow": "Handmade body care",
+  "heroTitle": "The beauty of becoming",
+  "heroText": "Body oils, mists and scrubs made by hand for the woman learning to slow down, restore and return to who she was created to be.",
+  "heroButton": "Shop the collection",
+  "heroImage": "",
+  "heroImageMobile": "",
+  "introTitle": "Soft luxury, made with intention",
+  "introText": "Glorivé is self-care as a sacred pause. Every bottle and bar is made in small batches, with fragrances named for the quiet truths we return to.",
+  "featuredTitle": "Featured",
+  "bestTitle": "Best sellers",
+  "newTitle": "New arrivals",
+  "seasonalCollection": "seasonal-collections",
+  "seasonalEyebrow": "This season",
+  "seasonalTitle": "Spiced Offering",
+  "seasonalText": "Warmth offered with an open heart. Our seasonal fragrance, available for a limited time.",
+  "seasonalImage": "",
+  "philosophyEyebrow": "Our philosophy",
+  "philosophyTitle": "Slow down. Restore. Become.",
+  "philosophyText": "We believe care for the body can be care for the soul. Glorivé was created for the woman who gives so much of herself: an invitation to pause, to be gentle with herself and to remember who she is.",
+  "philosophyImage": "",
+  "testimonialsTitle": "Kind words",
+  "newsletterTitle": "Join the Glorivé circle",
+  "newsletterText": "Be the first to hear about new fragrances, restocks and quiet encouragement. No clutter, ever.",
+  "aboutEyebrow": "Our story",
+  "aboutTitle": "The heart behind Glorivé",
+  "aboutIntro": "Glorivé began with a simple belief: that a woman who cares for herself is not being selfish. She is being restored.",
+  "aboutBody": "So many of us move through life tending to everyone else first. We rush, we carry, we keep going, and somewhere along the way we forget the softness we were made for.\n\nGlorivé was created as an invitation back. Back to slowness. Back to gentleness. Back to the woman you were created to be.\n\nEvery body oil, mist, scrub and soap is made by hand in small batches. Each fragrance carries a name that speaks to the heart: Selah, a pause. Covered, a promise. Return to Her, a homecoming.\n\nOur hope is that each time you reach for Glorivé, you take a breath, slow down and remember that you are worth caring for.",
+  "aboutImage": "",
+  "aboutImage2": "",
+  "aboutClosing": "With love, from our hands to yours.",
+  "contactIntro": "We would love to hear from you. Send us a note and we will reply within two business days.",
+  "shippingPolicy": "Orders are handmade and packed with care. Please allow 2–4 business days for processing before your order ships.\n\nWe ship within the United States. Standard shipping is a flat rate, and orders over the amount shown at checkout ship free.\n\nOnce your order ships, you will receive an email with tracking information.",
+  "returnsPolicy": "Because our products are personal-care items, we cannot accept returns on opened products.\n\nIf your order arrives damaged or incorrect, please contact us within 7 days of delivery with your order number and a photo, and we will make it right with a replacement or refund.\n\nRefunds are returned to the original payment method within 5–10 business days of approval.",
+  "privacyPolicy": "We collect only the information needed to fulfill your order and respond to you: your name, email address, and shipping and billing addresses. Payments are processed securely by Stripe; we never see or store your full card number.\n\nIf you join our email list, we will only use your email to send Glorivé news, and you can ask to be removed at any time.\n\nWe do not sell your information.",
+  "termsPolicy": "By placing an order you agree to pay the prices shown at checkout, including shipping and any applicable tax. Product colors and fragrance perception may vary slightly. We reserve the right to cancel and refund any order if a product becomes unavailable.",
+  "orderHelp": "Need help with an order? Check its status with your order number and email, or send us a message with your order number and we will take care of you."
+ },
+ "collections": [
+  {
+   "slug": "body-oils",
+   "name": "Body Oils",
+   "description": "Silky, nourishing oils for a slow and tender ritual.",
+   "image": "",
+   "kind": "products"
+  },
+  {
+   "slug": "body-scrubs",
+   "name": "Body Scrubs",
+   "description": "Polishing sugar scrubs that leave skin soft and renewed.",
+   "image": "",
+   "kind": "products"
+  },
+  {
+   "slug": "body-mists",
+   "name": "Body Mists",
+   "description": "A soft veil of fragrance for every quiet moment.",
+   "image": "",
+   "kind": "products"
+  },
+  {
+   "slug": "body-wash-soaps",
+   "name": "Body Wash & Soaps",
+   "description": "Handmade bars for gentle, everyday care.",
+   "image": "",
+   "kind": "products"
+  },
+  {
+   "slug": "fragrance-collections",
+   "name": "Fragrance Collections",
+   "description": "Nine signature fragrances, each with its own story. Find yours, then layer it.",
+   "image": "",
+   "kind": "scents"
+  },
+  {
+   "slug": "gift-sets-bundles",
+   "name": "Gift Sets & Bundles",
+   "description": "Thoughtful gifts for the women you love, and for yourself.",
+   "image": "",
+   "kind": "products"
+  },
+  {
+   "slug": "mens-collection",
+   "name": "Men's Collection",
+   "description": "Grounded, warm essentials for him.",
+   "image": "",
+   "kind": "products"
+  },
+  {
+   "slug": "seasonal-collections",
+   "name": "Seasonal Collections",
+   "description": "Limited fragrances for this season only.",
+   "image": "",
+   "kind": "products"
+  }
+ ],
+ "scents": [
+  {
+   "slug": "selah",
+   "name": "Selah",
+   "tagline": "Pause. Breathe. Rest in the quiet.",
+   "story": "",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "image": "",
+   "profile": {
+    "families": [
+     "fresh",
+     "floral"
+    ],
+    "moods": [
+     "calm"
+    ],
+    "occasions": [
+     "rest",
+     "everyday"
+    ],
+    "seasons": [
+     "spring",
+     "summer"
+    ],
+    "strength": 2
+   }
+  },
+  {
+   "slug": "still-royalty",
+   "name": "Still Royalty",
+   "tagline": "A reminder of who you have always been.",
+   "story": "",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "image": "",
+   "profile": {
+    "families": [
+     "woody",
+     "warm"
+    ],
+    "moods": [
+     "confident"
+    ],
+    "occasions": [
+     "evening",
+     "worship"
+    ],
+    "seasons": [
+     "fall",
+     "winter"
+    ],
+    "strength": 4
+   }
+  },
+  {
+   "slug": "covered",
+   "name": "Covered",
+   "tagline": "Wrapped in grace, held in peace.",
+   "story": "",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "image": "",
+   "profile": {
+    "families": [
+     "sweet",
+     "woody"
+    ],
+    "moods": [
+     "comforted",
+     "calm"
+    ],
+    "occasions": [
+     "rest",
+     "everyday"
+    ],
+    "seasons": [
+     "fall",
+     "winter"
+    ],
+    "strength": 2
+   }
+  },
+  {
+   "slug": "veil",
+   "name": "Veil",
+   "tagline": "Soft, close and quietly sacred.",
+   "story": "",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "image": "",
+   "profile": {
+    "families": [
+     "floral",
+     "woody"
+    ],
+    "moods": [
+     "calm",
+     "comforted"
+    ],
+    "occasions": [
+     "worship",
+     "everyday"
+    ],
+    "seasons": [
+     "spring",
+     "winter"
+    ],
+    "strength": 1
+   }
+  },
+  {
+   "slug": "return-to-her",
+   "name": "Return to Her",
+   "tagline": "Come home to the woman you were created to be.",
+   "story": "",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "image": "",
+   "profile": {
+    "families": [
+     "floral",
+     "fruity"
+    ],
+    "moods": [
+     "confident",
+     "joyful"
+    ],
+    "occasions": [
+     "evening",
+     "everyday"
+    ],
+    "seasons": [
+     "spring",
+     "summer"
+    ],
+    "strength": 3
+   }
+  },
+  {
+   "slug": "mercy-mornings",
+   "name": "Mercy Mornings",
+   "tagline": "New every morning: a gentle beginning.",
+   "story": "",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "image": "",
+   "profile": {
+    "families": [
+     "fresh",
+     "fruity"
+    ],
+    "moods": [
+     "joyful",
+     "calm"
+    ],
+    "occasions": [
+     "everyday"
+    ],
+    "seasons": [
+     "spring",
+     "summer"
+    ],
+    "strength": 2
+   }
+  },
+  {
+   "slug": "gathered-grace",
+   "name": "Gathered Grace",
+   "tagline": "Every small grace, gathered close.",
+   "story": "",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "image": "",
+   "profile": {
+    "families": [
+     "floral",
+     "sweet"
+    ],
+    "moods": [
+     "joyful",
+     "comforted"
+    ],
+    "occasions": [
+     "worship",
+     "everyday"
+    ],
+    "seasons": [
+     "spring",
+     "fall"
+    ],
+    "strength": 3
+   }
+  },
+  {
+   "slug": "peach-and-promise",
+   "name": "Peach & Promise",
+   "tagline": "Sweet hope for the season ahead.",
+   "story": "",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "image": "",
+   "profile": {
+    "families": [
+     "fruity",
+     "sweet"
+    ],
+    "moods": [
+     "joyful"
+    ],
+    "occasions": [
+     "everyday",
+     "evening"
+    ],
+    "seasons": [
+     "summer",
+     "spring"
+    ],
+    "strength": 3
+   }
+  },
+  {
+   "slug": "spiced-offering",
+   "name": "Spiced Offering",
+   "tagline": "Warmth offered with an open heart.",
+   "story": "",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "image": "",
+   "profile": {
+    "families": [
+     "warm",
+     "sweet"
+    ],
+    "moods": [
+     "comforted",
+     "confident"
+    ],
+    "occasions": [
+     "evening",
+     "rest"
+    ],
+    "seasons": [
+     "fall",
+     "winter"
+    ],
+    "strength": 4
+   }
+  }
+ ],
+ "products": [
+  {
+   "id": "PSEOL",
+   "slug": "selah-body-oil",
+   "name": "Selah Body Oil",
+   "scent": "Selah",
+   "scentSlug": "selah",
+   "format": "Body Oil",
+   "tagline": "Pause. Breathe. Rest in the quiet.",
+   "shortDescription": "A silky body oil that leaves skin supple, nourished and delicately scented.",
+   "description": "Handmade in small batches, our body oil melts into the skin and lingers as a soft, personal fragrance. Make it part of a slow evening ritual: a few quiet minutes that are only yours.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "Massage a few drops into warm, damp skin after bathing, paying extra attention to dry areas. Reapply as desired.",
+   "images": [],
+   "collections": [
+    "body-oils"
+   ],
+   "featured": true,
+   "bestSeller": true,
+   "newArrival": false,
+   "sort": 1,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GSEOL4",
+     "label": "4 oz",
+     "size": "4 oz / 118 ml",
+     "price": 24.99,
+     "compareAt": 0,
+     "available": 8
+    },
+    {
+     "sku": "GSEOL1",
+     "label": "1 oz",
+     "size": "1 oz / 30 ml",
+     "price": 10,
+     "compareAt": 0,
+     "available": 2
+    }
+   ]
+  },
+  {
+   "id": "PSROL",
+   "slug": "still-royalty-body-oil",
+   "name": "Still Royalty Body Oil",
+   "scent": "Still Royalty",
+   "scentSlug": "still-royalty",
+   "format": "Body Oil",
+   "tagline": "A reminder of who you have always been.",
+   "shortDescription": "A silky body oil that leaves skin supple, nourished and delicately scented.",
+   "description": "Handmade in small batches, our body oil melts into the skin and lingers as a soft, personal fragrance. Make it part of a slow evening ritual: a few quiet minutes that are only yours.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "Massage a few drops into warm, damp skin after bathing, paying extra attention to dry areas. Reapply as desired.",
+   "images": [],
+   "collections": [
+    "body-oils"
+   ],
+   "featured": true,
+   "bestSeller": false,
+   "newArrival": false,
+   "sort": 2,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GSROL4",
+     "label": "4 oz",
+     "size": "4 oz / 118 ml",
+     "price": 24.99,
+     "compareAt": 0,
+     "available": 11
+    },
+    {
+     "sku": "GSROL1",
+     "label": "1 oz",
+     "size": "1 oz / 30 ml",
+     "price": 10,
+     "compareAt": 0,
+     "available": 3
+    }
+   ]
+  },
+  {
+   "id": "PRHMS",
+   "slug": "return-to-her-body-mist",
+   "name": "Return to Her Body Mist",
+   "scent": "Return to Her",
+   "scentSlug": "return-to-her",
+   "format": "Body Mist",
+   "tagline": "Come home to the woman you were created to be.",
+   "shortDescription": "A light, airy body mist for a soft veil of fragrance throughout the day.",
+   "description": "Our body mist is made for the in-between moments: before you leave the house, after a long day, or whenever you need a breath of calm. Light enough to layer and lovely on its own.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "Shake gently. Mist over skin, clothing or linens from 6 to 8 inches away. Reapply whenever you need a moment of calm.",
+   "images": [],
+   "collections": [
+    "body-mists"
+   ],
+   "featured": true,
+   "bestSeller": false,
+   "newArrival": false,
+   "sort": 3,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GRHMS4",
+     "label": "4 oz",
+     "size": "4 oz / 118 ml",
+     "price": 24.99,
+     "compareAt": 0,
+     "available": 4
+    },
+    {
+     "sku": "GRHMS1",
+     "label": "1 oz",
+     "size": "1 oz / 30 ml",
+     "price": 10,
+     "compareAt": 0,
+     "available": 0
+    }
+   ]
+  },
+  {
+   "id": "PMMOL",
+   "slug": "mercy-mornings-body-oil",
+   "name": "Mercy Mornings Body Oil",
+   "scent": "Mercy Mornings",
+   "scentSlug": "mercy-mornings",
+   "format": "Body Oil",
+   "tagline": "New every morning: a gentle beginning.",
+   "shortDescription": "A silky body oil that leaves skin supple, nourished and delicately scented.",
+   "description": "Handmade in small batches, our body oil melts into the skin and lingers as a soft, personal fragrance. Make it part of a slow evening ritual: a few quiet minutes that are only yours.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "Massage a few drops into warm, damp skin after bathing, paying extra attention to dry areas. Reapply as desired.",
+   "images": [],
+   "collections": [
+    "body-oils"
+   ],
+   "featured": true,
+   "bestSeller": false,
+   "newArrival": false,
+   "sort": 4,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GMMOL4",
+     "label": "4 oz",
+     "size": "4 oz / 118 ml",
+     "price": 24.99,
+     "compareAt": 0,
+     "available": 6
+    },
+    {
+     "sku": "GMMOL1",
+     "label": "1 oz",
+     "size": "1 oz / 30 ml",
+     "price": 10,
+     "compareAt": 0,
+     "available": 0
+    }
+   ]
+  },
+  {
+   "id": "PCVOL",
+   "slug": "covered-body-oil",
+   "name": "Covered Body Oil",
+   "scent": "Covered",
+   "scentSlug": "covered",
+   "format": "Body Oil",
+   "tagline": "Wrapped in grace, held in peace.",
+   "shortDescription": "A silky body oil that leaves skin supple, nourished and delicately scented.",
+   "description": "Handmade in small batches, our body oil melts into the skin and lingers as a soft, personal fragrance. Make it part of a slow evening ritual: a few quiet minutes that are only yours.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "Massage a few drops into warm, damp skin after bathing, paying extra attention to dry areas. Reapply as desired.",
+   "images": [],
+   "collections": [
+    "body-oils"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": false,
+   "sort": 13,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GCVOL4",
+     "label": "4 oz",
+     "size": "4 oz / 118 ml",
+     "price": 24.99,
+     "compareAt": 0,
+     "available": 6
+    },
+    {
+     "sku": "GCVOL1",
+     "label": "1 oz",
+     "size": "1 oz / 30 ml",
+     "price": 10,
+     "compareAt": 0,
+     "available": 0
+    }
+   ]
+  },
+  {
+   "id": "PVLOL",
+   "slug": "veil-body-oil",
+   "name": "Veil Body Oil",
+   "scent": "Veil",
+   "scentSlug": "veil",
+   "format": "Body Oil",
+   "tagline": "Soft, close and quietly sacred.",
+   "shortDescription": "A silky body oil that leaves skin supple, nourished and delicately scented.",
+   "description": "Handmade in small batches, our body oil melts into the skin and lingers as a soft, personal fragrance. Make it part of a slow evening ritual: a few quiet minutes that are only yours.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "Massage a few drops into warm, damp skin after bathing, paying extra attention to dry areas. Reapply as desired.",
+   "images": [],
+   "collections": [
+    "body-oils"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": false,
+   "sort": 14,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GVLOL4",
+     "label": "4 oz",
+     "size": "4 oz / 118 ml",
+     "price": 24.99,
+     "compareAt": 0,
+     "available": 3
+    },
+    {
+     "sku": "GVLOL1",
+     "label": "1 oz",
+     "size": "1 oz / 30 ml",
+     "price": 10,
+     "compareAt": 0,
+     "available": 0
+    }
+   ]
+  },
+  {
+   "id": "PRHOL",
+   "slug": "return-to-her-body-oil",
+   "name": "Return to Her Body Oil",
+   "scent": "Return to Her",
+   "scentSlug": "return-to-her",
+   "format": "Body Oil",
+   "tagline": "Come home to the woman you were created to be.",
+   "shortDescription": "A silky body oil that leaves skin supple, nourished and delicately scented.",
+   "description": "Handmade in small batches, our body oil melts into the skin and lingers as a soft, personal fragrance. Make it part of a slow evening ritual: a few quiet minutes that are only yours.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "Massage a few drops into warm, damp skin after bathing, paying extra attention to dry areas. Reapply as desired.",
+   "images": [],
+   "collections": [
+    "body-oils"
+   ],
+   "featured": false,
+   "bestSeller": true,
+   "newArrival": false,
+   "sort": 15,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GRHOL4",
+     "label": "4 oz",
+     "size": "4 oz / 118 ml",
+     "price": 24.99,
+     "compareAt": 0,
+     "available": 5
+    },
+    {
+     "sku": "GRHOL1",
+     "label": "1 oz",
+     "size": "1 oz / 30 ml",
+     "price": 10,
+     "compareAt": 0,
+     "available": 4
+    }
+   ]
+  },
+  {
+   "id": "PGGOL",
+   "slug": "gathered-grace-body-oil",
+   "name": "Gathered Grace Body Oil",
+   "scent": "Gathered Grace",
+   "scentSlug": "gathered-grace",
+   "format": "Body Oil",
+   "tagline": "Every small grace, gathered close.",
+   "shortDescription": "A silky body oil that leaves skin supple, nourished and delicately scented.",
+   "description": "Handmade in small batches, our body oil melts into the skin and lingers as a soft, personal fragrance. Make it part of a slow evening ritual: a few quiet minutes that are only yours.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "Massage a few drops into warm, damp skin after bathing, paying extra attention to dry areas. Reapply as desired.",
+   "images": [],
+   "collections": [
+    "body-oils"
+   ],
+   "featured": false,
+   "bestSeller": true,
+   "newArrival": true,
+   "sort": 17,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GGGOL4",
+     "label": "4 oz",
+     "size": "4 oz / 118 ml",
+     "price": 24.99,
+     "compareAt": 0,
+     "available": 3
+    },
+    {
+     "sku": "GGGOL1",
+     "label": "1 oz",
+     "size": "1 oz / 30 ml",
+     "price": 10,
+     "compareAt": 0,
+     "available": 1
+    }
+   ]
+  },
+  {
+   "id": "PPPOL",
+   "slug": "peach-and-promise-body-oil",
+   "name": "Peach & Promise Body Oil",
+   "scent": "Peach & Promise",
+   "scentSlug": "peach-and-promise",
+   "format": "Body Oil",
+   "tagline": "Sweet hope for the season ahead.",
+   "shortDescription": "A silky body oil that leaves skin supple, nourished and delicately scented.",
+   "description": "Handmade in small batches, our body oil melts into the skin and lingers as a soft, personal fragrance. Make it part of a slow evening ritual: a few quiet minutes that are only yours.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "Massage a few drops into warm, damp skin after bathing, paying extra attention to dry areas. Reapply as desired.",
+   "images": [],
+   "collections": [
+    "body-oils"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": true,
+   "sort": 18,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GPPOL4",
+     "label": "4 oz",
+     "size": "4 oz / 118 ml",
+     "price": 24.99,
+     "compareAt": 0,
+     "available": 2
+    },
+    {
+     "sku": "GPPOL1",
+     "label": "1 oz",
+     "size": "1 oz / 30 ml",
+     "price": 10,
+     "compareAt": 0,
+     "available": 4
+    }
+   ]
+  },
+  {
+   "id": "PSOOL",
+   "slug": "spiced-offering-body-oil",
+   "name": "Spiced Offering Body Oil",
+   "scent": "Spiced Offering",
+   "scentSlug": "spiced-offering",
+   "format": "Body Oil",
+   "tagline": "Warmth offered with an open heart.",
+   "shortDescription": "A silky body oil that leaves skin supple, nourished and delicately scented.",
+   "description": "Handmade in small batches, our body oil melts into the skin and lingers as a soft, personal fragrance. Make it part of a slow evening ritual: a few quiet minutes that are only yours.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "Massage a few drops into warm, damp skin after bathing, paying extra attention to dry areas. Reapply as desired.",
+   "images": [],
+   "collections": [
+    "body-oils",
+    "seasonal-collections"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": true,
+   "sort": 19,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GSOOL4",
+     "label": "4 oz",
+     "size": "4 oz / 118 ml",
+     "price": 24.99,
+     "compareAt": 0,
+     "available": 0
+    },
+    {
+     "sku": "GSOOL1",
+     "label": "1 oz",
+     "size": "1 oz / 30 ml",
+     "price": 10,
+     "compareAt": 0,
+     "available": 3
+    }
+   ]
+  },
+  {
+   "id": "PSEMS",
+   "slug": "selah-body-mist",
+   "name": "Selah Body Mist",
+   "scent": "Selah",
+   "scentSlug": "selah",
+   "format": "Body Mist",
+   "tagline": "Pause. Breathe. Rest in the quiet.",
+   "shortDescription": "A light, airy body mist for a soft veil of fragrance throughout the day.",
+   "description": "Our body mist is made for the in-between moments: before you leave the house, after a long day, or whenever you need a breath of calm. Light enough to layer and lovely on its own.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "Shake gently. Mist over skin, clothing or linens from 6 to 8 inches away. Reapply whenever you need a moment of calm.",
+   "images": [],
+   "collections": [
+    "body-mists"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": false,
+   "sort": 20,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GSEMS4",
+     "label": "4 oz",
+     "size": "4 oz / 118 ml",
+     "price": 24.99,
+     "compareAt": 0,
+     "available": 6
+    },
+    {
+     "sku": "GSEMS1",
+     "label": "1 oz",
+     "size": "1 oz / 30 ml",
+     "price": 10,
+     "compareAt": 0,
+     "available": 0
+    }
+   ]
+  },
+  {
+   "id": "PSRMS",
+   "slug": "still-royalty-body-mist",
+   "name": "Still Royalty Body Mist",
+   "scent": "Still Royalty",
+   "scentSlug": "still-royalty",
+   "format": "Body Mist",
+   "tagline": "A reminder of who you have always been.",
+   "shortDescription": "A light, airy body mist for a soft veil of fragrance throughout the day.",
+   "description": "Our body mist is made for the in-between moments: before you leave the house, after a long day, or whenever you need a breath of calm. Light enough to layer and lovely on its own.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "Shake gently. Mist over skin, clothing or linens from 6 to 8 inches away. Reapply whenever you need a moment of calm.",
+   "images": [],
+   "collections": [
+    "body-mists"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": false,
+   "sort": 21,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GSRMS4",
+     "label": "4 oz",
+     "size": "4 oz / 118 ml",
+     "price": 24.99,
+     "compareAt": 0,
+     "available": 3
+    },
+    {
+     "sku": "GSRMS1",
+     "label": "1 oz",
+     "size": "1 oz / 30 ml",
+     "price": 10,
+     "compareAt": 0,
+     "available": 0
+    }
+   ]
+  },
+  {
+   "id": "PCVMS",
+   "slug": "covered-body-mist",
+   "name": "Covered Body Mist",
+   "scent": "Covered",
+   "scentSlug": "covered",
+   "format": "Body Mist",
+   "tagline": "Wrapped in grace, held in peace.",
+   "shortDescription": "A light, airy body mist for a soft veil of fragrance throughout the day.",
+   "description": "Our body mist is made for the in-between moments: before you leave the house, after a long day, or whenever you need a breath of calm. Light enough to layer and lovely on its own.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "Shake gently. Mist over skin, clothing or linens from 6 to 8 inches away. Reapply whenever you need a moment of calm.",
+   "images": [],
+   "collections": [
+    "body-mists"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": false,
+   "sort": 22,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GCVMS4",
+     "label": "4 oz",
+     "size": "4 oz / 118 ml",
+     "price": 24.99,
+     "compareAt": 0,
+     "available": 0
+    },
+    {
+     "sku": "GCVMS1",
+     "label": "1 oz",
+     "size": "1 oz / 30 ml",
+     "price": 10,
+     "compareAt": 0,
+     "available": 0
+    }
+   ]
+  },
+  {
+   "id": "PVLMS",
+   "slug": "veil-body-mist",
+   "name": "Veil Body Mist",
+   "scent": "Veil",
+   "scentSlug": "veil",
+   "format": "Body Mist",
+   "tagline": "Soft, close and quietly sacred.",
+   "shortDescription": "A light, airy body mist for a soft veil of fragrance throughout the day.",
+   "description": "Our body mist is made for the in-between moments: before you leave the house, after a long day, or whenever you need a breath of calm. Light enough to layer and lovely on its own.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "Shake gently. Mist over skin, clothing or linens from 6 to 8 inches away. Reapply whenever you need a moment of calm.",
+   "images": [],
+   "collections": [
+    "body-mists"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": false,
+   "sort": 23,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GVLMS4",
+     "label": "4 oz",
+     "size": "4 oz / 118 ml",
+     "price": 24.99,
+     "compareAt": 0,
+     "available": 4
+    },
+    {
+     "sku": "GVLMS1",
+     "label": "1 oz",
+     "size": "1 oz / 30 ml",
+     "price": 10,
+     "compareAt": 0,
+     "available": 0
+    }
+   ]
+  },
+  {
+   "id": "PMMMS",
+   "slug": "mercy-mornings-body-mist",
+   "name": "Mercy Mornings Body Mist",
+   "scent": "Mercy Mornings",
+   "scentSlug": "mercy-mornings",
+   "format": "Body Mist",
+   "tagline": "New every morning: a gentle beginning.",
+   "shortDescription": "A light, airy body mist for a soft veil of fragrance throughout the day.",
+   "description": "Our body mist is made for the in-between moments: before you leave the house, after a long day, or whenever you need a breath of calm. Light enough to layer and lovely on its own.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "Shake gently. Mist over skin, clothing or linens from 6 to 8 inches away. Reapply whenever you need a moment of calm.",
+   "images": [],
+   "collections": [
+    "body-mists"
+   ],
+   "featured": false,
+   "bestSeller": true,
+   "newArrival": false,
+   "sort": 25,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GMMMS4",
+     "label": "4 oz",
+     "size": "4 oz / 118 ml",
+     "price": 24.99,
+     "compareAt": 0,
+     "available": 6
+    },
+    {
+     "sku": "GMMMS1",
+     "label": "1 oz",
+     "size": "1 oz / 30 ml",
+     "price": 10,
+     "compareAt": 0,
+     "available": 0
+    }
+   ]
+  },
+  {
+   "id": "PGGMS",
+   "slug": "gathered-grace-body-mist",
+   "name": "Gathered Grace Body Mist",
+   "scent": "Gathered Grace",
+   "scentSlug": "gathered-grace",
+   "format": "Body Mist",
+   "tagline": "Every small grace, gathered close.",
+   "shortDescription": "A light, airy body mist for a soft veil of fragrance throughout the day.",
+   "description": "Our body mist is made for the in-between moments: before you leave the house, after a long day, or whenever you need a breath of calm. Light enough to layer and lovely on its own.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "Shake gently. Mist over skin, clothing or linens from 6 to 8 inches away. Reapply whenever you need a moment of calm.",
+   "images": [],
+   "collections": [
+    "body-mists"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": true,
+   "sort": 26,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GGGMS4",
+     "label": "4 oz",
+     "size": "4 oz / 118 ml",
+     "price": 24.99,
+     "compareAt": 0,
+     "available": 3
+    },
+    {
+     "sku": "GGGMS1",
+     "label": "1 oz",
+     "size": "1 oz / 30 ml",
+     "price": 10,
+     "compareAt": 0,
+     "available": 0
+    }
+   ]
+  },
+  {
+   "id": "PPPMS",
+   "slug": "peach-and-promise-body-mist",
+   "name": "Peach & Promise Body Mist",
+   "scent": "Peach & Promise",
+   "scentSlug": "peach-and-promise",
+   "format": "Body Mist",
+   "tagline": "Sweet hope for the season ahead.",
+   "shortDescription": "A light, airy body mist for a soft veil of fragrance throughout the day.",
+   "description": "Our body mist is made for the in-between moments: before you leave the house, after a long day, or whenever you need a breath of calm. Light enough to layer and lovely on its own.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "Shake gently. Mist over skin, clothing or linens from 6 to 8 inches away. Reapply whenever you need a moment of calm.",
+   "images": [],
+   "collections": [
+    "body-mists"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": true,
+   "sort": 27,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GPPMS4",
+     "label": "4 oz",
+     "size": "4 oz / 118 ml",
+     "price": 24.99,
+     "compareAt": 0,
+     "available": 2
+    },
+    {
+     "sku": "GPPMS1",
+     "label": "1 oz",
+     "size": "1 oz / 30 ml",
+     "price": 10,
+     "compareAt": 0,
+     "available": 0
+    }
+   ]
+  },
+  {
+   "id": "PSOMS",
+   "slug": "spiced-offering-body-mist",
+   "name": "Spiced Offering Body Mist",
+   "scent": "Spiced Offering",
+   "scentSlug": "spiced-offering",
+   "format": "Body Mist",
+   "tagline": "Warmth offered with an open heart.",
+   "shortDescription": "A light, airy body mist for a soft veil of fragrance throughout the day.",
+   "description": "Our body mist is made for the in-between moments: before you leave the house, after a long day, or whenever you need a breath of calm. Light enough to layer and lovely on its own.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "Shake gently. Mist over skin, clothing or linens from 6 to 8 inches away. Reapply whenever you need a moment of calm.",
+   "images": [],
+   "collections": [
+    "body-mists",
+    "seasonal-collections"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": true,
+   "sort": 28,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GSOMS4",
+     "label": "4 oz",
+     "size": "4 oz / 118 ml",
+     "price": 24.99,
+     "compareAt": 0,
+     "available": 3
+    },
+    {
+     "sku": "GSOMS1",
+     "label": "1 oz",
+     "size": "1 oz / 30 ml",
+     "price": 10,
+     "compareAt": 0,
+     "available": 0
+    }
+   ]
+  },
+  {
+   "id": "PSESC",
+   "slug": "selah-sugar-scrub",
+   "name": "Selah Sugar Scrub",
+   "scent": "Selah",
+   "scentSlug": "selah",
+   "format": "Sugar Scrub",
+   "tagline": "Pause. Breathe. Rest in the quiet.",
+   "shortDescription": "A softening sugar scrub that polishes away dullness and leaves skin smooth.",
+   "description": "Our sugar scrub gently polishes and softens, leaving skin smooth and delicately scented. An unhurried ritual for the days you choose to care for yourself well.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "On damp skin, massage a small amount in gentle circles, then rinse with warm water. Use two to three times a week. Take care: oils can make the shower floor slippery.",
+   "images": [],
+   "collections": [
+    "body-scrubs"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": false,
+   "sort": 29,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GSESC",
+     "label": "4 oz",
+     "size": "4 oz / 113 g",
+     "price": 24.99,
+     "compareAt": 0,
+     "available": 0
+    }
+   ]
+  },
+  {
+   "id": "PSRSC",
+   "slug": "still-royalty-sugar-scrub",
+   "name": "Still Royalty Sugar Scrub",
+   "scent": "Still Royalty",
+   "scentSlug": "still-royalty",
+   "format": "Sugar Scrub",
+   "tagline": "A reminder of who you have always been.",
+   "shortDescription": "A softening sugar scrub that polishes away dullness and leaves skin smooth.",
+   "description": "Our sugar scrub gently polishes and softens, leaving skin smooth and delicately scented. An unhurried ritual for the days you choose to care for yourself well.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "On damp skin, massage a small amount in gentle circles, then rinse with warm water. Use two to three times a week. Take care: oils can make the shower floor slippery.",
+   "images": [],
+   "collections": [
+    "body-scrubs"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": false,
+   "sort": 30,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GSRSC",
+     "label": "4 oz",
+     "size": "4 oz / 113 g",
+     "price": 24.99,
+     "compareAt": 0,
+     "available": 0
+    }
+   ]
+  },
+  {
+   "id": "PCVSC",
+   "slug": "covered-sugar-scrub",
+   "name": "Covered Sugar Scrub",
+   "scent": "Covered",
+   "scentSlug": "covered",
+   "format": "Sugar Scrub",
+   "tagline": "Wrapped in grace, held in peace.",
+   "shortDescription": "A softening sugar scrub that polishes away dullness and leaves skin smooth.",
+   "description": "Our sugar scrub gently polishes and softens, leaving skin smooth and delicately scented. An unhurried ritual for the days you choose to care for yourself well.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "On damp skin, massage a small amount in gentle circles, then rinse with warm water. Use two to three times a week. Take care: oils can make the shower floor slippery.",
+   "images": [],
+   "collections": [
+    "body-scrubs"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": false,
+   "sort": 31,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GCVSC",
+     "label": "4 oz",
+     "size": "4 oz / 113 g",
+     "price": 24.99,
+     "compareAt": 0,
+     "available": 0
+    }
+   ]
+  },
+  {
+   "id": "PVLSC",
+   "slug": "veil-sugar-scrub",
+   "name": "Veil Sugar Scrub",
+   "scent": "Veil",
+   "scentSlug": "veil",
+   "format": "Sugar Scrub",
+   "tagline": "Soft, close and quietly sacred.",
+   "shortDescription": "A softening sugar scrub that polishes away dullness and leaves skin smooth.",
+   "description": "Our sugar scrub gently polishes and softens, leaving skin smooth and delicately scented. An unhurried ritual for the days you choose to care for yourself well.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "On damp skin, massage a small amount in gentle circles, then rinse with warm water. Use two to three times a week. Take care: oils can make the shower floor slippery.",
+   "images": [],
+   "collections": [
+    "body-scrubs"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": false,
+   "sort": 32,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GVLSC",
+     "label": "4 oz",
+     "size": "4 oz / 113 g",
+     "price": 24.99,
+     "compareAt": 0,
+     "available": 0
+    }
+   ]
+  },
+  {
+   "id": "PRHSC",
+   "slug": "return-to-her-sugar-scrub",
+   "name": "Return to Her Sugar Scrub",
+   "scent": "Return to Her",
+   "scentSlug": "return-to-her",
+   "format": "Sugar Scrub",
+   "tagline": "Come home to the woman you were created to be.",
+   "shortDescription": "A softening sugar scrub that polishes away dullness and leaves skin smooth.",
+   "description": "Our sugar scrub gently polishes and softens, leaving skin smooth and delicately scented. An unhurried ritual for the days you choose to care for yourself well.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "On damp skin, massage a small amount in gentle circles, then rinse with warm water. Use two to three times a week. Take care: oils can make the shower floor slippery.",
+   "images": [],
+   "collections": [
+    "body-scrubs"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": false,
+   "sort": 33,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GRHSC",
+     "label": "4 oz",
+     "size": "4 oz / 113 g",
+     "price": 24.99,
+     "compareAt": 0,
+     "available": 0
+    }
+   ]
+  },
+  {
+   "id": "PMMSC",
+   "slug": "mercy-mornings-sugar-scrub",
+   "name": "Mercy Mornings Sugar Scrub",
+   "scent": "Mercy Mornings",
+   "scentSlug": "mercy-mornings",
+   "format": "Sugar Scrub",
+   "tagline": "New every morning: a gentle beginning.",
+   "shortDescription": "A softening sugar scrub that polishes away dullness and leaves skin smooth.",
+   "description": "Our sugar scrub gently polishes and softens, leaving skin smooth and delicately scented. An unhurried ritual for the days you choose to care for yourself well.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "On damp skin, massage a small amount in gentle circles, then rinse with warm water. Use two to three times a week. Take care: oils can make the shower floor slippery.",
+   "images": [],
+   "collections": [
+    "body-scrubs"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": false,
+   "sort": 34,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GMMSC",
+     "label": "4 oz",
+     "size": "4 oz / 113 g",
+     "price": 24.99,
+     "compareAt": 0,
+     "available": 0
+    }
+   ]
+  },
+  {
+   "id": "PGGSC",
+   "slug": "gathered-grace-sugar-scrub",
+   "name": "Gathered Grace Sugar Scrub",
+   "scent": "Gathered Grace",
+   "scentSlug": "gathered-grace",
+   "format": "Sugar Scrub",
+   "tagline": "Every small grace, gathered close.",
+   "shortDescription": "A softening sugar scrub that polishes away dullness and leaves skin smooth.",
+   "description": "Our sugar scrub gently polishes and softens, leaving skin smooth and delicately scented. An unhurried ritual for the days you choose to care for yourself well.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "On damp skin, massage a small amount in gentle circles, then rinse with warm water. Use two to three times a week. Take care: oils can make the shower floor slippery.",
+   "images": [],
+   "collections": [
+    "body-scrubs"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": true,
+   "sort": 35,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GGGSC",
+     "label": "4 oz",
+     "size": "4 oz / 113 g",
+     "price": 24.99,
+     "compareAt": 0,
+     "available": 0
+    }
+   ]
+  },
+  {
+   "id": "PPPSC",
+   "slug": "peach-and-promise-sugar-scrub",
+   "name": "Peach & Promise Sugar Scrub",
+   "scent": "Peach & Promise",
+   "scentSlug": "peach-and-promise",
+   "format": "Sugar Scrub",
+   "tagline": "Sweet hope for the season ahead.",
+   "shortDescription": "A softening sugar scrub that polishes away dullness and leaves skin smooth.",
+   "description": "Our sugar scrub gently polishes and softens, leaving skin smooth and delicately scented. An unhurried ritual for the days you choose to care for yourself well.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "On damp skin, massage a small amount in gentle circles, then rinse with warm water. Use two to three times a week. Take care: oils can make the shower floor slippery.",
+   "images": [],
+   "collections": [
+    "body-scrubs"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": true,
+   "sort": 36,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GPPSC",
+     "label": "4 oz",
+     "size": "4 oz / 113 g",
+     "price": 24.99,
+     "compareAt": 0,
+     "available": 0
+    }
+   ]
+  },
+  {
+   "id": "PSOSC",
+   "slug": "spiced-offering-sugar-scrub",
+   "name": "Spiced Offering Sugar Scrub",
+   "scent": "Spiced Offering",
+   "scentSlug": "spiced-offering",
+   "format": "Sugar Scrub",
+   "tagline": "Warmth offered with an open heart.",
+   "shortDescription": "A softening sugar scrub that polishes away dullness and leaves skin smooth.",
+   "description": "Our sugar scrub gently polishes and softens, leaving skin smooth and delicately scented. An unhurried ritual for the days you choose to care for yourself well.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "On damp skin, massage a small amount in gentle circles, then rinse with warm water. Use two to three times a week. Take care: oils can make the shower floor slippery.",
+   "images": [],
+   "collections": [
+    "body-scrubs",
+    "seasonal-collections"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": true,
+   "sort": 37,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GSOSC",
+     "label": "4 oz",
+     "size": "4 oz / 113 g",
+     "price": 24.99,
+     "compareAt": 0,
+     "available": 0
+    }
+   ]
+  },
+  {
+   "id": "PSESP",
+   "slug": "selah-soap",
+   "name": "Selah Soap",
+   "scent": "Selah",
+   "scentSlug": "selah",
+   "format": "Soap",
+   "tagline": "Pause. Breathe. Rest in the quiet.",
+   "shortDescription": "A handmade bar that cleanses gently and leaves a soft trace of fragrance.",
+   "description": "Each bar is handmade in small batches for a gentle, creamy lather and a soft trace of fragrance. A small luxury for every day.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "Lather between wet hands or with a washcloth, cleanse, and rinse. Let the bar dry between uses so it lasts longer.",
+   "images": [],
+   "collections": [
+    "body-wash-soaps"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": false,
+   "sort": 38,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GSESP",
+     "label": "Bar",
+     "size": "4 oz / 113 g",
+     "price": 5,
+     "compareAt": 0,
+     "available": 8
+    }
+   ]
+  },
+  {
+   "id": "PSRSP",
+   "slug": "still-royalty-soap",
+   "name": "Still Royalty Soap",
+   "scent": "Still Royalty",
+   "scentSlug": "still-royalty",
+   "format": "Soap",
+   "tagline": "A reminder of who you have always been.",
+   "shortDescription": "A handmade bar that cleanses gently and leaves a soft trace of fragrance.",
+   "description": "Each bar is handmade in small batches for a gentle, creamy lather and a soft trace of fragrance. A small luxury for every day.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "Lather between wet hands or with a washcloth, cleanse, and rinse. Let the bar dry between uses so it lasts longer.",
+   "images": [],
+   "collections": [
+    "body-wash-soaps"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": false,
+   "sort": 39,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GSRSP",
+     "label": "Bar",
+     "size": "4 oz / 113 g",
+     "price": 5,
+     "compareAt": 0,
+     "available": 7
+    }
+   ]
+  },
+  {
+   "id": "PCVSP",
+   "slug": "covered-soap",
+   "name": "Covered Soap",
+   "scent": "Covered",
+   "scentSlug": "covered",
+   "format": "Soap",
+   "tagline": "Wrapped in grace, held in peace.",
+   "shortDescription": "A handmade bar that cleanses gently and leaves a soft trace of fragrance.",
+   "description": "Each bar is handmade in small batches for a gentle, creamy lather and a soft trace of fragrance. A small luxury for every day.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "Lather between wet hands or with a washcloth, cleanse, and rinse. Let the bar dry between uses so it lasts longer.",
+   "images": [],
+   "collections": [
+    "body-wash-soaps"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": false,
+   "sort": 40,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GCVSP",
+     "label": "Bar",
+     "size": "4 oz / 113 g",
+     "price": 5,
+     "compareAt": 0,
+     "available": 6
+    }
+   ]
+  },
+  {
+   "id": "PVLSP",
+   "slug": "veil-soap",
+   "name": "Veil Soap",
+   "scent": "Veil",
+   "scentSlug": "veil",
+   "format": "Soap",
+   "tagline": "Soft, close and quietly sacred.",
+   "shortDescription": "A handmade bar that cleanses gently and leaves a soft trace of fragrance.",
+   "description": "Each bar is handmade in small batches for a gentle, creamy lather and a soft trace of fragrance. A small luxury for every day.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "Lather between wet hands or with a washcloth, cleanse, and rinse. Let the bar dry between uses so it lasts longer.",
+   "images": [],
+   "collections": [
+    "body-wash-soaps"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": false,
+   "sort": 41,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GVLSP",
+     "label": "Bar",
+     "size": "4 oz / 113 g",
+     "price": 5,
+     "compareAt": 0,
+     "available": 9
+    }
+   ]
+  },
+  {
+   "id": "PRHSP",
+   "slug": "return-to-her-soap",
+   "name": "Return to Her Soap",
+   "scent": "Return to Her",
+   "scentSlug": "return-to-her",
+   "format": "Soap",
+   "tagline": "Come home to the woman you were created to be.",
+   "shortDescription": "A handmade bar that cleanses gently and leaves a soft trace of fragrance.",
+   "description": "Each bar is handmade in small batches for a gentle, creamy lather and a soft trace of fragrance. A small luxury for every day.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "Lather between wet hands or with a washcloth, cleanse, and rinse. Let the bar dry between uses so it lasts longer.",
+   "images": [],
+   "collections": [
+    "body-wash-soaps"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": false,
+   "sort": 42,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GRHSP",
+     "label": "Bar",
+     "size": "4 oz / 113 g",
+     "price": 5,
+     "compareAt": 0,
+     "available": 9
+    }
+   ]
+  },
+  {
+   "id": "PMMSP",
+   "slug": "mercy-mornings-soap",
+   "name": "Mercy Mornings Soap",
+   "scent": "Mercy Mornings",
+   "scentSlug": "mercy-mornings",
+   "format": "Soap",
+   "tagline": "New every morning: a gentle beginning.",
+   "shortDescription": "A handmade bar that cleanses gently and leaves a soft trace of fragrance.",
+   "description": "Each bar is handmade in small batches for a gentle, creamy lather and a soft trace of fragrance. A small luxury for every day.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "Lather between wet hands or with a washcloth, cleanse, and rinse. Let the bar dry between uses so it lasts longer.",
+   "images": [],
+   "collections": [
+    "body-wash-soaps"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": false,
+   "sort": 43,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GMMSP",
+     "label": "Bar",
+     "size": "4 oz / 113 g",
+     "price": 5,
+     "compareAt": 0,
+     "available": 5
+    }
+   ]
+  },
+  {
+   "id": "PGGSP",
+   "slug": "gathered-grace-soap",
+   "name": "Gathered Grace Soap",
+   "scent": "Gathered Grace",
+   "scentSlug": "gathered-grace",
+   "format": "Soap",
+   "tagline": "Every small grace, gathered close.",
+   "shortDescription": "A handmade bar that cleanses gently and leaves a soft trace of fragrance.",
+   "description": "Each bar is handmade in small batches for a gentle, creamy lather and a soft trace of fragrance. A small luxury for every day.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "Lather between wet hands or with a washcloth, cleanse, and rinse. Let the bar dry between uses so it lasts longer.",
+   "images": [],
+   "collections": [
+    "body-wash-soaps"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": true,
+   "sort": 44,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GGGSP",
+     "label": "Bar",
+     "size": "4 oz / 113 g",
+     "price": 5,
+     "compareAt": 0,
+     "available": 0
+    }
+   ]
+  },
+  {
+   "id": "PPPSP",
+   "slug": "peach-and-promise-soap",
+   "name": "Peach & Promise Soap",
+   "scent": "Peach & Promise",
+   "scentSlug": "peach-and-promise",
+   "format": "Soap",
+   "tagline": "Sweet hope for the season ahead.",
+   "shortDescription": "A handmade bar that cleanses gently and leaves a soft trace of fragrance.",
+   "description": "Each bar is handmade in small batches for a gentle, creamy lather and a soft trace of fragrance. A small luxury for every day.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "Lather between wet hands or with a washcloth, cleanse, and rinse. Let the bar dry between uses so it lasts longer.",
+   "images": [],
+   "collections": [
+    "body-wash-soaps"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": true,
+   "sort": 45,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GPPSP",
+     "label": "Bar",
+     "size": "4 oz / 113 g",
+     "price": 5,
+     "compareAt": 0,
+     "available": 0
+    }
+   ]
+  },
+  {
+   "id": "PSOSP",
+   "slug": "spiced-offering-soap",
+   "name": "Spiced Offering Soap",
+   "scent": "Spiced Offering",
+   "scentSlug": "spiced-offering",
+   "format": "Soap",
+   "tagline": "Warmth offered with an open heart.",
+   "shortDescription": "A handmade bar that cleanses gently and leaves a soft trace of fragrance.",
+   "description": "Each bar is handmade in small batches for a gentle, creamy lather and a soft trace of fragrance. A small luxury for every day.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "Lather between wet hands or with a washcloth, cleanse, and rinse. Let the bar dry between uses so it lasts longer.",
+   "images": [],
+   "collections": [
+    "body-wash-soaps",
+    "seasonal-collections"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": true,
+   "sort": 46,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GSOSP",
+     "label": "Bar",
+     "size": "4 oz / 113 g",
+     "price": 5,
+     "compareAt": 0,
+     "available": 0
+    }
+   ]
+  }
+ ],
+ "testimonials": [],
+ "faqs": [
+  {
+   "question": "How long will my order take?",
+   "answer": "Orders are handmade and packed with care. Please allow 2–4 business days for processing, then 3–7 business days for standard shipping. You will receive tracking by email when your order ships."
+  },
+  {
+   "question": "Do I need an account to order?",
+   "answer": "No. You can check out as a guest. Your order confirmation email includes your order number, which you can use with your email on our Order Status page."
+  },
+  {
+   "question": "Which payment methods do you accept?",
+   "answer": "We accept all major credit and debit cards through Stripe's secure checkout. We never see or store your full card number."
+  },
+  {
+   "question": "Can I use a discount code?",
+   "answer": "Yes. Enter your code on the checkout page in the “Add promotion code” field."
+  },
+  {
+   "question": "How should I store my products?",
+   "answer": "Keep products away from direct sunlight and heat, and close lids tightly after use. Let soap bars dry between uses."
+  },
+  {
+   "question": "Are your products safe for sensitive skin?",
+   "answer": "Every skin is different. Please review the ingredients on each product page and patch test on a small area first. Discontinue use if irritation occurs."
+  }
+ ]
+}
