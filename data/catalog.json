@@ -4,16 +4,16 @@
   "storeName": "Glorivé",
   "siteUrl": "https://preview.glorive2him.com",
   "contactEmail": "",
-  "instagram": "",
+  "instagram": "https://www.instagram.com/glorive2him",
   "facebook": "",
-  "tiktok": "",
+  "tiktok": "https://www.tiktok.com/@glorive2him",
   "pinterest": "",
-  "shipFlat": 6.95,
-  "shipFreeOver": 75,
+  "shipFlat": 5,
+  "shipFreeOver": 70,
   "shipLabel": "Standard shipping (3–7 business days)",
-  "pickupEnabled": false,
-  "pickupLabel": "Local pickup (we will email you when it is ready)",
-  "taxMode": "none"
+  "pickupEnabled": true,
+  "pickupLabel": "Local pickup, Birmingham",
+  "taxMode": "stripe"
  },
  "content": {
   "announcement": "Complimentary shipping on orders over $75",
@@ -94,20 +94,6 @@
    "slug": "gift-sets-bundles",
    "name": "Gift Sets & Bundles",
    "description": "Thoughtful gifts for the women you love, and for yourself.",
-   "image": "",
-   "kind": "products"
-  },
-  {
-   "slug": "mens-collection",
-   "name": "Men's Collection",
-   "description": "Grounded, warm essentials for him.",
-   "image": "",
-   "kind": "products"
-  },
-  {
-   "slug": "seasonal-collections",
-   "name": "Seasonal Collections",
-   "description": "Limited fragrances for this season only.",
    "image": "",
    "kind": "products"
   }
@@ -841,8 +827,7 @@
    "directions": "Massage a few drops into warm, damp skin after bathing, paying extra attention to dry areas. Reapply as desired.",
    "images": [],
    "collections": [
-    "body-oils",
-    "seasonal-collections"
+    "body-oils"
    ],
    "featured": false,
    "bestSeller": false,
@@ -1226,8 +1211,7 @@
    "directions": "Shake gently. Mist over skin, clothing or linens from 6 to 8 inches away. Reapply whenever you need a moment of calm.",
    "images": [],
    "collections": [
-    "body-mists",
-    "seasonal-collections"
+    "body-mists"
    ],
    "featured": false,
    "bestSeller": false,
@@ -1595,8 +1579,7 @@
    "directions": "On damp skin, massage a small amount in gentle circles, then rinse with warm water. Use two to three times a week. Take care: oils can make the shower floor slippery.",
    "images": [],
    "collections": [
-    "body-scrubs",
-    "seasonal-collections"
+    "body-scrubs"
    ],
    "featured": false,
    "bestSeller": false,
@@ -1956,8 +1939,7 @@
    "directions": "Lather between wet hands or with a washcloth, cleanse, and rinse. Let the bar dry between uses so it lasts longer.",
    "images": [],
    "collections": [
-    "body-wash-soaps",
-    "seasonal-collections"
+    "body-wash-soaps"
    ],
    "featured": false,
    "bestSeller": false,
