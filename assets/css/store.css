@@ -507,3 +507,14 @@ label.field input, label.field textarea, label.field select { margin-top: 8px; l
 .summary, .receipt, .help-card, .notes div, .editorial .copy { border: 1px solid var(--line); }
 .quiz-option > span { background: #fff; }
 .quiz-option input:checked + span { background: #fdfbf7; }
+
+/* Fragrance stories (Valerie's copy): headings, paragraphs and lists */
+.story { text-align: left; }
+.story > p { color: var(--brown); font-size: 1.05rem; line-height: 1.8; }
+.story > p:first-of-type { font: 400 clamp(1.2rem, 2.2vw, 1.45rem)/1.6 var(--serif); color: var(--ink); }
+.story h3 { font: 500 .78rem/1.4 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--gold-deep); margin: 2.2em 0 .8em; padding-top: 1.6em; border-top: 1px solid var(--line); }
+.story .ticks { margin-bottom: 1.2em; }
+.story > p:last-child { font: italic 400 1.25rem/1.5 var(--serif); color: var(--ink); text-align: center; margin-top: 2.2em; }
+.pdp-story { border-top: 1px solid var(--line); }
+.pdp-story h2.script { font-size: clamp(3rem, 7vw, 4.2rem); margin: 0; }
+.notes.one { grid-template-columns: 1fr; max-width: 360px; margin-left: auto; margin-right: auto; }

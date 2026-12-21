@@ -25,6 +25,15 @@ const BUILD = Date.now().toString(36);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const money = n => '$' + Number(n || 0).toFixed(2);
 const paras = s => String(s || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
+// Rich text typed in the sheet: blank lines split paragraphs, "## " starts a heading, "* " lines make a list.
+const rich = s => String(s || '').split(/\n\s*\n/).map(b => b.trim()).filter(Boolean).map(b => {
+  if (b.startsWith('## ')) return `<h3>${esc(b.slice(3).trim())}</h3>`;
+  const lines = b.split('\n').map(l => l.trim());
+  if (lines.every(l => /^[*•-]\s+/.test(l))) return `<ul class="ticks">${lines.map(l => `<li>${esc(l.replace(/^[*•-]\s+/, ''))}</li>`).join('')}</ul>`;
+  return `<p>${lines.map(esc).join('<br>')}</p>`;
+}).join('');
+// Top / Heart / Base, or a single "Notes" line when a fragrance has one note.
+const noteRows = n => { const r = [['Top', n.top], ['Heart', n.heart], ['Base', n.base]].filter(([, v]) => v); return r.length === 1 ? [['Notes', r[0][1]]] : r; };
 const jsonScript = (id, data) => `<script type="application/json" id="${id}">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 const ld = data => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 const abs = p => SITE + p;
@@ -328,10 +337,11 @@ for (const c of collections) {
 for (const s of scents) {
   const url = `/fragrances/${s.slug}/`;
   const list = P.filter(p => p.scentSlug === s.slug);
-  const notes = [['Top', s.notes.top], ['Heart', s.notes.heart], ['Base', s.notes.base]].filter(([, v]) => v);
+  const notes = noteRows(s.notes);
   const body = `<section class="page-head wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/collections/fragrance-collections/">Fragrances</a> / ${esc(s.name)}</p><div class="scent-hero"><p class="eyebrow">The fragrance</p><h1 class="script">${esc(s.name)}</h1><p class="lede">${esc(s.tagline)}</p></div></section>
 ${s.image ? `<div class="wrap"><div class="banner">${img(s.image, s.name, { eager: true, widths: [800, 1600, 2400], w: 1600, h: 900 })}</div></div>` : ''}
-${s.story || notes.length ? `<section class="section tight"><div class="wrap narrow center">${s.story ? `<div class="prose">${paras(s.story)}</div>` : ''}${notes.length ? `<dl class="notes">${notes.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}</div></section>` : ''}
+${notes.length ? `<section class="section tight"><div class="wrap narrow center"><dl class="notes${notes.length === 1 ? ' one' : ''}">${notes.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div></section>` : ''}
+${s.story ? `<section class="section tight"><div class="wrap narrow"><div class="story">${rich(s.story)}</div></div></section>` : ''}
 <div class="wrap">${list.length ? grid(list, 'four') : '<p class="empty">Coming soon.</p>'}</div><div class="section tight"></div>`;
   emit(url, page({ url, title: `${s.name} Fragrance Collection`, description: `${s.name}: ${s.tagline} Shop ${s.name} body oil, body mist, sugar scrub and soap.`, body, image: s.image, data: { skus: skuData(list) } }));
 }
@@ -429,7 +439,7 @@ for (const p of P) {
   const first = p.variants.find(v => v.available > 0) || p.variants[0];
   const scent = scents.find(s => s.slug === p.scentSlug);
   const related = [...P.filter(x => x.id !== p.id && x.scentSlug && x.scentSlug === p.scentSlug), ...P.filter(x => x.id !== p.id && x.format === p.format && x.scentSlug !== p.scentSlug)].slice(0, 4);
-  const notes = [['Top', p.notes.top], ['Heart', p.notes.heart], ['Base', p.notes.base]].filter(([, v]) => v);
+  const notes = noteRows(p.notes);
   const main = isImg(ims[0]) ? img(ims[0], p.name, { eager: true, cls: 'photo', sizes: '(min-width:900px) 55vw, 100vw', widths: [600, 1000, 1600] }) : `<img src="${esc(ims[0])}" alt="${esc(p.name)}" width="240" height="240">`;
   const thumbs = ims.length > 1 ? `<div class="thumbs">${ims.map((u, i) => `<button type="button" data-thumb="${esc(sized(u, 1600))}" data-thumb-set="${esc([600, 1000, 1600].map(w => `${sized(u, w)} ${w}w`).join(', '))}" aria-label="Show photo ${i + 1}" aria-current="${i === 0}">${img(u, '', { widths: [200, 400], sizes: '20vw', w: 200, h: 200 })}</button>`).join('')}</div>` : '';
   const sizeLabel = p.variants.length > 1 ? 'Size' : '';
@@ -461,6 +471,7 @@ for (const p of P) {
     <div class="details">${details.map(([h, c], i) => `<details${i === 0 ? ' open' : ''}><summary>${h}</summary><div class="content">${c}</div></details>`).join('')}</div>
   </div>
 </div></div>
+${scent && scent.story ? `<section class="section pdp-story"><div class="wrap narrow"><p class="eyebrow center">The fragrance</p><h2 class="script center">${esc(scent.name)}</h2><p class="lede center">${esc(scent.tagline)}</p><div class="story">${rich(scent.story)}</div></div></section>` : ''}
 ${related.length ? section('You may also love', related, { cls: 'cream' }) : ''}`;
   emit(url, page({
     url, title: p.seoTitle || `${p.name}${first.size ? ' ' + first.size.split('/')[0].trim() : ''}`, current: '/shop/',
