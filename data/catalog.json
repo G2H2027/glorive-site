@@ -522,7 +522,7 @@
      "size": "1 oz / 30 ml",
      "price": 10,
      "compareAt": 0,
-     "available": 0
+     "available": 3
     }
    ]
   },
@@ -572,7 +572,7 @@
      "size": "1 oz / 30 ml",
      "price": 10,
      "compareAt": 0,
-     "available": 0
+     "available": 2
     }
    ]
   },
@@ -622,7 +622,7 @@
      "size": "1 oz / 30 ml",
      "price": 10,
      "compareAt": 0,
-     "available": 0
+     "available": 1
     }
    ]
   },
@@ -672,7 +672,7 @@
      "size": "1 oz / 30 ml",
      "price": 10,
      "compareAt": 0,
-     "available": 0
+     "available": 1
     }
    ]
   },
@@ -722,7 +722,7 @@
      "size": "1 oz / 30 ml",
      "price": 10,
      "compareAt": 0,
-     "available": 4
+     "available": 2
     }
    ]
   },
@@ -870,7 +870,7 @@
      "size": "1 oz / 30 ml",
      "price": 10,
      "compareAt": 0,
-     "available": 3
+     "available": 0
     }
    ]
   },
@@ -920,7 +920,7 @@
      "size": "1 oz / 30 ml",
      "price": 10,
      "compareAt": 0,
-     "available": 0
+     "available": 4
     }
    ]
   },
@@ -970,7 +970,7 @@
      "size": "1 oz / 30 ml",
      "price": 10,
      "compareAt": 0,
-     "available": 0
+     "available": 3
     }
    ]
   },
@@ -1012,7 +1012,7 @@
      "size": "4 oz / 118 ml",
      "price": 24.99,
      "compareAt": 0,
-     "available": 0
+     "available": 2
     },
     {
      "sku": "GCVMS1",
@@ -1020,7 +1020,7 @@
      "size": "1 oz / 30 ml",
      "price": 10,
      "compareAt": 0,
-     "available": 0
+     "available": 2
     }
    ]
   },
@@ -1070,7 +1070,7 @@
      "size": "1 oz / 30 ml",
      "price": 10,
      "compareAt": 0,
-     "available": 0
+     "available": 2
     }
    ]
   },
@@ -1120,7 +1120,7 @@
      "size": "1 oz / 30 ml",
      "price": 10,
      "compareAt": 0,
-     "available": 0
+     "available": 5
     }
    ]
   },
@@ -1170,7 +1170,7 @@
      "size": "1 oz / 30 ml",
      "price": 10,
      "compareAt": 0,
-     "available": 0
+     "available": 3
     }
    ]
   },
@@ -1220,7 +1220,7 @@
      "size": "1 oz / 30 ml",
      "price": 10,
      "compareAt": 0,
-     "available": 0
+     "available": 3
     }
    ]
   },
@@ -1260,7 +1260,7 @@
      "size": "4 oz / 118 ml",
      "price": 24.99,
      "compareAt": 0,
-     "available": 3
+     "available": 0
     },
     {
      "sku": "GSOMS1",
@@ -1310,7 +1310,7 @@
      "size": "4 oz / 113 g",
      "price": 24.99,
      "compareAt": 0,
-     "available": 0
+     "available": 4
     }
    ]
   },
@@ -1352,7 +1352,7 @@
      "size": "4 oz / 113 g",
      "price": 24.99,
      "compareAt": 0,
-     "available": 0
+     "available": 4
     }
    ]
   },
@@ -1394,7 +1394,7 @@
      "size": "4 oz / 113 g",
      "price": 24.99,
      "compareAt": 0,
-     "available": 0
+     "available": 2
     }
    ]
   },
@@ -1436,7 +1436,7 @@
      "size": "4 oz / 113 g",
      "price": 24.99,
      "compareAt": 0,
-     "available": 0
+     "available": 2
     }
    ]
   },
@@ -1478,7 +1478,7 @@
      "size": "4 oz / 113 g",
      "price": 24.99,
      "compareAt": 0,
-     "available": 0
+     "available": 2
     }
    ]
   },
@@ -1520,7 +1520,7 @@
      "size": "4 oz / 113 g",
      "price": 24.99,
      "compareAt": 0,
-     "available": 0
+     "available": 2
     }
    ]
   },
@@ -1562,7 +1562,7 @@
      "size": "4 oz / 113 g",
      "price": 24.99,
      "compareAt": 0,
-     "available": 0
+     "available": 2
     }
    ]
   },
@@ -1604,7 +1604,7 @@
      "size": "4 oz / 113 g",
      "price": 24.99,
      "compareAt": 0,
-     "available": 0
+     "available": 2
     }
    ]
   },
@@ -1665,7 +1665,9 @@
    },
    "ingredients": "",
    "directions": "Lather between wet hands or with a washcloth, cleanse, and rinse. Let the bar dry between uses so it lasts longer.",
-   "images": [],
+   "images": [
+    "https://lh3.googleusercontent.com/d/1X8SBYJnNitj3OS_wDyFUKouI5bQnqA2m"
+   ],
    "collections": [
     "body-wash-soaps"
    ],
@@ -1936,7 +1938,7 @@
      "size": "4 oz / 113 g",
      "price": 5,
      "compareAt": 0,
-     "available": 0
+     "available": 2
     }
    ]
   },
@@ -1978,7 +1980,7 @@
      "size": "4 oz / 113 g",
      "price": 5,
      "compareAt": 0,
-     "available": 0
+     "available": 2
     }
    ]
   },
@@ -2019,6 +2021,48 @@
      "price": 5,
      "compareAt": 0,
      "available": 0
+    }
+   ]
+  },
+  {
+   "id": "PHJ",
+   "slug": "the-hunger-journal",
+   "name": "The Hunger Journal",
+   "scent": "",
+   "scentSlug": "",
+   "format": "Journal",
+   "tagline": "A guided journal for the woman who is ready to go deeper.",
+   "shortDescription": "A 21-Day Fasting and Prayer Companion for the Soul That Is Ready to Go Deeper",
+   "description": "You have felt the distance.\n\nThe prayers that stopped somewhere between your mouth and the ceiling. The Bible open on the table while something inside you stayed closed. That ache is not failure. It is an invitation.\n\nThe Hunger Journal is a guided 21-day fasting and prayer companion for believers who are done going through the motions. Whether this is your first fast or a return to a practice you let go of, these pages meet you where you are. No performance is required, only honesty and hunger.\n\nEvery day gives you a place to:\n\nSet your intention in the morning before the day takes over\nAnchor your fast in Scripture with two verses per day\nPray with direction through a prompt that pushes past surface-level words\nLog your cravings and see what is really underneath them\nReflect in the evening on what God said and what you will carry forward\n\nThe fast you have been putting off has a starting point. It starts with this page.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "",
+   "images": [
+    "https://lh3.googleusercontent.com/d/1avrRQfkMU3UE6CCjQ_em0WOpAwJMxaIm"
+   ],
+   "collections": [
+    "gift-sets-bundles"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": false,
+   "sort": 200,
+   "popularity": 0,
+   "createdAt": "2026-12-20T00:00:00.000Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GHJ",
+     "label": "Journal",
+     "size": "",
+     "price": 15,
+     "compareAt": 0,
+     "available": 3
     }
    ]
   }
