@@ -881,7 +881,7 @@
    "bestSeller": false,
    "newArrival": false,
    "sort": 20,
-   "popularity": 0,
+   "popularity": 1,
    "createdAt": "2026-12-20T00:00:00.000Z",
    "seoTitle": "",
    "seoDescription": "",
@@ -892,7 +892,7 @@
      "size": "4 oz / 118 ml",
      "price": 24.99,
      "compareAt": 0,
-     "available": 6
+     "available": 5
     },
     {
      "sku": "GSEMS1",
