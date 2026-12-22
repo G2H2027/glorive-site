@@ -393,7 +393,7 @@ if (scents.length) {
     const slug = `${scents[0].slug}-${fmt}`, p = P.find(x => x.slug === slug);
     return (p && p.images && p.images[0]) || render(slug);
   };
-  const introImg = T.heroImageMobile || render('hero-mobile');
+  const introImg = T.findYourScentBannerImage || T.heroImageMobile || render('hero-mobile');
   const body = `<nav class="subnav" aria-label="On this page"><div class="wrap subnav-row"><p class="subnav-title">Find Your <span class="script">Fragrance</span></p><ul>${sub.map(([id, l]) => `<li><a href="#${id}">${l}</a></li>`).join('')}</ul></div></nav>
 <section class="ff-intro" id="intro"><div class="wrap ff-intro-row">
   <div class="ff-intro-copy"><p class="eyebrow">The Glorivé fragrance house</p><h1>Find Your <span class="script">Fragrance</span></h1>
