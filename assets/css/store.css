@@ -254,6 +254,8 @@ label.field input, label.field textarea, label.field select { margin-top: 8px; l
 .banner { aspect-ratio: 3 / 2; overflow: hidden; background: var(--champagne); margin-bottom: 8px; }
 .banner img { width: 100%; height: 100%; object-fit: cover; }
 @media (min-width: 800px) { .banner { aspect-ratio: 16 / 6; } }
+.photo-whole { max-width: 720px; margin: 0 auto 8px; }
+.photo-whole img { width: 100%; height: auto; }
 
 /* shop toolbar */
 .toolbar { display: grid; gap: 12px; margin-bottom: 32px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }

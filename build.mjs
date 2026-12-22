@@ -17,6 +17,8 @@ let C = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
 if (C.ok !== undefined) C = C.data; // raw API response
 const S = C.settings || {};
 const T = C.content || {};
+// the store sends some uploaded photos as "drive:ID"; turn those into web addresses
+for (const k of Object.keys(T)) if (/^drive:[\w-]+$/.test(T[k])) T[k] = `https://lh3.googleusercontent.com/d/${T[k].slice(6)}`;
 const SITE = (process.env.SITE_URL || S.siteUrl || 'https://glorive2him.com').replace(/\/+$/, '');
 const STORE = S.storeName || 'Glorivé';
 const BUILD = Date.now().toString(36);
@@ -494,7 +496,7 @@ emit('/about/', page({
   <div class="split-media">${img(T.aboutImage || render('hero-mobile'), T.aboutTitle, { eager: true, sizes: '(min-width:900px) 50vw, 100vw', w: 1200, h: 1500 })}</div>
   <div class="prose dropcap-wrap">${paras(T.aboutBody).replace('<p>', '<p class="dropcap">')}<p class="pdp-tagline">${esc(T.aboutClosing)}</p></div>
 </div></section>
-${T.aboutImage2 ? `<div class="wrap"><div class="banner">${img(T.aboutImage2, '', { widths: [800, 1600, 2400], w: 1600, h: 1067 })}</div></div>` : ''}
+${T.aboutImage2 ? `<div class="wrap"><div class="photo-whole">${img(T.aboutImage2, '', { sizes: '(min-width:800px) 720px, 100vw', w: 1200, h: 1500 })}</div></div>` : ''}
 <section class="section cream center"><div class="wrap narrow"><h2>${esc(T.philosophyTitle)}</h2><p class="lede">${esc(T.philosophyText)}</p><a class="btn" href="/shop/">Shop the collection</a></div></section>`,
   image: T.aboutImage
 }));
