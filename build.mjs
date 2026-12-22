@@ -61,6 +61,8 @@ function placeholder(p) {
 const RENDERS = path.join(root, 'assets/renders');
 const render = slug => (fs.existsSync(path.join(RENDERS, slug + '.webp')) ? `/assets/renders/${slug}.webp` : '');
 const productImages = p => (p.images && p.images.length ? p.images : [render(p.slug) || `/assets/ph/${p.slug}.svg`]);
+// book and journal covers are shown whole; bottle and jar photos fill their square
+const photoCls = p => (['Book', 'Journal'].includes(p.format) ? 'photo whole' : 'photo');
 const isImg = u => isPhoto(u) || /^\/assets\/renders\//.test(u || '');
 const scentImage = s => s.image || render(`${s.slug}-body-oil`) || '';
 
@@ -192,7 +194,7 @@ function card(p, { sizes = '(min-width:1100px) 25vw, (min-width:760px) 33vw, 50v
   const out = !inStock(p);
   const badge = out ? '<span class="badge out">Sold out</span>' : p.newArrival ? '<span class="badge">New</span>' : p.bestSeller ? '<span class="badge">Best seller</span>' : '';
   const media = isImg(ims[0])
-    ? img(ims[0], `${p.name}`, { sizes, cls: 'photo', widths: [400, 800, 1200] }) + (ims[1] ? img(ims[1], '', { sizes, cls: 'photo alt', widths: [400, 800, 1200] }) : '')
+    ? img(ims[0], `${p.name}`, { sizes, cls: photoCls(p), widths: [400, 800, 1200] }) + (ims[1] ? img(ims[1], '', { sizes, cls: `${photoCls(p)} alt`, widths: [400, 800, 1200] }) : '')
     : `<img src="${esc(ims[0])}" alt="${esc(p.name)}" width="240" height="240" loading="lazy">`;
   const sizesHtml = p.variants.length > 1 ? `<fieldset class="sizes"><legend class="sr-only">Size for ${esc(p.name)}</legend>${p.variants.map(v => `<label><input type="radio" name="size-${esc(p.id)}" value="${esc(v.sku)}" data-sku="${esc(v.sku)}"${v.sku === first.sku ? ' checked' : ''}${v.available > 0 ? '' : ' disabled'}><span>${esc(v.label)}</span></label>`).join('')}</fieldset>` : '';
   return `<article class="card" data-product="${esc(p.id)}" data-category="${esc(p.collections.join(' '))}" data-scent="${esc(p.scentSlug)}" data-price="${Math.min(...p.variants.map(v => v.price))}" data-pop="${p.popularity}" data-new="${esc(p.createdAt)}" data-sort="${p.sort}" data-name="${esc((p.name + ' ' + p.scent + ' ' + p.format).toLowerCase())}">
@@ -434,7 +436,7 @@ for (const p of P) {
   const scent = scents.find(s => s.slug === p.scentSlug);
   const related = [...P.filter(x => x.id !== p.id && x.scentSlug && x.scentSlug === p.scentSlug), ...P.filter(x => x.id !== p.id && x.format === p.format && x.scentSlug !== p.scentSlug)].slice(0, 4);
   const notes = noteRows(p.notes);
-  const main = isImg(ims[0]) ? img(ims[0], p.name, { eager: true, cls: 'photo', sizes: '(min-width:900px) 55vw, 100vw', widths: [600, 1000, 1600] }) : `<img src="${esc(ims[0])}" alt="${esc(p.name)}" width="240" height="240">`;
+  const main = isImg(ims[0]) ? img(ims[0], p.name, { eager: true, cls: photoCls(p), sizes: '(min-width:900px) 55vw, 100vw', widths: [600, 1000, 1600] }) : `<img src="${esc(ims[0])}" alt="${esc(p.name)}" width="240" height="240">`;
   const thumbs = ims.length > 1 ? `<div class="thumbs">${ims.map((u, i) => `<button type="button" data-thumb="${esc(sized(u, 1600))}" data-thumb-set="${esc([600, 1000, 1600].map(w => `${sized(u, w)} ${w}w`).join(', '))}" aria-label="Show photo ${i + 1}" aria-current="${i === 0}">${img(u, '', { widths: [200, 400], sizes: '20vw', w: 200, h: 200 })}</button>`).join('')}</div>` : '';
   const sizeLabel = p.variants.length > 1 ? 'Size' : '';
   const details = [
