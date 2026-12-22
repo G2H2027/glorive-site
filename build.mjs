@@ -21,6 +21,36 @@ const SITE = (process.env.SITE_URL || S.siteUrl || 'https://glorive2him.com').re
 const STORE = S.storeName || 'Glorivé';
 const BUILD = Date.now().toString(36);
 
+// Search titles and descriptions for pages that have no SEO fields in the store sheet.
+// Titles get " | Glorivé" added. Descriptions stay under 158 characters.
+const SEO = {
+  home: ['Luxury Body Care, Body Oils & Fragrance Mists', 'Handmade luxury body care by Glorivé: body oils, fragrance mists, sugar scrubs and soaps in nine signature scents. Self-care for the woman who gives so much.'],
+  shop: ['Shop Luxury Body Oils, Mists, Scrubs & Soaps', 'Shop all Glorivé body care: small-batch body oils, fragrance mists, sugar scrubs and handmade soaps in nine signature scents made for layering.'],
+  finder: ['Fragrance Quiz: Find Your Signature Scent', 'Answer five gentle questions and meet your Glorivé fragrance. Explore scent families and learn how to layer body oil and fragrance mist.'],
+  about: ['Our Story: Self-Care Made by Hand', 'Meet Valerie Wilson, the maker behind Glorivé, and the reason for small-batch body care made for women learning to care for themselves again.'],
+  collections: {
+    'body-oils': ['Luxury Body Oils, Handmade in Small Batches', 'Silky handmade body oils with coconut, sweet almond and jojoba oils. Nine signature scents in 4 oz and 1 oz. Made to layer with our fragrance mists.'],
+    'body-scrubs': ['Sugar Body Scrubs for Smooth, Soft Skin', 'Handmade sugar body scrubs that polish away dullness and leave skin smooth. Choose from nine Glorivé scents, from ripe peach to amberwood.'],
+    'body-mists': ['Fragrance Mists & Body Mists for Women', 'Light, airy fragrance mists for skin, clothing and linens. Nine signature Glorivé scents in 4 oz and 1 oz, made to layer over body oil.'],
+    'body-wash-soaps': ['Handmade Soap Bars in Nine Signature Scents', 'Handmade soap bars with a gentle, creamy lather and a soft trace of fragrance. Begin your feminine self-care ritual here.'],
+    'gift-sets-bundles': ['Self-Care Gifts & Guided Journals for Women', 'Thoughtful self-care gifts for women. Discover The Hunger Journal, a 21-day guided fasting and prayer companion from Glorivé.']
+  },
+  scents: {
+    'selah': ['Bergamot, Ginger & Black Tea', 'Selah is a warm citrus spice of bergamot, orange, ginger, cinnamon and black tea. Shop the body oil, fragrance mist, scrub and soap.'],
+    'still-royalty': ['Saffron, Jasmine & Amberwood', 'Still Royalty is a radiant amber wood of saffron, jasmine, amberwood, fir resin and cedar. Shop the body oil, fragrance mist, scrub and soap.'],
+    'covered': ['Blackcurrant, Birch & Oakmoss', 'Covered layers pineapple and blackcurrant over birch, patchouli, oakmoss and musk. Shop the body oil, fragrance mist, scrub and soap.'],
+    'veil': ['Green Apple, Rose & Sugared Musk', 'Veil is a sugared fruity floral of green apple, strawberry, peach, rose and musk. Shop the body oil, fragrance mist, scrub and soap.'],
+    'return-to-her': ['Strawberry, Peony & Cedarwood', 'Return to Her pairs strawberry and raspberry with jasmine, peony and cedarwood. Shop the body oil, fragrance mist, scrub and soap.'],
+    'mercy-mornings': ['Peach, Currant & Vanilla', 'Mercy Mornings is a bright fruity floral of peach, citrus, plum, currant and vanilla. Shop the body oil, fragrance mist, scrub and soap.'],
+    'gathered-grace': ['Soft, Clean Musk', 'Gathered Grace is a soft, clean musk that stays close to the skin. Shop the body oil, fragrance mist, sugar scrub and soap, and layer it.'],
+    'peach-and-promise': ['Ripe, Sunny Peach', 'Peach & Promise is pure, sun-warmed peach. Shop the handmade body oil, fragrance mist, sugar scrub and soap, alone or layered.'],
+    'spiced-offering': ['Warm Spice, Sweet & Cozy', 'Spiced Offering is a warm, sweet spice for cooler days. Discover the handmade body oil, fragrance mist, sugar scrub and soap.']
+  }
+};
+// Alt text in plain words: what the product is, by whom, in which size.
+const ALT_FORMAT = { 'Body Oil': 'handmade body oil', 'Body Mist': 'fragrance body mist', 'Sugar Scrub': 'sugar body scrub', 'Soap': 'handmade soap bar', 'Journal': 'guided 21-day fasting and prayer journal' };
+const altFor = p => `${p.scent || p.name} ${ALT_FORMAT[p.format] || ''} by ${STORE}`.replace(/\s+/g, ' ');
+
 // ------------------------------------------------------------------ helpers
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const money = n => '$' + Number(n || 0).toFixed(2);
@@ -113,7 +143,7 @@ function footer() {
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="footer-logo" href="/"><img src="/assets/img/glorive-logo-160.png" alt="${esc(STORE)}" width="160" height="172" loading="lazy"></a>
-        <p>${esc(T.introText ? truncate(T.introText, 160) : 'Handmade body care for softness, restoration and intentional living.')}</p>
+        <p>${esc(T.introText ? truncate(T.introText, 160) : 'Small-batch body care for women learning to slow down.')}</p>
         ${S.contactEmail ? `<p><a href="mailto:${esc(S.contactEmail)}">${esc(S.contactEmail)}</a></p>` : ''}
       </div>
       <div><h4>Shop</h4><ul><li><a href="/shop/">Shop All</a></li>${navCollections.slice(0, 6).map(c => `<li><a href="/collections/${c.slug}/">${esc(c.name)}</a></li>`).join('')}</ul></div>
@@ -136,7 +166,7 @@ function bagDrawer() {
 }
 
 function page({ url, title, description, body, image, jsonld = [], noindex = false, current, data }) {
-  const fullTitle = title ? `${title} | ${STORE}` : `${STORE} | ${T.heroTitle || 'Luxury handmade body care'}`;
+  const fullTitle = title ? `${title} | ${STORE}` : `${STORE} | ${SEO.home[0]}`;
   const desc = truncate(description || T.introText || T.heroText || '', 158);
   const ogImage = image && isPhoto(image) ? sized(image, 1200) : image && /^\/assets\//.test(image) ? abs(image) : abs('/assets/img/glorive-logo-640.png');
   const csp = [
@@ -192,7 +222,7 @@ function card(p, { sizes = '(min-width:1100px) 25vw, (min-width:760px) 33vw, 50v
   const out = !inStock(p);
   const badge = out ? '<span class="badge out">Sold out</span>' : p.newArrival ? '<span class="badge">New</span>' : p.bestSeller ? '<span class="badge">Best seller</span>' : '';
   const media = isImg(ims[0])
-    ? img(ims[0], `${p.name}`, { sizes, cls: 'photo', widths: [400, 800, 1200] }) + (ims[1] ? img(ims[1], '', { sizes, cls: 'photo alt', widths: [400, 800, 1200] }) : '')
+    ? img(ims[0], altFor(p), { sizes, cls: 'photo', widths: [400, 800, 1200] }) + (ims[1] ? img(ims[1], '', { sizes, cls: 'photo alt', widths: [400, 800, 1200] }) : '')
     : `<img src="${esc(ims[0])}" alt="${esc(p.name)}" width="240" height="240" loading="lazy">`;
   const sizesHtml = p.variants.length > 1 ? `<fieldset class="sizes"><legend class="sr-only">Size for ${esc(p.name)}</legend>${p.variants.map(v => `<label><input type="radio" name="size-${esc(p.id)}" value="${esc(v.sku)}" data-sku="${esc(v.sku)}"${v.sku === first.sku ? ' checked' : ''}${v.available > 0 ? '' : ' disabled'}><span>${esc(v.label)}</span></label>`).join('')}</fieldset>` : '';
   return `<article class="card" data-product="${esc(p.id)}" data-category="${esc(p.collections.join(' '))}" data-scent="${esc(p.scentSlug)}" data-price="${Math.min(...p.variants.map(v => v.price))}" data-pop="${p.popularity}" data-new="${esc(p.createdAt)}" data-sort="${p.sort}" data-name="${esc((p.name + ' ' + p.scent + ' ' + p.format).toLowerCase())}">
@@ -219,12 +249,12 @@ function skuData(list) {
   return o;
 }
 
-function section(title, list, { eyebrow = '', link = '', cls = '' } = {}) {
+function section(title, list, { eyebrow = '', link = '', cta = 'Explore the full collection', cls = '' } = {}) {
   if (!list.length) return '';
   return `<section class="section ${cls}"><div class="wrap">
   <div class="section-title">${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ''}<h2>${esc(title)}</h2></div>
   ${grid(list)}
-  ${link ? `<p class="center more"><a class="btn ghost" href="${link}">View all</a></p>` : ''}
+  ${link ? `<p class="center more"><a class="btn ghost" href="${link}">${esc(cta)}</a></p>` : ''}
 </div></section>`;
 }
 
@@ -232,14 +262,14 @@ function collectionTile(c) {
   const first = P.find(p => p.collections.includes(c.slug));
   const pic = c.image || (first ? productImages(first)[0] : '');
   const media = isImg(pic) ? img(pic, '', { sizes: '(min-width:900px) 25vw, 50vw', widths: [400, 800, 1200] }) : `<img class="tile-mark" src="/assets/img/glorive-logo-160.png" alt="" width="160" height="172" loading="lazy">`;
-  return `<a class="tile${isImg(pic) ? '' : ' plain'}" href="/collections/${c.slug}/">${media}<span class="tile-label"><strong>${esc(c.name)}</strong><span>Discover</span></span></a>`;
+  return `<a class="tile${isImg(pic) ? '' : ' plain'}" href="/collections/${c.slug}/">${media}<span class="tile-label"><strong>${esc(c.name)}</strong><span>Shop now</span></span></a>`;
 }
 
 function finderCard(s) {
   const pic = scentImage(s);
   const notes = [s.notes.top, s.notes.heart, s.notes.base].filter(Boolean).join(' · ');
-  return `<a class="finder-card" href="/fragrances/${s.slug}/">${pic ? img(pic, `${s.name} by ${STORE}`, { sizes: '(min-width:1100px) 22vw, (min-width:700px) 30vw, 72vw', widths: [400, 800], w: 800, h: 800 }) : ''}
-  <span class="finder-body"><span class="script">${esc(s.name)}</span><span class="finder-tag">${esc(s.tagline)}</span>${notes ? `<span class="finder-notes">${esc(notes)}</span>` : ''}<span class="link">Discover</span></span></a>`;
+  return `<a class="finder-card" href="/fragrances/${s.slug}/">${pic ? img(pic, `${s.name} fragrance by ${STORE}`, { sizes: '(min-width:1100px) 22vw, (min-width:700px) 30vw, 72vw', widths: [400, 800], w: 800, h: 800 }) : ''}
+  <span class="finder-body"><span class="script">${esc(s.name)}</span><span class="finder-tag">${esc(s.tagline)}</span>${notes ? `<span class="finder-notes">${esc(notes)}</span>` : ''}<span class="link">Meet ${esc(s.name)}</span></span></a>`;
 }
 
 function finder(title, text) {
@@ -247,7 +277,7 @@ function finder(title, text) {
   return `<section class="section finder" id="find-your-scent"><div class="section-title wrap"><p class="eyebrow">Nine signature fragrances</p><h2>${esc(title)}</h2><p>${esc(text)}</p></div>
   <div class="finder-track" data-finder tabindex="0" aria-label="Fragrances">${scents.map(finderCard).join('')}</div>
   <div class="finder-nav"><button type="button" data-finder-step="-1" aria-label="Previous fragrances">←</button><button type="button" data-finder-step="1" aria-label="Next fragrances">→</button></div>
-  <p class="center finder-cta"><a class="btn" href="/find-your-fragrance/#quiz">Take the fragrance quiz</a></p></section>`;
+  <p class="center finder-cta"><a class="btn" href="/find-your-fragrance/#quiz">Find my fragrance</a></p></section>`;
 }
 
 // ------------------------------------------------------------------ pages
@@ -272,24 +302,24 @@ const orgLd = { '@context': 'https://schema.org', '@type': 'Organization', name:
   const philosophyImg = T.philosophyImage || render('hero-mobile');
   const editorial = (image, alt, inner, reverse) => `<section class="editorial${reverse ? ' reverse' : ''}"><div class="split-media">${isImg(image) ? img(image, alt, { sizes: '(min-width:900px) 50vw, 100vw', w: 1200, h: 1500 }) : ''}</div><div class="copy">${inner}</div></section>`;
   const tiles = navCollections.filter(c => c.kind !== 'scents').slice(0, 4);
-  const body = `<section class="hero-photo">${heroImg ? `<picture>${heroMobile ? `<source media="(max-width: 799px)" srcset="${esc(sized(heroMobile, 1200))}">` : ''}${img(heroImg, `${STORE} body oil, body mist, sugar scrub and soap`, { eager: true, widths: [800, 1600, 2400], w: 2400, h: 1350 })}</picture>` : ''}</section>
+  const body = `<section class="hero-photo">${heroImg ? `<picture>${heroMobile ? `<source media="(max-width: 799px)" srcset="${esc(sized(heroMobile, 1200))}">` : ''}${img(heroImg, `${STORE} luxury body care collection: body oil, fragrance mist, sugar scrub and soap`, { eager: true, widths: [800, 1600, 2400], w: 2400, h: 1350 })}</picture>` : ''}</section>
 <section class="hero-text">${T.heroEyebrow ? `<p class="eyebrow">${esc(T.heroEyebrow)}</p>` : ''}<h1>${esc(T.heroTitle)}</h1><p class="lede">${esc(T.heroText)}</p>
-  <div class="row"><a class="btn" href="/shop/">${esc(T.heroButton || 'Shop now')}</a>${scents.length ? '<a class="btn ghost" href="/find-your-fragrance/#quiz">Find your scent</a>' : ''}</div></section>
-${section(T.featuredTitle || 'Featured', featured, { eyebrow: 'Curated for you', link: '/shop/' })}
-${finder('Find Your Scent', 'Each Glorivé fragrance carries a name that speaks to the heart. Choose the one that feels like you, then layer it from oil to mist.')}
-${section(T.bestTitle || 'Best sellers', best, { eyebrow: 'Most loved', link: '/shop/?sort=popular' })}
-${seasonal && seasonalProducts.length ? editorial(seasonalImg, T.seasonalTitle, `<p class="eyebrow">${esc(T.seasonalEyebrow || 'This season')}</p><h2>${esc(T.seasonalTitle || seasonal.name)}</h2><p class="lede">${esc(T.seasonalText || seasonal.description)}</p><p><a class="btn" href="/collections/${seasonal.slug}/">Shop the collection</a></p>`) : ''}
-${tiles.length ? `<section class="section"><div class="wrap"><div class="section-title"><p class="eyebrow">Shop by ritual</p><h2>Collections</h2></div><div class="tiles">${tiles.map(collectionTile).join('')}</div></div></section>` : ''}
-${section(T.newTitle || 'New arrivals', fresh, { eyebrow: 'Just arrived', link: '/shop/?sort=newest', cls: 'tight' })}
-${editorial(philosophyImg, T.philosophyTitle, `<p class="eyebrow">${esc(T.philosophyEyebrow || 'Our philosophy')}</p><h2>${esc(T.philosophyTitle)}</h2><p class="lede">${esc(T.philosophyText)}</p><p><a class="link" href="/about/">Read our story</a></p>`, true)}
+  <div class="row"><a class="btn" href="/shop/">${esc(T.heroButton || 'Shop now')}</a>${scents.length ? '<a class="btn ghost" href="/find-your-fragrance/#quiz">Find your fragrance</a>' : ''}</div></section>
+${section(T.featuredTitle || 'Featured', featured, { eyebrow: 'Start here', link: '/shop/' })}
+${finder('Which one feels like you?', 'Citrus and black tea. Berries and peony. One perfect peach. Every fragrance has its own temperament, and one of them is probably yours.')}
+${section(T.bestTitle || 'Best sellers', best, { eyebrow: 'The ones we reach for', link: '/shop/?sort=popular', cta: 'Shop best sellers' })}
+${seasonal && seasonalProducts.length ? editorial(seasonalImg, T.seasonalTitle, `<p class="eyebrow">${esc(T.seasonalEyebrow || 'This season')}</p><h2>${esc(T.seasonalTitle || seasonal.name)}</h2><p class="lede">${esc(T.seasonalText || seasonal.description)}</p><p><a class="btn" href="/collections/${seasonal.slug}/">Shop ${esc(seasonal.name)}</a></p>`) : ''}
+${tiles.length ? `<section class="section"><div class="wrap"><div class="section-title"><p class="eyebrow">Shop by ritual</p><h2>Lather, polish, press, mist</h2></div><div class="tiles">${tiles.map(collectionTile).join('')}</div></div></section>` : ''}
+${section(T.newTitle || 'New arrivals', fresh, { eyebrow: 'Just poured', link: '/shop/?sort=newest', cta: 'See what is new', cls: 'tight' })}
+${editorial(philosophyImg, T.philosophyTitle, `<p class="eyebrow">${esc(T.philosophyEyebrow || 'Our philosophy')}</p><h2>${esc(T.philosophyTitle)}</h2><p class="lede">${esc(T.philosophyText)}</p><p><a class="link" href="/about/">Meet the woman behind Glorivé</a></p>`, true)}
 ${(C.testimonials || []).length ? `<section class="section"><div class="wrap"><div class="section-title"><p class="eyebrow">From our community</p><h2>${esc(T.testimonialsTitle || 'Kind words')}</h2></div><div class="quotes">${C.testimonials.slice(0, 6).map(t => `<blockquote class="quote"><p>“${esc(t.text)}”</p><footer>${esc(t.name)}${t.product ? ` · ${esc(t.product)}` : ''}</footer></blockquote>`).join('')}</div></div></section>` : ''}
 <section class="section newsletter"><div class="wrap narrow">
   <p class="eyebrow">Stay close</p><h2>${esc(T.newsletterTitle || 'Join us')}</h2><p class="lede">${esc(T.newsletterText)}</p>
-  <form class="inline-form" data-form="subscribe" novalidate><label class="sr-only" for="nl-email">Email address</label><input id="nl-email" type="email" name="email" autocomplete="email" placeholder="Your email address" required><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" type="submit">Subscribe</button></form>
+  <form class="inline-form" data-form="subscribe" novalidate><label class="sr-only" for="nl-email">Email address</label><input id="nl-email" type="email" name="email" autocomplete="email" placeholder="Your email address" required><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" type="submit">Join the circle</button></form>
   <p class="form-note" data-note role="status"></p>
 </div></section>`;
   const homeProducts = [...new Set([...featured, ...best, ...fresh])];
-  emit('/', page({ url: '/', title: '', description: T.introText, body, image: heroImg, data: { skus: skuData(homeProducts) },
+  emit('/', page({ url: '/', title: '', description: SEO.home[1], body, image: heroImg, data: { skus: skuData(homeProducts) },
     jsonld: [orgLd, { '@context': 'https://schema.org', '@type': 'WebSite', name: STORE, url: SITE }] }));
 }
 
@@ -309,9 +339,9 @@ function shopToolbar(showCategories, showScent = true) {
 <p class="result-count" data-count aria-live="polite"></p>`;
 }
 emit('/shop/', page({
-  url: '/shop/', title: 'Shop All', description: `Shop the full ${STORE} collection of handmade body oils, body mists, sugar scrubs and soaps.`,
-  body: `<section class="page-head wrap"><p class="crumbs"><a href="/">Home</a> / Shop</p><h1>Shop All</h1><p>Every Glorivé ritual, handmade in small batches.</p></section>
-<div class="wrap" data-shop>${shopToolbar(true)}${grid(P, 'four')}<p class="empty" data-empty hidden>No products match. Try another filter.</p></div><div class="section tight"></div>`,
+  url: '/shop/', title: SEO.shop[0], description: SEO.shop[1],
+  body: `<section class="page-head wrap"><p class="crumbs"><a href="/">Home</a> / Shop</p><h1>The Collection</h1><p>Body oils, fragrance mists, sugar scrubs and soaps, made by hand in small batches. Choose one fragrance and layer it, or let your mood decide.</p></section>
+<div class="wrap" data-shop>${shopToolbar(true)}${grid(P, 'four')}<p class="empty" data-empty hidden>Nothing matches that combination yet. Try clearing a filter.</p></div><div class="section tight"></div>`,
   data: { skus: skuData(P) },
   jsonld: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: P.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/products/${p.slug}/`) })) }]
 }));
@@ -320,17 +350,17 @@ emit('/shop/', page({
 for (const c of collections) {
   const url = `/collections/${c.slug}/`;
   const crumbs = `<p class="crumbs"><a href="/">Home</a> / <a href="/shop/">Shop</a> / ${esc(c.name)}</p>`;
-  const banner = c.image ? `<div class="wrap"><div class="banner">${img(c.image, c.name, { eager: true, widths: [800, 1600, 2400], w: 1600, h: 900 })}</div></div>` : '';
+  const banner = c.image ? `<div class="wrap"><div class="banner">${img(c.image, `${c.name} by ${STORE}`, { eager: true, widths: [800, 1600, 2400], w: 1600, h: 900 })}</div></div>` : '';
   let body, list = [];
   if (c.kind === 'scents') {
-    body = `<section class="page-head wrap">${crumbs}<h1>${esc(c.name)}</h1><p>${esc(c.description)}</p><p><a class="btn ghost" href="/find-your-fragrance/#quiz">Not sure? Take the fragrance quiz</a></p></section>${banner}
+    body = `<section class="page-head wrap">${crumbs}<h1>${esc(c.name)}</h1><p>${esc(c.description)}</p><p><a class="btn ghost" href="/find-your-fragrance/#quiz">Not sure yet? Find your fragrance</a></p></section>${banner}
 <div class="wrap"><div class="grid four">${scents.map(finderCard).join('')}</div></div><div class="section tight"></div>`;
   } else {
     list = P.filter(p => p.collections.includes(c.slug));
     body = `<section class="page-head wrap">${crumbs}<h1>${esc(c.name)}</h1><p>${esc(c.description)}</p></section>${banner}
-<div class="wrap" data-shop>${list.length ? shopToolbar(false, list.some(p => p.scentSlug)) + grid(list, 'four') + '<p class="empty" data-empty hidden>No products match. Try another filter.</p>' : `<div class="empty"><p class="lede">This collection is being prepared with care.</p><a class="btn ghost" href="/shop/">Shop all</a></div>`}</div><div class="section tight"></div>`;
+<div class="wrap" data-shop>${list.length ? shopToolbar(false, list.some(p => p.scentSlug)) + grid(list, 'four') + '<p class="empty" data-empty hidden>Nothing matches that combination yet. Try clearing a filter.</p>' : `<div class="empty"><p class="lede">This collection is being prepared with care.</p><a class="btn ghost" href="/shop/">Explore the collection</a></div>`}</div><div class="section tight"></div>`;
   }
-  emit(url, page({ url, title: c.name, description: c.description || `${c.name} by ${STORE}.`, body, image: c.image, data: { skus: skuData(list) } }));
+  emit(url, page({ url, title: (SEO.collections[c.slug] || [c.name])[0], description: (SEO.collections[c.slug] || [])[1] || c.description || `${c.name} by ${STORE}.`, body, image: c.image, data: { skus: skuData(list) } }));
 }
 
 // FRAGRANCES
@@ -338,12 +368,12 @@ for (const s of scents) {
   const url = `/fragrances/${s.slug}/`;
   const list = P.filter(p => p.scentSlug === s.slug);
   const notes = noteRows(s.notes);
-  const body = `<section class="page-head wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/collections/fragrance-collections/">Fragrances</a> / ${esc(s.name)}</p><div class="scent-hero"><p class="eyebrow">The fragrance</p><h1 class="script">${esc(s.name)}</h1><p class="lede">${esc(s.tagline)}</p></div></section>
-${s.image ? `<div class="wrap"><div class="banner">${img(s.image, s.name, { eager: true, widths: [800, 1600, 2400], w: 1600, h: 900 })}</div></div>` : ''}
+  const body = `<section class="page-head wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/find-your-fragrance/">Fragrances</a> / ${esc(s.name)}</p><div class="scent-hero"><p class="eyebrow">The fragrance</p><h1 class="script">${esc(s.name)}</h1><p class="lede">${esc(s.tagline)}</p></div></section>
+${s.image ? `<div class="wrap"><div class="banner">${img(s.image, `${s.name} fragrance collection by ${STORE}`, { eager: true, widths: [800, 1600, 2400], w: 1600, h: 900 })}</div></div>` : ''}
 ${notes.length ? `<section class="section tight"><div class="wrap narrow center"><dl class="notes${notes.length === 1 ? ' one' : ''}">${notes.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div></section>` : ''}
 ${s.story ? `<section class="section tight"><div class="wrap narrow"><div class="story">${rich(s.story)}</div></div></section>` : ''}
-<div class="wrap">${list.length ? grid(list, 'four') : '<p class="empty">Coming soon.</p>'}</div><div class="section tight"></div>`;
-  emit(url, page({ url, title: `${s.name} Fragrance Collection`, description: `${s.name}: ${s.tagline} Shop ${s.name} body oil, body mist, sugar scrub and soap.`, body, image: s.image, data: { skus: skuData(list) } }));
+<div class="wrap"><div class="section-title"><p class="eyebrow">Wear it your way</p><h2>Shop ${esc(s.name)}</h2></div>${list.length ? grid(list, 'four') : '<p class="empty">Coming soon.</p>'}</div><div class="section tight"></div>`;
+  emit(url, page({ url, title: SEO.scents[s.slug] ? `${s.name}: ${SEO.scents[s.slug][0]}` : `${s.name} Fragrance Collection`, description: (SEO.scents[s.slug] || [])[1] || `${s.name}: ${s.tagline} Shop ${s.name} body oil, body mist, sugar scrub and soap.`, body, image: s.image, data: { skus: skuData(list) } }));
 }
 
 // FIND YOUR FRAGRANCE (quiz + guide)
@@ -388,7 +418,7 @@ if (scents.length) {
   const sub = [['intro', 'Intro'], ['quiz', 'Take the quiz'], ['discover', 'Discover'], ['occasions', 'Occasions'], ['guide', 'Fragrance guide']];
   const ritual = [
     ['soap', 'Cleanse', 'Begin with the soap bar in warm water. Let the lather and the scent wake you gently.'],
-    ['sugar-scrub', 'Polish', 'Two or three times a week, massage the sugar scrub over damp skin and rinse. Smooth skin holds fragrance longer.'],
+    ['sugar-scrub', 'Polish', 'Two or three times a week, massage the sugar scrub over damp skin and rinse. Your skin is left smooth and ready for oil.'],
     ['body-oil', 'Nourish', 'While skin is still slightly damp, press the body oil into arms, legs and pulse points.'],
     ['body-mist', 'Finish', 'Mist from arm’s length over your oil to layer the same fragrance. Refresh it through the day.']
   ];
@@ -421,15 +451,15 @@ if (scents.length) {
   <div class="ff-grid two">${OCCASIONS.map(([k, l, d]) => `<article class="ff-tile"><h3>${esc(l)}</h3><p>${esc(d)}</p>${scentLinks(scents.filter(s => prof(s).occasions.includes(k)))}</article>`).join('')}</div>
 </div></section>
 <section class="ff-section" id="guide"><div class="wrap">
-  <div class="section-title"><p class="eyebrow">04 · Fragrance guide</p><h2>The Glorivé layering ritual</h2><p>Wear one fragrance from cleanse to finish and it becomes richer, softer and longer lasting.</p></div>
+  <div class="section-title"><p class="eyebrow">04 · Fragrance guide</p><h2>The Glorivé layering ritual</h2><p>Wear one fragrance from cleanse to finish and let each step build on the one before.</p></div>
   <ol class="ritual">${ritual.map(([fmt, t, d], i) => `<li>${ritualImg(fmt) ? img(ritualImg(fmt), '', { sizes: '(min-width:900px) 22vw, 45vw', widths: [400, 800], w: 800, h: 800 }) : ''}<p class="ritual-step">Step ${i + 1}</p><h3>${t}</h3><p>${esc(d)}</p></li>`).join('')}</ol>
   <div class="ff-grid two guide-notes">
     <article class="ff-tile"><h3>Oil or mist?</h3><p><strong>Body oil</strong> sits close to the skin and stays with you longest. Choose it for a soft, personal scent.</p><p><strong>Body mist</strong> is light and airy, made for refreshing through the day. Wear both for the fullest expression.</p></article>
-    <article class="ff-tile"><h3>Make it last</h3><ul class="ticks"><li>Apply to moisturized skin, since dry skin lets fragrance fade sooner.</li><li>Choose pulse points: wrists, inner elbows, behind the knees and the base of the neck.</li><li>Press, do not rub. Rubbing breaks the scent down.</li><li>Keep the 1 oz size in your bag to refresh on the go.</li></ul></article>
+    <article class="ff-tile"><h3>Make it last</h3><ul class="ticks"><li>Apply to damp or freshly moisturized skin.</li><li>Choose pulse points: wrists, inner elbows, behind the knees and the base of the neck.</li><li>Press it in gently and give it a moment to settle.</li><li>Keep the 1 oz size in your bag to refresh on the go.</li></ul></article>
   </div>
 </div></section>
 <section class="section finder-all"><div class="wrap"><div class="section-title"><p class="eyebrow">All nine</p><h2>Meet the fragrances</h2></div><div class="grid four">${scents.map(finderCard).join('')}</div></div></section>`;
-  emit(url, page({ url, title: 'Find Your Fragrance', description: `Take the ${STORE} fragrance quiz, discover the scent families and learn how to layer body oil and body mist.`, body, image: introImg }));
+  emit(url, page({ url, title: SEO.finder[0], description: SEO.finder[1], body, image: introImg }));
 }
 
 // PRODUCTS
@@ -440,7 +470,7 @@ for (const p of P) {
   const scent = scents.find(s => s.slug === p.scentSlug);
   const related = [...P.filter(x => x.id !== p.id && x.scentSlug && x.scentSlug === p.scentSlug), ...P.filter(x => x.id !== p.id && x.format === p.format && x.scentSlug !== p.scentSlug)].slice(0, 4);
   const notes = noteRows(p.notes);
-  const main = isImg(ims[0]) ? img(ims[0], p.name, { eager: true, cls: 'photo', sizes: '(min-width:900px) 55vw, 100vw', widths: [600, 1000, 1600] }) : `<img src="${esc(ims[0])}" alt="${esc(p.name)}" width="240" height="240">`;
+  const main = isImg(ims[0]) ? img(ims[0], altFor(p), { eager: true, cls: 'photo', sizes: '(min-width:900px) 55vw, 100vw', widths: [600, 1000, 1600] }) : `<img src="${esc(ims[0])}" alt="${esc(p.name)}" width="240" height="240">`;
   const thumbs = ims.length > 1 ? `<div class="thumbs">${ims.map((u, i) => `<button type="button" data-thumb="${esc(sized(u, 1600))}" data-thumb-set="${esc([600, 1000, 1600].map(w => `${sized(u, w)} ${w}w`).join(', '))}" aria-label="Show photo ${i + 1}" aria-current="${i === 0}">${img(u, '', { widths: [200, 400], sizes: '20vw', w: 200, h: 200 })}</button>`).join('')}</div>` : '';
   const sizeLabel = p.variants.length > 1 ? 'Size' : '';
   const details = [
@@ -467,12 +497,12 @@ for (const p of P) {
       <div class="qty"><button type="button" data-qty-step="-1" aria-label="Decrease quantity">−</button><input type="number" min="1" max="20" value="1" inputmode="numeric" data-qty aria-label="Quantity"><button type="button" data-qty-step="1" aria-label="Increase quantity">+</button></div>
       <button class="btn" type="button" data-add="${esc(first.sku)}" data-pdp-add>Add to bag</button>
     </div>
-    <div class="assurances"><span>Handmade in small batches</span><span>Secure checkout by Stripe</span>${S.shipFreeOver ? `<span>Complimentary shipping over ${money(S.shipFreeOver)}</span>` : ''}</div>
+    <div class="assurances"><span>${p.format === 'Journal' ? 'A guided page for every one of 21 days' : 'Made by hand in small batches'}</span><span>Ships within 2–4 business days, with tracking by email</span>${S.shipFreeOver ? `<span>Complimentary shipping on orders of ${money(S.shipFreeOver).replace(/\.00$/, '')} or more</span>` : ''}${S.pickupEnabled ? '<span>Local pickup available in Birmingham</span>' : ''}<span>Secure checkout by Stripe</span></div>
     <div class="details">${details.map(([h, c], i) => `<details${i === 0 ? ' open' : ''}><summary>${h}</summary><div class="content">${c}</div></details>`).join('')}</div>
   </div>
 </div></div>
-${scent && scent.story ? `<section class="section pdp-story"><div class="wrap narrow"><p class="eyebrow center">The fragrance</p><h2 class="script center">${esc(scent.name)}</h2><p class="lede center">${esc(scent.tagline)}</p><div class="story">${rich(scent.story)}</div></div></section>` : ''}
-${related.length ? section('You may also love', related, { cls: 'cream' }) : ''}`;
+${scent && scent.story ? `<section class="section pdp-story"><div class="wrap narrow"><p class="eyebrow center">The story behind the scent</p><h2 class="script center">${esc(scent.name)}</h2><p class="lede center">${esc(scent.tagline)}</p><div class="story">${rich(scent.story)}</div></div></section>` : ''}
+${related.length ? section(scent ? 'Complete the ritual' : 'You may also love', related, { eyebrow: scent ? 'Made to layer' : '', cls: 'cream' }) : ''}`;
   emit(url, page({
     url, title: p.seoTitle || `${p.name}${first.size ? ' ' + first.size.split('/')[0].trim() : ''}`, current: '/shop/',
     description: p.seoDescription || `${p.name} by ${STORE}. ${p.shortDescription}`, body, image: ims[0],
@@ -488,14 +518,14 @@ ${related.length ? section('You may also love', related, { cls: 'cream' }) : ''}
 
 // ABOUT
 emit('/about/', page({
-  url: '/about/', title: 'Our Story', description: T.aboutIntro,
+  url: '/about/', title: SEO.about[0], description: SEO.about[1],
   body: `<section class="page-head wrap"><p class="eyebrow">${esc(T.aboutEyebrow || 'Our story')}</p><h1>${esc(T.aboutTitle)}</h1><p class="lede">${esc(T.aboutIntro)}</p></section>
 <section class="section tight"><div class="wrap split">
   <div class="split-media">${img(T.aboutImage || render('hero-mobile'), T.aboutTitle, { eager: true, sizes: '(min-width:900px) 50vw, 100vw', w: 1200, h: 1500 })}</div>
   <div class="prose dropcap-wrap">${paras(T.aboutBody).replace('<p>', '<p class="dropcap">')}<p class="pdp-tagline">${esc(T.aboutClosing)}</p></div>
 </div></section>
 ${T.aboutImage2 ? `<div class="wrap"><div class="banner">${img(T.aboutImage2, '', { widths: [800, 1600, 2400], w: 1600, h: 1067 })}</div></div>` : ''}
-<section class="section cream center"><div class="wrap narrow"><h2>${esc(T.philosophyTitle)}</h2><p class="lede">${esc(T.philosophyText)}</p><a class="btn" href="/shop/">Shop the collection</a></div></section>`,
+<section class="section cream center"><div class="wrap narrow"><h2>${esc(T.philosophyTitle)}</h2><p class="lede">${esc(T.philosophyText)}</p><a class="btn" href="/shop/">Begin your ritual</a></div></section>`,
   image: T.aboutImage
 }));
 
@@ -538,7 +568,7 @@ emit('/order/', page({ url: '/order/', title: 'Thank You', noindex: true, body: 
 emit('/order-status/', page({ url: '/order-status/', title: 'Order Status', noindex: true, body: `<section class="page-head wrap"><p class="eyebrow">Customer care</p><h1>Order Status</h1><p>Enter the order number from your confirmation email and the email you used at checkout.</p></section>
 <div class="wrap narrow"><form data-form="status" novalidate><label class="field">Order number<input type="text" name="orderNo" required maxlength="30" placeholder="GLV-1001" autocapitalize="characters"></label><label class="field">Email<input type="email" name="email" required autocomplete="email" maxlength="200"></label><button class="btn" type="submit">Check status</button><p class="form-note" data-note role="status"></p></form></div>
 <div class="wrap"><div class="receipt" data-receipt hidden></div></div>` }));
-emit('/404.html', page({ url: '/404.html', title: 'Page not found', noindex: true, body: `<section class="page-head wrap"><h1>This page has moved on</h1><p>Let us help you find your way back.</p><p><a class="btn" href="/shop/">Shop all</a></p></section><div class="section tight"></div>` }));
+emit('/404.html', page({ url: '/404.html', title: 'Page not found', noindex: true, body: `<section class="page-head wrap"><h1>This page has moved on</h1><p>Let us walk you back to something beautiful.</p><p><a class="btn" href="/shop/">Explore the collection</a></p></section><div class="section tight"></div>` }));
 
 // ------------------------------------------------------------------ write
 fs.rmSync(out, { recursive: true, force: true });

@@ -75,7 +75,7 @@
     var subtotal = bag.reduce(function (a, l) { return a + l.p * l.qty; }, 0);
     $$('[data-bag-lines]').forEach(function (box) {
       if (!bag.length) {
-        box.innerHTML = '<div class="empty"><p class="lede">Your bag is empty.</p><a class="btn ghost" href="/shop/">Continue shopping</a></div>';
+        box.innerHTML = '<div class="empty"><p class="lede">Your bag is waiting for something lovely.</p><a class="btn ghost" href="/shop/">Explore the collection</a></div>';
         return;
       }
       box.innerHTML = bag.map(function (l) {
@@ -94,14 +94,14 @@
       var meter = '';
       if (SHIP.freeOver > 0) {
         var left = SHIP.freeOver - subtotal;
-        meter = '<div class="ship-meter">' + (left > 0 ? 'You are ' + money(left) + ' away from complimentary shipping.' : 'Your order ships complimentary.') +
+        meter = '<div class="ship-meter">' + (left > 0 ? 'You are ' + money(left) + ' away from complimentary shipping.' : 'Lovely. Your shipping is on us.') +
           '<div class="bar"><i data-w="' + Math.min(100, Math.round(subtotal / SHIP.freeOver * 100)) + '"></i></div></div>';
       }
       var ship = SHIP.freeOver > 0 && subtotal >= SHIP.freeOver ? 'Complimentary' : (SHIP.flat ? money(SHIP.flat) : 'At checkout');
       box.innerHTML = meter + '<div class="totals"><div><span>Subtotal</span><span>' + money(subtotal) + '</span></div><div class="muted"><span>Shipping</span><span>' + ship + '</span></div>' +
         '<div class="muted"><span>Tax</span><span>At checkout</span></div></div>' +
         '<button class="btn block" type="button" data-checkout>Secure checkout</button>' +
-        '<p class="fine">Discount codes can be added at checkout. Payments are processed securely by Stripe.</p><p class="form-note error" data-checkout-note role="alert"></p>';
+        '<p class="fine">Have a code? Add it on the next page. Your payment is handled securely by Stripe, and every order is packed with care.</p><p class="form-note error" data-checkout-note role="alert"></p>';
       var bar = $('.bar i', box);
       if (bar) requestAnimationFrame(function () { bar.style.width = bar.getAttribute('data-w') + '%'; });
     });
@@ -331,7 +331,7 @@
         note.className = 'form-note'; note.textContent = 'Sending…';
         api(data).then(function (d) {
           btn.disabled = false;
-          if (kind === 'subscribe') { f.reset(); note.textContent = 'Welcome to the Glorivé circle.'; }
+          if (kind === 'subscribe') { f.reset(); note.textContent = 'Welcome to the Glorivé circle. We are so glad you are here.'; }
           if (kind === 'contact') { f.reset(); note.textContent = 'Thank you. Your message is on its way, and we will reply soon.'; }
           if (kind === 'status') { note.textContent = ''; showReceipt(d, false); }
         }).catch(function (err) {
@@ -406,7 +406,7 @@
       box.innerHTML = '<div class="quiz-match">' + pic(top.s, 'quiz-match-img') +
         '<div class="quiz-match-copy"><p class="eyebrow">Your Glorivé match</p><h2 class="script">' + esc(top.s.name) + '</h2><p class="lede">' + esc(top.s.tagline) + '</p>' +
         (why.length ? '<p class="eyebrow quiz-why-label">Why it suits you</p><ul class="quiz-tags">' + why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '') +
-        '<p class="quiz-tip">Begin with the body oil on damp skin, then layer the body mist for a scent that stays with you all day.</p>' +
+        '<p class="quiz-tip">Begin with the body oil on damp skin, then layer the body mist over it for a fuller scent.</p>' +
         '<div class="row"><a class="btn" href="/fragrances/' + esc(top.s.slug) + '/">Shop ' + esc(top.s.name) + '</a>' +
         (top.s.oil ? '<a class="btn ghost" href="/products/' + esc(top.s.oil) + '/">View the body oil</a>' : '') + '</div></div></div>' +
         '<div class="quiz-more"><p class="eyebrow">You may also love</p><div class="quiz-more-row">' + more.map(function (r) {
@@ -450,7 +450,7 @@
         }
         writeBag([]);
         title.textContent = 'Thank you' + (d.firstName ? ', ' + d.firstName : '');
-        lede.textContent = 'Your order is confirmed. We are preparing it with care.';
+        lede.textContent = 'Your order is confirmed, and a confirmation email is on its way. We are preparing everything with care.';
         showReceipt(d, true);
       }).catch(function (e) {
         if (++tries < 4) return setTimeout(attempt, 2500);
