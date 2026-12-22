@@ -254,16 +254,13 @@ function finder(title, text) {
 const files = new Map();
 const emit = (url, html) => files.set(url, html);
 const byPop = [...P].sort((a, b) => b.popularity - a.popularity || a.sort - b.sort);
-const newest = [...P].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)) || a.sort - b.sort);
 const orgLd = { '@context': 'https://schema.org', '@type': 'Organization', name: STORE, url: SITE, logo: abs('/assets/img/glorive-logo-640.png'),
   sameAs: ['instagram', 'facebook', 'tiktok', 'pinterest'].map(k => S[k]).filter(u => /^https:\/\//.test(u || '')),
   ...(S.contactEmail ? { email: S.contactEmail } : {}) };
 
 // HOME
 {
-  const featured = P.filter(p => p.featured).slice(0, 8);
   const best = (P.some(p => p.bestSeller) ? P.filter(p => p.bestSeller) : byPop).slice(0, 4);
-  const fresh = (P.some(p => p.newArrival) ? P.filter(p => p.newArrival) : newest).slice(0, 4);
   const seasonal = collections.find(c => c.slug === T.seasonalCollection);
   const seasonalProducts = seasonal ? P.filter(p => p.collections.includes(seasonal.slug)) : [];
   const heroImg = T.heroImage || render('hero');
@@ -275,12 +272,10 @@ const orgLd = { '@context': 'https://schema.org', '@type': 'Organization', name:
   const body = `<section class="hero-photo">${heroImg ? `<picture>${heroMobile ? `<source media="(max-width: 799px)" srcset="${esc(sized(heroMobile, 1200))}">` : ''}${img(heroImg, `${STORE} body oil, body mist, sugar scrub and soap`, { eager: true, widths: [800, 1600, 2400], w: 2400, h: 1350 })}</picture>` : ''}</section>
 <section class="hero-text">${T.heroEyebrow ? `<p class="eyebrow">${esc(T.heroEyebrow)}</p>` : ''}<h1>${esc(T.heroTitle)}</h1><p class="lede">${esc(T.heroText)}</p>
   <div class="row"><a class="btn" href="/shop/">${esc(T.heroButton || 'Shop now')}</a>${scents.length ? '<a class="btn ghost" href="/find-your-fragrance/#quiz">Find your scent</a>' : ''}</div></section>
-${section(T.featuredTitle || 'Featured', featured, { eyebrow: 'Curated for you', link: '/shop/' })}
 ${finder('Find Your Scent', 'Each Glorivé fragrance carries a name that speaks to the heart. Choose the one that feels like you, then layer it from oil to mist.')}
 ${section(T.bestTitle || 'Best sellers', best, { eyebrow: 'Most loved', link: '/shop/?sort=popular' })}
 ${seasonal && seasonalProducts.length ? editorial(seasonalImg, T.seasonalTitle, `<p class="eyebrow">${esc(T.seasonalEyebrow || 'This season')}</p><h2>${esc(T.seasonalTitle || seasonal.name)}</h2><p class="lede">${esc(T.seasonalText || seasonal.description)}</p><p><a class="btn" href="/collections/${seasonal.slug}/">Shop the collection</a></p>`) : ''}
 ${tiles.length ? `<section class="section"><div class="wrap"><div class="section-title"><p class="eyebrow">Shop by ritual</p><h2>Collections</h2></div><div class="tiles">${tiles.map(collectionTile).join('')}</div></div></section>` : ''}
-${section(T.newTitle || 'New arrivals', fresh, { eyebrow: 'Just arrived', link: '/shop/?sort=newest', cls: 'tight' })}
 ${editorial(philosophyImg, T.philosophyTitle, `<p class="eyebrow">${esc(T.philosophyEyebrow || 'Our philosophy')}</p><h2>${esc(T.philosophyTitle)}</h2><p class="lede">${esc(T.philosophyText)}</p><p><a class="link" href="/about/">Read our story</a></p>`, true)}
 ${(C.testimonials || []).length ? `<section class="section"><div class="wrap"><div class="section-title"><p class="eyebrow">From our community</p><h2>${esc(T.testimonialsTitle || 'Kind words')}</h2></div><div class="quotes">${C.testimonials.slice(0, 6).map(t => `<blockquote class="quote"><p>“${esc(t.text)}”</p><footer>${esc(t.name)}${t.product ? ` · ${esc(t.product)}` : ''}</footer></blockquote>`).join('')}</div></div></section>` : ''}
 <section class="section newsletter"><div class="wrap narrow">
@@ -288,8 +283,7 @@ ${(C.testimonials || []).length ? `<section class="section"><div class="wrap"><d
   <form class="inline-form" data-form="subscribe" novalidate><label class="sr-only" for="nl-email">Email address</label><input id="nl-email" type="email" name="email" autocomplete="email" placeholder="Your email address" required><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" type="submit">Subscribe</button></form>
   <p class="form-note" data-note role="status"></p>
 </div></section>`;
-  const homeProducts = [...new Set([...featured, ...best, ...fresh])];
-  emit('/', page({ url: '/', title: '', description: T.introText, body, image: heroImg, data: { skus: skuData(homeProducts) },
+  emit('/', page({ url: '/', title: '', description: T.introText, body, image: heroImg, data: { skus: skuData(best) },
     jsonld: [orgLd, { '@context': 'https://schema.org', '@type': 'WebSite', name: STORE, url: SITE }] }));
 }
 
