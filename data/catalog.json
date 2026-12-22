@@ -52,7 +52,8 @@
   "returnsPolicy": "Because our products are personal-care items, we cannot accept returns on opened products.\n\nIf your order arrives damaged or incorrect, please contact us within 7 days of delivery with your order number and a photo, and we will make it right with a replacement or refund.\n\nRefunds are returned to the original payment method within 5–10 business days of approval.",
   "privacyPolicy": "We collect only the information needed to fulfill your order and respond to you: your name, email address, and shipping and billing addresses. Payments are processed securely by Stripe; we never see or store your full card number.\n\nIf you join our email list, we will only use your email to send Glorivé news, and you can ask to be removed at any time.\n\nWe do not sell your information.",
   "termsPolicy": "By placing an order you agree to pay the prices shown at checkout, including shipping and any applicable tax. Product colors and fragrance perception may vary slightly. We reserve the right to cancel and refund any order if a product becomes unavailable.",
-  "orderHelp": "Need help with an order? Check its status with your order number and email, or send us a message with your order number and we will take care of you."
+  "orderHelp": "Need help with an order? Check its status with your order number and email, or send us a message with your order number and we will take care of you.",
+  "findYourScentBannerImage": "https://lh3.googleusercontent.com/d/1khqrDNewxHoC7gXzFdR3z6OYSST7eq46"
  },
  "collections": [
   {
