@@ -487,10 +487,10 @@ label.field input, label.field textarea, label.field select { margin-top: 8px; l
 .ff-tile p { color: var(--brown); }
 .scent-links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line); }
 .scent-links .script { font-size: 1.9rem; line-height: 1.2; }
-.ritual { list-style: none; margin: 0 0 32px; padding: 0; display: grid; gap: 24px; grid-template-columns: 1fr 1fr; }
-@media (min-width: 900px) { .ritual { grid-template-columns: repeat(4, 1fr); } }
+.ritual { list-style: none; margin: 0 0 32px; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 900px) { .ritual { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .ritual li { text-align: center; }
-.ritual img { aspect-ratio: 1; object-fit: cover; background: #ffffff; margin-bottom: 16px; }
+.ritual img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #ffffff; margin-bottom: 16px; }
 .ritual-step { font-size: .76rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-deep); margin: 0 0 4px; }
 .ritual h3 { margin-bottom: .3em; }
 .ritual p:last-child { color: var(--brown); font-size: .98rem; }
