@@ -2143,6 +2143,59 @@
      "available": 3
     }
    ]
+  },
+  {
+   "id": "PD8330710",
+   "slug": "gift-basket-0710",
+   "name": "Gift Basket",
+   "scent": "",
+   "scentSlug": "",
+   "format": "Gift Set",
+   "tagline": "",
+   "shortDescription": "",
+   "description": "Custom Self-Care Gift Basket\n\nTreat yourself or a loved one to a personalized, small-batch body care experience. Available in two sizes:\n\nSmall: Includes 1 oz sizes of Glorive body oil, body mist, and sugar scrub, plus 3 additional self-care items.\n\nLarge: Includes 4 oz sizes of Glorive body oil, body mist, and sugar scrub, plus 5 additional self-care items.\n\nPersonalize It: Be sure to write the name of your fragrance preference in the Order Notes at checkout!",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "",
+   "images": [
+    "https://lh3.googleusercontent.com/d/1o2LK2Hg_RTOX2-EMud7RLLuSzugOmirW",
+    "https://lh3.googleusercontent.com/d/171_FJjyVU1PmNpjiotYEAAnZGuHbb-Sg",
+    "https://lh3.googleusercontent.com/d/1EP6BuL_Eu0_UE03UE4uTDFz96yZvf83g",
+    "https://lh3.googleusercontent.com/d/1BEWRlL-AAEkRM1gMmFGd_CVc8mNVSrhp"
+   ],
+   "collections": [
+    "gift-sets-bundles"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": false,
+   "sort": 999,
+   "popularity": 0,
+   "createdAt": "2026-12-26T04:42:28.577Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GBS1",
+     "label": "Various",
+     "size": "Small",
+     "price": 35,
+     "compareAt": 0,
+     "available": 5
+    },
+    {
+     "sku": "GBS4",
+     "label": "Various",
+     "size": "Large",
+     "price": 65,
+     "compareAt": 0,
+     "available": 3
+    }
+   ]
   }
  ],
  "testimonials": [],
