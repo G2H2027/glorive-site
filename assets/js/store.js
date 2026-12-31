@@ -1,6 +1,7 @@
 /* Glorivé storefront behaviour: bag, checkout, live stock, filters, forms. No third-party code. */
 (function () {
   'use strict';
+  var STORE = (document.querySelector('meta[property="og:site_name"]') || {}).content || 'Glorivé';
   var API = (document.querySelector('meta[name="glorive-api"]') || {}).content || '';
   var SHIP = {};
   try { SHIP = JSON.parse((document.querySelector('meta[name="glorive-ship"]') || {}).content || '{}'); } catch (e) { SHIP = {}; }
@@ -331,7 +332,7 @@
         note.className = 'form-note'; note.textContent = 'Sending…';
         api(data).then(function (d) {
           btn.disabled = false;
-          if (kind === 'subscribe') { f.reset(); note.textContent = 'Welcome to the Glorivé circle.'; }
+          if (kind === 'subscribe') { f.reset(); note.textContent = 'Welcome to the ' + STORE + ' circle.'; }
           if (kind === 'contact') { f.reset(); note.textContent = 'Thank you. Your message is on its way, and we will reply soon.'; }
           if (kind === 'status') { note.textContent = ''; showReceipt(d, false); }
         }).catch(function (err) {
@@ -404,7 +405,7 @@
       var why = top.why.map(function (k) { return data.labels[k]; }).filter(Boolean);
       var pic = function (sc, cls) { var u = safeUrl(sc.image); return u ? '<img class="' + cls + '" src="' + esc(u) + '" alt="' + esc(sc.name) + '" width="800" height="800">' : ''; };
       box.innerHTML = '<div class="quiz-match">' + pic(top.s, 'quiz-match-img') +
-        '<div class="quiz-match-copy"><p class="eyebrow">Your Glorivé match</p><h2 class="script">' + esc(top.s.name) + '</h2><p class="lede">' + esc(top.s.tagline) + '</p>' +
+        '<div class="quiz-match-copy"><p class="eyebrow">Your ' + esc(STORE) + ' match</p><h2 class="script">' + esc(top.s.name) + '</h2><p class="lede">' + esc(top.s.tagline) + '</p>' +
         (why.length ? '<p class="eyebrow quiz-why-label">Why it suits you</p><ul class="quiz-tags">' + why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '') +
         '<p class="quiz-tip">Begin with the body oil on damp skin, then layer the body mist for a scent that stays with you all day.</p>' +
         '<div class="row"><a class="btn" href="/fragrances/' + esc(top.s.slug) + '/">Shop ' + esc(top.s.name) + '</a>' +

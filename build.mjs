@@ -120,7 +120,7 @@ function footer() {
       </div>
       <div><h4>Shop</h4><ul><li><a href="/shop/">Shop All</a></li>${navCollections.slice(0, 6).map(c => `<li><a href="/collections/${c.slug}/">${esc(c.name)}</a></li>`).join('')}</ul></div>
       <div><h4>Care</h4><ul><li><a href="/contact/">Contact Us</a></li><li><a href="/contact/#faq">FAQ</a></li><li><a href="/order-status/">Order Status</a></li><li><a href="/shipping-returns/">Shipping &amp; Returns</a></li></ul></div>
-      <div><h4>Glorivé</h4><ul><li><a href="/about/">Our Story</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Sale</a></li></ul></div>
+      <div><h4>${esc(STORE)}</h4><ul><li><a href="/about/">Our Story</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Sale</a></li></ul></div>
     </div>
     <div class="footer-bottom"><span>© ${new Date().getFullYear()} ${esc(STORE)}. All rights reserved.</span><span class="socials">${social}</span><span>Secure checkout by Stripe</span></div>
   </div>
@@ -274,7 +274,7 @@ const orgLd = { '@context': 'https://schema.org', '@type': 'Organization', name:
   const body = `<section class="hero-photo">${heroImg ? `<picture>${heroMobile ? `<source media="(max-width: 799px)" srcset="${esc(sized(heroMobile, 1200))}">` : ''}${img(heroImg, `${STORE} body oil, body mist, sugar scrub and soap`, { eager: true, widths: [800, 1600, 2400], w: 2400, h: 1350 })}</picture>` : ''}</section>
 <section class="hero-text">${T.heroEyebrow ? `<p class="eyebrow">${esc(T.heroEyebrow)}</p>` : ''}<h1>${esc(T.heroTitle)}</h1><p class="lede">${esc(T.heroText)}</p>
   <div class="row"><a class="btn" href="/shop/">${esc(T.heroButton || 'Shop now')}</a>${scents.length ? '<a class="btn ghost" href="/find-your-fragrance/#quiz">Find your scent</a>' : ''}</div></section>
-${finder('Find Your Scent', 'Each Glorivé fragrance carries a name that speaks to the heart. Choose the one that feels like you, then layer it from oil to mist.')}
+${finder('Find Your Scent', `Each ${esc(STORE)} fragrance carries a name that speaks to the heart. Choose the one that feels like you, then layer it from oil to mist.`)}
 ${section(T.bestTitle || 'Best sellers', best, { eyebrow: 'Most loved', link: '/shop/?sort=popular' })}
 ${seasonal && seasonalProducts.length ? editorial(seasonalImg, T.seasonalTitle, `<p class="eyebrow">${esc(T.seasonalEyebrow || 'This season')}</p><h2>${esc(T.seasonalTitle || seasonal.name)}</h2><p class="lede">${esc(T.seasonalText || seasonal.description)}</p><p><a class="btn" href="/collections/${seasonal.slug}/">Shop the collection</a></p>`) : ''}
 ${tiles.length ? `<section class="section"><div class="wrap"><div class="section-title"><p class="eyebrow">Shop by ritual</p><h2>Collections</h2></div><div class="tiles">${tiles.map(collectionTile).join('')}</div></div></section>` : ''}
@@ -306,7 +306,7 @@ function shopToolbar(showCategories, showScent = true) {
 }
 emit('/shop/', page({
   url: '/shop/', title: 'Shop All', description: `Shop the full ${STORE} collection of handmade body oils, body mists, sugar scrubs and soaps.`,
-  body: `<section class="page-head wrap"><p class="crumbs"><a href="/">Home</a> / Shop</p><h1>Shop All</h1><p>Every Glorivé ritual, handmade in small batches.</p></section>
+  body: `<section class="page-head wrap"><p class="crumbs"><a href="/">Home</a> / Shop</p><h1>Shop All</h1><p>Every ${esc(STORE)} ritual, handmade in small batches.</p></section>
 <div class="wrap" data-shop>${shopToolbar(true)}${grid(P, 'four')}<p class="empty" data-empty hidden>No products match. Try another filter.</p></div><div class="section tight"></div>`,
   data: { skus: skuData(P) },
   jsonld: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: P.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/products/${p.slug}/`) })) }]
@@ -396,13 +396,13 @@ if (scents.length) {
   const introImg = T.findYourScentBannerImage || T.heroImageMobile || render('hero-mobile');
   const body = `<nav class="subnav" aria-label="On this page"><div class="wrap subnav-row"><p class="subnav-title">Find Your <span class="script">Fragrance</span></p><ul>${sub.map(([id, l]) => `<li><a href="#${id}">${l}</a></li>`).join('')}</ul></div></nav>
 <section class="ff-intro" id="intro"><div class="wrap ff-intro-row">
-  <div class="ff-intro-copy"><p class="eyebrow">The Glorivé fragrance house</p><h1>Find Your <span class="script">Fragrance</span></h1>
+  <div class="ff-intro-copy"><p class="eyebrow">The ${esc(STORE)} fragrance house</p><h1>Find Your <span class="script">Fragrance</span></h1>
   <p class="lede">Nine signature scents, each named for a moment of grace. Answer five gentle questions and we will match you with the fragrance that feels like coming home to yourself.</p>
   <div class="row"><a class="btn" href="#quiz">Take the quiz</a><a class="btn ghost" href="#discover">Explore scent families</a></div></div>
   ${introImg ? `<div class="ff-intro-media">${img(introImg, `${STORE} body oils and mists`, { eager: true, sizes: '(min-width:900px) 45vw, 100vw', widths: [800, 1200], w: 1080, h: 1350 })}</div>` : ''}
 </div></section>
 <section class="ff-section" id="quiz"><div class="wrap">
-  <div class="ff-card ff-head"><p class="eyebrow">01 · Take the quiz</p><h2>Which Glorivé fragrance is yours?</h2><p>Five questions, no wrong answers. Just a thoughtful way to meet your match.</p></div>
+  <div class="ff-card ff-head"><p class="eyebrow">01 · Take the quiz</p><h2>Which ${esc(STORE)} fragrance is yours?</h2><p>Five questions, no wrong answers. Just a thoughtful way to meet your match.</p></div>
   <form class="ff-card quiz" data-quiz novalidate>
     <div class="quiz-progress" aria-hidden="true">${steps.map(() => '<span></span>').join('')}</div>
     ${steps.map(([name, title, hint, opts, multi], i) => q(i + 1, steps.length, name, title, hint, opts, multi)).join('\n')}
@@ -421,7 +421,7 @@ if (scents.length) {
   <div class="ff-grid two">${OCCASIONS.map(([k, l, d]) => `<article class="ff-tile"><h3>${esc(l)}</h3><p>${esc(d)}</p>${scentLinks(scents.filter(s => prof(s).occasions.includes(k)))}</article>`).join('')}</div>
 </div></section>
 <section class="ff-section" id="guide"><div class="wrap">
-  <div class="section-title"><p class="eyebrow">04 · Fragrance guide</p><h2>The Glorivé layering ritual</h2><p>Wear one fragrance from cleanse to finish and it becomes richer, softer and longer lasting.</p></div>
+  <div class="section-title"><p class="eyebrow">04 · Fragrance guide</p><h2>The ${esc(STORE)} layering ritual</h2><p>Wear one fragrance from cleanse to finish and it becomes richer, softer and longer lasting.</p></div>
   <ol class="ritual">${ritual.map(([fmt, t, d], i) => `<li>${ritualImg(fmt) ? img(ritualImg(fmt), '', { sizes: '(min-width:900px) 22vw, 45vw', widths: [400, 800], w: 800, h: 800 }) : ''}<p class="ritual-step">Step ${i + 1}</p><h3>${t}</h3><p>${esc(d)}</p></li>`).join('')}</ol>
   <div class="ff-grid two guide-notes">
     <article class="ff-tile"><h3>Oil or mist?</h3><p><strong>Body oil</strong> sits close to the skin and stays with you longest. Choose it for a soft, personal scent.</p><p><strong>Body mist</strong> is light and airy, made for refreshing through the day. Wear both for the fullest expression.</p></article>
