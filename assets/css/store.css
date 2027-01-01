@@ -520,3 +520,16 @@ label.field input, label.field textarea, label.field select { margin-top: 8px; l
 .pdp-story { border-top: 1px solid var(--line); }
 .pdp-story h2.script { font-size: clamp(3rem, 7vw, 4.2rem); margin: 0; }
 .notes.one { grid-template-columns: 1fr; max-width: 360px; margin-left: auto; margin-right: auto; }
+
+/* digital downloads */
+.dl-list { margin-bottom: 32px; }
+.dl-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.dl-pick { border: 0; margin: 0 0 20px; padding: 0; display: grid; gap: 10px; }
+.dl-pick legend { margin-bottom: 10px; }
+.dl-pick label { display: flex; gap: 12px; align-items: flex-start; padding: 16px; border: 1px solid var(--line); cursor: pointer; }
+.dl-pick label:has(input:checked) { border-color: var(--ink); }
+.dl-pick input { margin-top: 6px; accent-color: var(--ink); }
+.dl-warn { border-left: 3px solid var(--gold); padding: 12px 16px; }
+.buy-row .qty[hidden] + .btn { grid-column: 1 / -1; }
+.main-nav.many ul { gap: clamp(12px, 1.5vw, 28px); }
+.main-nav.many a { white-space: nowrap; letter-spacing: clamp(.04em, calc(.9vw - .6rem), .2em); font-size: .66rem; }
