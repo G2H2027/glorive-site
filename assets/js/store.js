@@ -52,10 +52,10 @@
     if (!info) return;
     var bag = readBag();
     var line = bag.find(function (l) { return l.sku === sku; });
-    var max = Math.min(MAX_QTY, info.a > 0 ? info.a : MAX_QTY);
+    var max = info.d ? 1 : Math.min(MAX_QTY, info.a > 0 ? info.a : MAX_QTY);
     if (line) line.qty = Math.min(max, line.qty + qty);
-    else bag.push({ sku: sku, qty: Math.min(max, qty), n: info.n, l: info.l, p: info.p, u: info.u, i: info.i, a: info.a });
-    if (line) Object.assign(line, { n: info.n, l: info.l, p: info.p, u: info.u, i: info.i, a: info.a });
+    else bag.push({ sku: sku, qty: Math.min(max, qty), n: info.n, l: info.l, p: info.p, u: info.u, i: info.i, a: info.a, d: info.d });
+    if (line) Object.assign(line, { n: info.n, l: info.l, p: info.p, u: info.u, i: info.i, a: info.a, d: info.d });
     writeBag(bag);
     toast(info.n + (info.l ? ' (' + info.l + ')' : '') + ' added to your bag');
     openBag();
@@ -65,7 +65,7 @@
     var line = bag.find(function (l) { return l.sku === sku; });
     if (!line) return;
     if (qty <= 0) bag = bag.filter(function (l) { return l.sku !== sku; });
-    else line.qty = Math.min(MAX_QTY, qty);
+    else line.qty = line.d ? 1 : Math.min(MAX_QTY, qty);
     writeBag(bag);
   }
 
@@ -73,6 +73,7 @@
     var bag = readBag();
     $$('[data-bag-count]').forEach(function (el) { var n = bagCount(); el.textContent = n ? String(n) : ''; });
     var subtotal = bag.reduce(function (a, l) { return a + l.p * l.qty; }, 0);
+    var goods = bag.reduce(function (a, l) { return a + (l.d ? 0 : l.p * l.qty); }, 0); // what ships
     $$('[data-bag-lines]').forEach(function (box) {
       if (!bag.length) {
         box.innerHTML = '<div class="empty"><p class="lede">Your bag is empty.</p><a class="btn ghost" href="/shop/">Continue shopping</a></div>';
@@ -84,7 +85,7 @@
         return '<div class="line" data-line="' + esc(l.sku) + '">' +
           (im ? '<a href="' + esc(url) + '"><img src="' + esc(im) + '" alt="" width="84" height="84" loading="lazy"></a>' : '<span></span>') +
           '<div><a class="line-name" href="' + esc(url) + '">' + esc(l.n) + '</a><div class="line-meta">' + esc(l.l) + ' · ' + money(l.p) + '</div>' +
-          '<div class="qty"><button type="button" data-line-step="-1" aria-label="Decrease quantity">−</button><input type="number" min="1" max="20" value="' + l.qty + '" data-line-qty aria-label="Quantity for ' + esc(l.n) + '"><button type="button" data-line-step="1" aria-label="Increase quantity">+</button></div>' +
+          (l.d ? '<div class="line-meta">Digital download, one copy</div>' : '<div class="qty"><button type="button" data-line-step="-1" aria-label="Decrease quantity">−</button><input type="number" min="1" max="20" value="' + l.qty + '" data-line-qty aria-label="Quantity for ' + esc(l.n) + '"><button type="button" data-line-step="1" aria-label="Increase quantity">+</button></div>') +
           '<button class="line-remove" type="button" data-line-remove>Remove</button></div>' +
           '<div class="line-price">' + money(l.p * l.qty) + '</div>' + (warn ? '<div class="line-warn">' + esc(warn) + '</div>' : '') + '</div>';
       }).join('');
@@ -92,12 +93,12 @@
     $$('[data-bag-foot]').forEach(function (box) {
       if (!bag.length) { box.innerHTML = ''; return; }
       var meter = '';
-      if (SHIP.freeOver > 0) {
-        var left = SHIP.freeOver - subtotal;
+      if (SHIP.freeOver > 0 && goods > 0) {
+        var left = SHIP.freeOver - goods;
         meter = '<div class="ship-meter">' + (left > 0 ? 'You are ' + money(left) + ' away from complimentary shipping.' : 'Your order ships complimentary.') +
-          '<div class="bar"><i data-w="' + Math.min(100, Math.round(subtotal / SHIP.freeOver * 100)) + '"></i></div></div>';
+          '<div class="bar"><i data-w="' + Math.min(100, Math.round(goods / SHIP.freeOver * 100)) + '"></i></div></div>';
       }
-      var ship = SHIP.freeOver > 0 && subtotal >= SHIP.freeOver ? 'Complimentary' : (SHIP.flat ? money(SHIP.flat) : 'At checkout');
+      var ship = !goods ? 'None, it is a download' : SHIP.freeOver > 0 && goods >= SHIP.freeOver ? 'Complimentary' : (SHIP.flat ? money(SHIP.flat) : 'At checkout');
       box.innerHTML = meter + '<div class="totals"><div><span>Subtotal</span><span>' + money(subtotal) + '</span></div><div class="muted"><span>Shipping</span><span>' + ship + '</span></div>' +
         '<div class="muted"><span>Tax</span><span>At checkout</span></div></div>' +
         '<button class="btn block" type="button" data-checkout>Secure checkout</button>' +
@@ -194,7 +195,9 @@
       addBtn.setAttribute('data-add', v.sku);
       priceEl.innerHTML = money(v.price) + (v.compareAt ? ' <s>' + money(v.compareAt) + '</s>' : '');
       stockEl.className = 'stock' + (v.available <= 0 ? ' out' : v.available <= 3 ? ' low' : '');
-      stockEl.textContent = v.available <= 0 ? 'Sold out' : v.available <= 3 ? 'Only ' + v.available + ' left' : 'In stock';
+      if (v.digital && v.available > 0) stockEl.className = 'stock';
+      var qtyBox = $('[data-pdp-qty]', root); if (qtyBox) qtyBox.hidden = !!v.digital;
+      stockEl.textContent = v.available <= 0 ? 'Sold out' : v.digital ? 'Instant download' : v.available <= 3 ? 'Only ' + v.available + ' left' : 'In stock';
       addBtn.disabled = v.available <= 0;
       addBtn.textContent = v.available <= 0 ? 'Sold out' : 'Add to bag';
       qtyEl.max = String(Math.max(1, Math.min(MAX_QTY, v.available)));
@@ -347,11 +350,17 @@
     if (!box) return;
     var rows = o.items.map(function (i) { return '<tr><td>' + esc(i.name) + ' × ' + esc(i.qty) + '</td><td>' + money(i.total) + '</td></tr>'; }).join('');
     var line = function (l, v) { return '<tr class="muted"><td>' + l + '</td><td>' + v + '</td></tr>'; };
-    box.innerHTML = '<p class="eyebrow">Order ' + esc(o.orderNo) + '</p>' +
+    var files = (o.downloads || []).map(function (d) {
+      var u = '/download/' + ((String(d.url).match(/#[a-f0-9]{64}$/) || [''])[0]);
+      return '<div class="dl-row"><strong>' + esc(d.name) + '</strong>' + (d.used ? '<span class="fine">Already downloaded</span>' : '<a class="btn" href="' + esc(u) + '">Download</a>') + '</div>';
+    }).join('');
+    if (files) files = '<div class="dl-list">' + files + '<p class="fine">Each link works for one download. Open it on the device where you want to keep the file. The same link is in your email.</p></div>';
+    else if (!thanks && o.shippingMethod === 'Digital download') files = '<p>Your download link is in your order confirmation email.</p>';
+    box.innerHTML = files + '<p class="eyebrow">Order ' + esc(o.orderNo) + '</p>' +
       '<p><span class="status-pill">' + esc(o.status) + '</span></p>' +
       (o.tracking ? '<p>' + esc(o.carrier || 'Tracking') + ': <strong>' + esc(o.tracking) + '</strong></p>' : '') +
       '<table>' + rows + line('Subtotal', money(o.subtotal)) + (o.discount ? line('Discount', '−' + money(o.discount)) : '') +
-      line('Shipping', money(o.shipping)) + (o.tax ? line('Tax', money(o.tax)) : '') +
+      (o.shippingMethod === 'Digital download' ? '' : line('Shipping', money(o.shipping))) + (o.tax ? line('Tax', money(o.tax)) : '') +
       '<tr><td><strong>Total</strong></td><td><strong>' + money(o.total) + '</strong></td></tr></table>' +
       (thanks ? '<p class="fine">A confirmation has been sent to your email. Keep your order number to check its status anytime.</p><p class="center"><a class="btn ghost" href="/shop/">Continue shopping</a></p>' : '');
     box.hidden = false;
@@ -450,7 +459,7 @@
         }
         writeBag([]);
         title.textContent = 'Thank you' + (d.firstName ? ', ' + d.firstName : '');
-        lede.textContent = 'Your order is confirmed. We are preparing it with care.';
+        lede.textContent = d.shippingMethod === 'Digital download' ? 'Your order is confirmed and your download is ready.' : 'Your order is confirmed. We are preparing it with care.';
         showReceipt(d, true);
       }).catch(function (e) {
         if (++tries < 4) return setTimeout(attempt, 2500);
@@ -458,6 +467,87 @@
         lede.textContent = 'We could not load the details just now, but your confirmation email is on its way. ' + e.message;
       });
     })();
+  }
+
+  // Digital downloads: fetch the private file in parts, save it, then tell the store it arrived.
+  function downloadPage() {
+    var box = $('[data-dl]');
+    if (!box) return;
+    var title = $('[data-dl-title]'), lede = $('[data-dl-lede]');
+    var token = location.hash.slice(1);
+    var ua = navigator.userAgent;
+    var phone = /iPhone|iPod|Android.+Mobile|Windows Phone/i.test(ua);
+    var inApp = /FBAN|FBAV|Instagram|TikTok|BytedanceWebview|musical_ly/i.test(ua);
+    var busy = false;
+    window.addEventListener('beforeunload', function (e) { if (busy) { e.preventDefault(); e.returnValue = ''; } });
+    window.addEventListener('hashchange', function () { location.reload(); });
+    function say(t, l) { title.textContent = t; lede.textContent = l || ''; }
+    function retry(body, left) {
+      return api(body).catch(function (e) {
+        if (left <= 0 || !/Network|fetch|load/i.test(e.message)) throw e;
+        return new Promise(function (r) { setTimeout(r, 1500); }).then(function () { return retry(body, left - 1); });
+      });
+    }
+    var contact = ' <a class="link" href="/contact/">Contact us</a>';
+    if (!/^[a-f0-9]{64}$/.test(token)) { say('Open your download link', 'Please use the Download button in your order confirmation email.'); return; }
+    api({ action: 'download-info', token: token }).then(function (d) {
+      if (d.status !== 'Ready') {
+        say(d.name, d.status === 'Used' ? 'This link has already been used for its one download.' : 'This link is no longer active.');
+        box.innerHTML = '<p>Look for the file in the Downloads or Files folder of the device you used. If you cannot find it, write to us with order number <strong>' + esc(d.orderNo) + '</strong> and we will help.' + contact + '</p>';
+        box.hidden = false; return;
+      }
+      if (!d.versions.full && !d.versions.phone) { say(d.name, 'Your file is being prepared. Please come back soon. Your link will keep working.'); return; }
+      say(d.name, 'Your file is ready.');
+      var both = d.versions.full && d.versions.phone;
+      box.innerHTML = (inApp ? '<p class="dl-warn"><strong>Open this page in Safari or Chrome first.</strong> You are inside another app, and files often cannot be saved from here. Use the menu in the corner and choose to open in your browser.</p>' : '') +
+        (both ? '<fieldset class="dl-pick"><legend>Which edition would you like?</legend>' +
+          '<label><input type="radio" name="dlv" value="phone"' + (phone ? ' checked' : '') + '><span><strong>Phone edition</strong><br>Larger words on pages made for a small screen</span></label>' +
+          '<label><input type="radio" name="dlv" value="full"' + (phone ? '' : ' checked') + '><span><strong>Computer and tablet edition</strong><br>Full-size pages, also good for printing</span></label></fieldset>' : '') +
+        '<p>This link works for <strong>one download</strong>' + (both ? ' of one edition' : '') + '. Please use it on the device where you want to keep the file.</p>' +
+        '<button class="btn block" type="button" data-dl-go>Download now</button><div class="ship-meter" data-dl-meter hidden><div class="bar"><i></i></div></div><p class="form-note" data-dl-note role="status"></p>';
+      box.hidden = false;
+      var go = $('[data-dl-go]', box), note = $('[data-dl-note]', box), meter = $('[data-dl-meter]', box);
+      go.addEventListener('click', function () {
+        var pick = $('input[name="dlv"]:checked', box);
+        var version = pick ? pick.value : d.versions.full ? 'full' : 'phone';
+        go.disabled = true; busy = true; meter.hidden = false;
+        note.className = 'form-note'; note.textContent = 'Downloading. Please keep this page open.';
+        api({ action: 'download-start', token: token, version: version }).then(function (s) {
+          var parts = [], n = 0;
+          function step() {
+            if (n >= s.parts) return parts;
+            return retry({ action: 'download-part', ticket: s.ticket, part: n }, 3).then(function (r) {
+              var raw = atob(r.data), a = new Uint8Array(raw.length);
+              for (var i = 0; i < raw.length; i++) a[i] = raw.charCodeAt(i);
+              parts.push(a); n++;
+              $('.bar i', meter).style.width = Math.round(n / s.parts * 100) + '%';
+              return step();
+            });
+          }
+          return Promise.resolve(step()).then(function () {
+            var file = new Blob(parts, { type: 'application/pdf' });
+            if (file.size !== s.size) throw new Error('The file did not arrive complete. Please try again.');
+            finish(file, s);
+          });
+        }).catch(function (e) {
+          busy = false; go.disabled = false; meter.hidden = true;
+          note.className = 'form-note error'; note.textContent = e.message;
+        });
+      });
+      function finish(file, s) {
+        var url = URL.createObjectURL(file), shareFile = null;
+        try { shareFile = new File([file], s.fileName, { type: 'application/pdf' }); } catch (e) { shareFile = null; }
+        var canShare = phone && shareFile && navigator.canShare && navigator.canShare({ files: [shareFile] });
+        say('Your file is here', 'Save it before you leave this page.');
+        box.innerHTML = '<p>Your browser should be saving <strong>' + esc(s.fileName) + '</strong> now. If nothing happened, press Save again. This works until you close the page.</p>' +
+          '<p class="row"><a class="btn" data-dl-save href="' + url + '" download="' + esc(s.fileName) + '">Save again</a>' + (canShare ? '<button class="btn ghost" type="button" data-dl-share>Save to Files or share</button>' : '') + '</p>' +
+          '<p class="eyebrow">To type in it</p><ul class="ticks"><li>Open the saved PDF in the free Adobe Acrobat Reader app, or in a PDF viewer that lets you fill in forms.</li><li>Tap a shaded space and type. Save before you close the file.</li></ul>';
+        busy = false;
+        $('[data-dl-save]', box).click();
+        if (canShare) $('[data-dl-share]', box).addEventListener('click', function () { navigator.share({ files: [shareFile] }).catch(function () { /* closed */ }); });
+        retry({ action: 'download-done', ticket: s.ticket }, 5).catch(function () { /* the link locks after a few starts */ });
+      }
+    }).catch(function (e) { say('We could not open this download', e.message); box.innerHTML = '<p>Need a hand?' + contact + '</p>'; box.hidden = false; });
   }
 
   // ----------------------------------------------------------------- wire
@@ -497,6 +587,7 @@
   pdp();
   forms();
   orderPage();
+  downloadPage();
   headerHeight();
   window.addEventListener('resize', headerHeight);
   quiz();

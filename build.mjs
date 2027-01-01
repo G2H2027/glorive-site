@@ -55,14 +55,15 @@ const FORMAT_ART = {
   'Journal': `<path d="M76 74h80a8 8 0 0 1 8 8v112a8 8 0 0 1-8 8H76z"/><path d="M86 74v128"/><path d="M104 104h44M104 120h36"/>`
 };
 function placeholder(p) {
-  const art = FORMAT_ART[p.format] || FORMAT_ART['Body Oil'];
+  const art = FORMAT_ART[p.format] || (isDigital(p) || /book|planner/i.test(p.format) ? FORMAT_ART.Journal : FORMAT_ART['Body Oil']);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><rect width="240" height="240" fill="#f6f0e6"/><circle cx="120" cy="132" r="78" fill="#efe5d5"/><g fill="none" stroke="#b8975a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${art}</g><text x="120" y="226" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="3" fill="#8a6a35">${esc((p.scent || p.name).toUpperCase())}</text></svg>`;
 }
 const RENDERS = path.join(root, 'assets/renders');
 const render = slug => (fs.existsSync(path.join(RENDERS, slug + '.webp')) ? `/assets/renders/${slug}.webp` : '');
 const productImages = p => (p.images && p.images.length ? p.images : [render(p.slug) || `/assets/ph/${p.slug}.svg`]);
 // book and journal covers are shown whole; bottle and jar photos fill their square
-const photoCls = p => (['Book', 'Journal'].includes(p.format) ? 'photo whole' : 'photo');
+const isDigital = p => p.variants.every(v => v.digital); // only sold as a download
+const photoCls = p => (['Book', 'Journal', 'Planner', 'Workbook'].includes(p.format) || isDigital(p) ? 'photo whole' : 'photo');
 const isImg = u => isPhoto(u) || /^\/assets\/renders\//.test(u || '');
 const scentImage = s => s.image || render(`${s.slug}-body-oil`) || '';
 
@@ -81,7 +82,7 @@ const scents = C.scents || [];
 const navCollections = collections.filter(c => c.kind === 'scents' || P.some(p => p.collections.includes(c.slug)));
 
 function header(current) {
-  const nav = [['/shop/', 'Shop All'], ...navCollections.filter(c => c.kind !== 'scents').slice(0, 5).map(c => [`/collections/${c.slug}/`, c.name.replace(' & Bundles', '')]),
+  const nav = [['/shop/', 'Shop All'], ...navCollections.filter(c => c.kind !== 'scents').slice(0, 6).map(c => [`/collections/${c.slug}/`, c.slug === 'digital-downloads' ? 'Downloads' : c.name.replace(' & Bundles', '')]),
     ...(scents.length ? [['/find-your-fragrance/', 'Find Your Scent']] : []), ['/about/', 'Our Story']];
   const li = nav.map(([h, l]) => `<li><a href="${h}"${current === h ? ' aria-current="page"' : ''}>${esc(l)}</a></li>`).join('');
   const drawer = `<ul><li><a href="/shop/">Shop All</a></li>${scents.length ? '<li><a href="/find-your-fragrance/">Find Your Scent</a></li>' : ''}${navCollections.map(c => `<li class="sub"><a href="/collections/${c.slug}/">${esc(c.name)}</a></li>`).join('')}<li><a href="/about/">Our Story</a></li><li><a href="/contact/">Contact</a></li><li><a href="/order-status/">Order Status</a></li></ul>`;
@@ -99,7 +100,7 @@ ${T.announcement ? `<div class="announce">${esc(T.announcement)}</div>` : ''}
       <button class="icon-btn" type="button" data-bag-open aria-controls="bag" aria-label="Open shopping bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="bag-count" data-bag-count></span></button>
     </div>
   </div>
-  <nav class="main-nav" aria-label="Main"><ul>${li}</ul></nav>
+  <nav class="main-nav${nav.length > 8 ? ' many' : ''}" aria-label="Main"><ul>${li}</ul></nav>
 </header>
 <nav class="drawer-nav" id="drawer-nav" aria-label="Menu">
   <div class="drawer-top"><img src="/assets/img/glorive-logo-160.png" alt="" width="160" height="172"><button class="icon-btn" type="button" data-menu-close aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -192,7 +193,7 @@ function card(p, { sizes = '(min-width:1100px) 25vw, (min-width:760px) 33vw, 50v
   const ims = productImages(p);
   const first = p.variants.find(v => v.available > 0) || p.variants[0];
   const out = !inStock(p);
-  const badge = out ? '<span class="badge out">Sold out</span>' : p.newArrival ? '<span class="badge">New</span>' : p.bestSeller ? '<span class="badge">Best seller</span>' : '';
+  const badge = out ? '<span class="badge out">Sold out</span>' : isDigital(p) ? '<span class="badge">Digital download</span>' : p.newArrival ? '<span class="badge">New</span>' : p.bestSeller ? '<span class="badge">Best seller</span>' : '';
   const media = isImg(ims[0])
     ? img(ims[0], `${p.name}`, { sizes, cls: photoCls(p), widths: [400, 800, 1200] }) + (ims[1] ? img(ims[1], '', { sizes, cls: `${photoCls(p)} alt`, widths: [400, 800, 1200] }) : '')
     : `<img src="${esc(ims[0])}" alt="${esc(p.name)}" width="240" height="240" loading="lazy">`;
@@ -216,7 +217,7 @@ function skuData(list) {
   const o = {};
   list.forEach(p => p.variants.forEach(v => {
     const im = productImages(p)[0];
-    o[v.sku] = { n: p.name, l: p.variants.length > 1 ? v.label : (v.size || ''), p: v.price, a: v.available, u: `/products/${p.slug}/`, i: isPhoto(im) ? sized(im, 200) : im };
+    o[v.sku] = { n: p.name, l: p.variants.length > 1 ? v.label : (v.size || ''), p: v.price, a: v.available, ...(v.digital ? { d: 1 } : {}), u: `/products/${p.slug}/`, i: isPhoto(im) ? sized(im, 200) : im };
   }));
   return o;
 }
@@ -433,6 +434,7 @@ if (scents.length) {
 }
 
 // PRODUCTS
+const DIGITAL_HELP = `<ul class="ticks"><li>Your download button appears right after checkout and in your order email.</li><li>Your purchase includes one download, so open the link on the phone or computer where you want to keep the file, and save it somewhere safe.</li><li>On a phone you get pages made for a small screen when a phone edition is available.</li><li>To type in it, open the saved PDF in the free Adobe Acrobat Reader app. Many phones and computers also let you type in their own PDF viewer.</li><li>Your copy is for your personal use. If something goes wrong with your file, write to us and we will help.</li></ul>`;
 for (const p of P) {
   const url = `/products/${p.slug}/`;
   const ims = productImages(p);
@@ -442,13 +444,15 @@ for (const p of P) {
   const notes = noteRows(p.notes);
   const main = isImg(ims[0]) ? img(ims[0], p.name, { eager: true, cls: photoCls(p), sizes: '(min-width:900px) 55vw, 100vw', widths: [600, 1000, 1600] }) : `<img src="${esc(ims[0])}" alt="${esc(p.name)}" width="240" height="240">`;
   const thumbs = ims.length > 1 ? `<div class="thumbs">${ims.map((u, i) => `<button type="button" data-thumb="${esc(sized(u, 1600))}" data-thumb-set="${esc([600, 1000, 1600].map(w => `${sized(u, w)} ${w}w`).join(', '))}" aria-label="Show photo ${i + 1}" aria-current="${i === 0}">${img(u, '', { widths: [200, 400], sizes: '20vw', w: 200, h: 200 })}</button>`).join('')}</div>` : '';
-  const sizeLabel = p.variants.length > 1 ? 'Size' : '';
+  const digital = isDigital(p), someDigital = p.variants.some(v => v.digital);
+  const sizeLabel = someDigital ? 'Format' : 'Size';
   const details = [
     ['Description', esc(p.description)],
     notes.length ? ['Fragrance notes', `<dl class="notes">${notes.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`] : null,
     p.ingredients ? ['Ingredients', esc(p.ingredients)] : null,
     p.directions ? ['How to use', esc(p.directions)] : null,
-    ['Shipping & returns', `${esc(truncate(T.shippingPolicy, 220))}\n<a class="link" href="/shipping-returns/">Full policy</a>`]
+    someDigital ? ['How the download works', DIGITAL_HELP] : null,
+    digital ? null : ['Shipping & returns', `${esc(truncate(T.shippingPolicy, 220))}\n<a class="link" href="/shipping-returns/">Full policy</a>`]
   ].filter(Boolean);
   const offers = p.variants.map(v => ({ '@type': 'Offer', sku: v.sku, price: v.price.toFixed(2), priceCurrency: 'USD', url: abs(url),
     availability: v.available > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', itemCondition: 'https://schema.org/NewCondition' }));
@@ -464,10 +468,10 @@ for (const p of P) {
     ${p.variants.length > 1 ? `<div class="pdp-block"><span class="label">${sizeLabel}</span><fieldset class="sizes"><legend class="sr-only">Choose a size</legend>${p.variants.map(v => `<label><input type="radio" name="pdp-size" value="${esc(v.sku)}" data-sku="${esc(v.sku)}"${v.sku === first.sku ? ' checked' : ''}${v.available > 0 ? '' : ' disabled'}><span>${esc(v.label)}</span></label>`).join('')}</fieldset></div>` : (first.size ? `<div class="pdp-block"><span class="label">Size</span>${esc(first.size)}</div>` : '')}
     <p class="stock" data-stock></p>
     <div class="buy-row">
-      <div class="qty"><button type="button" data-qty-step="-1" aria-label="Decrease quantity">−</button><input type="number" min="1" max="20" value="1" inputmode="numeric" data-qty aria-label="Quantity"><button type="button" data-qty-step="1" aria-label="Increase quantity">+</button></div>
+      <div class="qty" data-pdp-qty${first.digital ? ' hidden' : ''}><button type="button" data-qty-step="-1" aria-label="Decrease quantity">−</button><input type="number" min="1" max="20" value="1" inputmode="numeric" data-qty aria-label="Quantity"><button type="button" data-qty-step="1" aria-label="Increase quantity">+</button></div>
       <button class="btn" type="button" data-add="${esc(first.sku)}" data-pdp-add>Add to bag</button>
     </div>
-    <div class="assurances"><span>Handmade in small batches</span><span>Secure checkout by Stripe</span>${S.shipFreeOver ? `<span>Complimentary shipping over ${money(S.shipFreeOver)}</span>` : ''}</div>
+    <div class="assurances">${digital ? '<span>Download right after checkout</span><span>For phone, tablet and computer</span>' : '<span>Handmade in small batches</span>'}<span>Secure checkout by Stripe</span>${S.shipFreeOver && !digital ? `<span>Complimentary shipping over ${money(S.shipFreeOver)}</span>` : ''}</div>
     <div class="details">${details.map(([h, c], i) => `<details${i === 0 ? ' open' : ''}><summary>${h}</summary><div class="content">${c}</div></details>`).join('')}</div>
   </div>
 </div></div>
@@ -485,6 +489,10 @@ ${related.length ? section('You may also love', related, { cls: 'cream' }) : ''}
       { '@type': 'ListItem', position: 3, name: p.name, item: abs(url) }] }]
   }));
 }
+
+// DOWNLOAD (opened from the order email; the private link code is after the #, so it is never sent to GitHub)
+emit('/download/', page({ url: '/download/', title: 'Your Download', noindex: true, body: `<section class="page-head wrap"><p class="eyebrow">Digital download</p><h1 data-dl-title>Finding your file…</h1><p data-dl-lede></p></section>
+<div class="wrap narrow"><div class="receipt" data-dl hidden></div><noscript><p class="lede center">Please turn on JavaScript in your browser to download your file.</p></noscript></div>` }));
 
 // ABOUT
 emit('/about/', page({
@@ -551,9 +559,9 @@ fs.cpSync(path.join(root, 'assets'), path.join(out, 'assets'), { recursive: true
 fs.mkdirSync(path.join(out, 'assets/ph'), { recursive: true });
 for (const p of P) fs.writeFileSync(path.join(out, `assets/ph/${p.slug}.svg`), placeholder(p));
 const today = new Date().toISOString().slice(0, 10);
-const urls = [...files.keys()].filter(u => !['/cart/', '/order/', '/order-status/', '/404.html'].includes(u));
+const urls = [...files.keys()].filter(u => !['/cart/', '/order/', '/order-status/', '/download/', '/404.html'].includes(u));
 fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${esc(abs(u))}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
-fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nDisallow: /cart/\nDisallow: /order/\nDisallow: /order-status/\nSitemap: ${abs('/sitemap.xml')}\n`);
+fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nDisallow: /cart/\nDisallow: /order/\nDisallow: /order-status/\nDisallow: /download/\nSitemap: ${abs('/sitemap.xml')}\n`);
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 const host = new URL(SITE).host;
 if (!/github\.io$/.test(host) && host !== 'localhost') fs.writeFileSync(path.join(out, 'CNAME'), host + '\n');
