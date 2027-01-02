@@ -2291,13 +2291,57 @@
    "bestSeller": false,
    "newArrival": true,
    "sort": 999,
-   "popularity": 0,
+   "popularity": 1,
    "createdAt": "2027-01-02T01:20:15.433Z",
    "seoTitle": "",
    "seoDescription": "",
    "variants": [
     {
      "sku": "BFB-DIGITAL",
+     "label": "Digital download",
+     "size": "",
+     "price": 15,
+     "compareAt": 0,
+     "available": 1,
+     "digital": true
+    }
+   ]
+  },
+  {
+   "id": "P4AA5AAEC",
+   "slug": "the-hunger-journal-digital-edition",
+   "name": "The Hunger Journal: Digital Edition",
+   "scent": "",
+   "scentSlug": "",
+   "format": "",
+   "tagline": "",
+   "shortDescription": "A downloadable, typeable edition of The Hunger Journal for your computer, tablet or phone. This is not the printed book.",
+   "description": "This is the digital edition of The Hunger Journal. It is a file you download and type in. No printed book will be shipped.\n\nYou have felt the distance.\n\nThe Hunger Journal is a guided 21-day fasting and prayer companion for believers who are done going through the motions. Whether this is your first fast or a return to a practice you let go of, these pages meet you where you are. No performance is required, only honesty and hunger.\n\nInside you will find:\n\n21 days, each with a morning intention, a Scripture anchor, a prayer prompt, a craving log and an evening reflection\n3 weekly check-ins, each with a declaration for the days ahead\nThe Closing Altar, a written record of what God did\nA Find Your Day page, so one tap takes you back to any day you have written\nYou get one download. On a computer or tablet it is the full-size journal. On a phone you get an edition laid out for a small screen, with the same words and the same typing spaces.\n\nType in the shaded spaces and save the file each time. Your words stay in your own copy. Please open it in the free Adobe Acrobat Reader app, because other previews may not let you type or save.\n\nThis is a digital file (PDF) for personal use only. Prefer to write by hand? The printed journal is sold separately.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "",
+   "images": [
+    "https://lh3.googleusercontent.com/d/1LPUqJJcEBauOvnY8MW7p7lquZgRhf-oM"
+   ],
+   "collections": [
+    "gift-sets-bundles",
+    "digital-downloads"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": false,
+   "sort": 999,
+   "popularity": 0,
+   "createdAt": "2027-01-02T02:54:38.267Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "GHJ-DIGITAL",
      "label": "Digital download",
      "size": "",
      "price": 15,
