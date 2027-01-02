@@ -2350,6 +2350,48 @@
      "digital": true
     }
    ]
+  },
+  {
+   "id": "PADB16322",
+   "slug": "whole-from-within-digital-planner",
+   "name": "Whole From Within: Digital Planner",
+   "scent": "",
+   "scentSlug": "",
+   "format": "",
+   "tagline": "",
+   "shortDescription": "An undated twelve-week self-care planner you can download and type in on your computer, tablet or phone.",
+   "description": "This is a digital planner. It is a file you download and type in. No printed book will be shipped.\n\nCare that fits the day you are having.\n\nMost self-care plans are written for your best day. This one starts with the day you actually have. Each morning, ask one question: how much can I pour today? Choose a Sip of two minutes, a Cup of fifteen, or a Pitcher of an hour or more. Every size counts, and so does coming back after a week away.\n\nInside you will find:\n\n84 undated daily pages, each with its own small act of care\n12 weekly spreads for meals, movement, rest and time of your own\n18 worksheets for boundaries, screens, clutter and restoration\nA Five Wells check for body, heart, mind, spirit and self\nMonthly calendars, rhythm trackers and honest reviews\nThis planner is for reflection and personal organization. It does not give medical, nutritional or mental health advice.\n\nYou get one download. On a computer or tablet it is the full-size planner. On a phone you get an edition laid out for a small screen, with the same questions and the same typing spaces.\n\nType in the shaded spaces, tap to mark the boxes and circles, and save the file each time. Your words stay in your own copy. Please open it in the free Adobe Acrobat Reader app, because other previews may not let you type or save.\n\nThis is a digital file (PDF) for personal use only.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "",
+   "images": [],
+   "collections": [
+    "gift-sets-bundles",
+    "digital-downloads"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": false,
+   "sort": 999,
+   "popularity": 0,
+   "createdAt": "2027-01-02T03:12:47.931Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "WFW-DIGITAL",
+     "label": "Digital download",
+     "size": "",
+     "price": 15,
+     "compareAt": 0,
+     "available": 1,
+     "digital": true
+    }
+   ]
   }
  ],
  "testimonials": [],
