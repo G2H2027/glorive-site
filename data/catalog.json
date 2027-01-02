@@ -2262,6 +2262,50 @@
      "digital": false
     }
    ]
+  },
+  {
+   "id": "P1A09E3C3",
+   "slug": "built-for-breakthrough-digital-planner",
+   "name": "Built for Breakthrough Digital Planner",
+   "scent": "",
+   "scentSlug": "",
+   "format": "",
+   "tagline": "",
+   "shortDescription": "A guided, undated one year planner you can type in on your computer, tablet or phone.",
+   "description": "If you have started planners before and set them down, you are in the right place. Built for Breakthrough is a guided one year planner that breaks the year into four quarters, with every week on a single page. It is undated, so you can begin on any day you choose.\n\nInside you will find:\n\nBegin: a life assessment, personal values, a vision board, a time audit and a page for weighing your goals\nBuild: four quarters with goal plans, monthly calendars, habit trackers, 52 weekly pages and a review for every month and quarter\nBreakthrough: a year in review, a celebration page and a letter to the year ahead\nExtra pages for projects and your fullest days\nYou get one download. On a computer or tablet it is the full 156 page planner. On a phone you get an edition laid out for a small screen, with the same questions and typing spaces. Type in the shaded spaces, tap the boxes to check them off, and use the links at the foot of the pages to move between sections.\n\nThis is a digital file (PDF). Nothing will be shipped. For personal use only. We suggest opening it in the free Adobe Acrobat Reader app.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "",
+   "images": [
+    "https://lh3.googleusercontent.com/d/1bpgrXj1O2q1Lcrv0uMRj-8myZJ1fk6BP"
+   ],
+   "collections": [
+    "gift-sets-bundles",
+    "digital-downloads"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": true,
+   "sort": 999,
+   "popularity": 0,
+   "createdAt": "2027-01-02T01:20:15.433Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "BFB-DIGITAL",
+     "label": "Digital download",
+     "size": "",
+     "price": 15,
+     "compareAt": 0,
+     "available": 1,
+     "digital": true
+    }
+   ]
   }
  ],
  "testimonials": [],
