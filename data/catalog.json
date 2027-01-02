@@ -2117,7 +2117,7 @@
      "size": "",
      "price": 15,
      "compareAt": 0,
-     "available": 0,
+     "available": 2,
      "digital": false
     }
    ]
@@ -2158,9 +2158,9 @@
      "sku": "GSSTARVED",
      "label": "",
      "size": "",
-     "price": 25,
+     "price": 20,
      "compareAt": 0,
-     "available": 2,
+     "available": 5,
      "digital": false
     }
    ]
