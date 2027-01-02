@@ -90,6 +90,13 @@
    "description": "Thoughtful gifts for the women you love, and for yourself.",
    "image": "",
    "kind": "products"
+  },
+  {
+   "slug": "digital-downloads",
+   "name": "Digital Downloads",
+   "description": "Planners, journals and books to download and keep on your phone or computer.",
+   "image": "",
+   "kind": "products"
   }
  ],
  "scents": [
