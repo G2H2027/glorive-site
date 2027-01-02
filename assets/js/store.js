@@ -503,6 +503,7 @@
         (both ? '<fieldset class="dl-pick"><legend>Which edition would you like?</legend>' +
           '<label><input type="radio" name="dlv" value="phone"' + (phone ? ' checked' : '') + '><span><strong>Phone edition</strong><br>Larger words on pages made for a small screen</span></label>' +
           '<label><input type="radio" name="dlv" value="full"' + (phone ? '' : ' checked') + '><span><strong>Computer and tablet edition</strong><br>Full-size pages, also good for printing</span></label></fieldset>' : '') +
+        '<p class="dl-warn"><strong>Get the free Adobe Acrobat Reader app first.</strong> It lets you type in the file and keep what you write. Previews in email, messages and browsers may not. <a class="link" href="https://get.adobe.com/reader/" target="_blank" rel="noopener">Get Acrobat Reader</a></p>' +
         '<p>This link works for <strong>one download</strong>' + (both ? ' of one edition' : '') + '. Please use it on the device where you want to keep the file.</p>' +
         '<button class="btn block" type="button" data-dl-go>Download now</button><div class="ship-meter" data-dl-meter hidden><div class="bar"><i></i></div></div><p class="form-note" data-dl-note role="status"></p>';
       box.hidden = false;
@@ -541,7 +542,8 @@
         say('Your file is here', 'Save it before you leave this page.');
         box.innerHTML = '<p>Your browser should be saving <strong>' + esc(s.fileName) + '</strong> now. If nothing happened, press Save again. This works until you close the page.</p>' +
           '<p class="row"><a class="btn" data-dl-save href="' + url + '" download="' + esc(s.fileName) + '">Save again</a>' + (canShare ? '<button class="btn ghost" type="button" data-dl-share>Save to Files or share</button>' : '') + '</p>' +
-          '<p class="eyebrow">To type in it</p><ul class="ticks"><li>Open the saved PDF in the free Adobe Acrobat Reader app, or in a PDF viewer that lets you fill in forms.</li><li>Tap a shaded space and type. Save before you close the file.</li></ul>';
+          '<p class="eyebrow">If your file has spaces to type in</p><ul class="ticks"><li>' + (phone ? 'Find the PDF in your Files or Downloads app, press Share, and choose Acrobat.' : 'Find the PDF in your Downloads folder. Right-click it, choose Open with, and pick Adobe Acrobat Reader.') + ' <a class="link" href="https://get.adobe.com/reader/" target="_blank" rel="noopener">Get Acrobat Reader (free)</a></li>' +
+          '<li>Tap a shaded space and type your name. Save, close the file and open it again to check that it is there.</li><li>Always go back to that same file. Each copy keeps only the words typed into it.</li><li>Once a week, save an extra copy to iCloud Drive, Google Drive or OneDrive.</li></ul>';
         busy = false;
         $('[data-dl-save]', box).click();
         if (canShare) $('[data-dl-share]', box).addEventListener('click', function () { navigator.share({ files: [shareFile] }).catch(function () { /* closed */ }); });

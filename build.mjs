@@ -434,7 +434,7 @@ if (scents.length) {
 }
 
 // PRODUCTS
-const DIGITAL_HELP = `<ul class="ticks"><li>Your download button appears right after checkout and in your order email.</li><li>Your purchase includes one download, so open the link on the phone or computer where you want to keep the file, and save it somewhere safe.</li><li>On a phone you get pages made for a small screen when a phone edition is available.</li><li>To type in it, open the saved PDF in the free Adobe Acrobat Reader app. Many phones and computers also let you type in their own PDF viewer.</li><li>Your copy is for your personal use. If something goes wrong with your file, write to us and we will help.</li></ul>`;
+const DIGITAL_HELP = `<ul class="ticks"><li>Your download button appears right after checkout and in your order email.</li><li>Your purchase includes one download, so open the link on the phone or computer where you want to keep the file, and save it somewhere safe.</li><li>On a phone you get pages made for a small screen when a phone edition is available.</li><li>To type in a planner or journal and keep what you write, open the saved PDF in the free Adobe Acrobat Reader app. Previews in email, messages and browsers may not let you type or save.</li><li>Your words are kept in your own copy of the file, not on our website. Save each time, and keep a backup.</li><li>Your copy is for your personal use. If something goes wrong with your file, write to us and we will help.</li></ul>`;
 for (const p of P) {
   const url = `/products/${p.slug}/`;
   const ims = productImages(p);
