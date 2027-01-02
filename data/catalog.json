@@ -846,56 +846,6 @@
    ]
   },
   {
-   "id": "PSOOL",
-   "slug": "spiced-offering-body-oil",
-   "name": "Spiced Offering Body Oil",
-   "scent": "Spiced Offering",
-   "scentSlug": "spiced-offering",
-   "format": "Body Oil",
-   "tagline": "Warmth offered with an open heart.",
-   "shortDescription": "A silky body oil that leaves skin supple, nourished and delicately scented.",
-   "description": "Handmade in small batches, our body oil melts into the skin and lingers as a soft, personal fragrance. Make it part of a slow evening ritual: a few quiet minutes that are only yours.",
-   "notes": {
-    "top": "",
-    "heart": "",
-    "base": ""
-   },
-   "ingredients": "",
-   "directions": "Massage a few drops into warm, damp skin after bathing, paying extra attention to dry areas. Reapply as desired.",
-   "images": [],
-   "collections": [
-    "body-oils"
-   ],
-   "featured": false,
-   "bestSeller": false,
-   "newArrival": true,
-   "sort": 19,
-   "popularity": 0,
-   "createdAt": "2026-12-20T00:00:00.000Z",
-   "seoTitle": "",
-   "seoDescription": "",
-   "variants": [
-    {
-     "sku": "GSOOL4",
-     "label": "4 oz",
-     "size": "4 oz / 118 ml",
-     "price": 24.99,
-     "compareAt": 0,
-     "available": 0,
-     "digital": false
-    },
-    {
-     "sku": "GSOOL1",
-     "label": "1 oz",
-     "size": "1 oz / 30 ml",
-     "price": 10,
-     "compareAt": 0,
-     "available": 0,
-     "digital": false
-    }
-   ]
-  },
-  {
    "id": "PSEMS",
    "slug": "selah-body-mist",
    "name": "Selah Body Mist",
@@ -1260,56 +1210,6 @@
    ]
   },
   {
-   "id": "PSOMS",
-   "slug": "spiced-offering-body-mist",
-   "name": "Spiced Offering Body Mist",
-   "scent": "Spiced Offering",
-   "scentSlug": "spiced-offering",
-   "format": "Body Mist",
-   "tagline": "Warmth offered with an open heart.",
-   "shortDescription": "A light, airy body mist for a soft veil of fragrance throughout the day.",
-   "description": "Our body mist is made for the in-between moments: before you leave the house, after a long day, or whenever you need a breath of calm. Light enough to layer and lovely on its own.",
-   "notes": {
-    "top": "",
-    "heart": "",
-    "base": ""
-   },
-   "ingredients": "",
-   "directions": "Shake gently. Mist over skin, clothing or linens from 6 to 8 inches away. Reapply whenever you need a moment of calm.",
-   "images": [],
-   "collections": [
-    "body-mists"
-   ],
-   "featured": false,
-   "bestSeller": false,
-   "newArrival": false,
-   "sort": 28,
-   "popularity": 0,
-   "createdAt": "2026-12-20T00:00:00.000Z",
-   "seoTitle": "",
-   "seoDescription": "",
-   "variants": [
-    {
-     "sku": "GSOMS4",
-     "label": "4 oz",
-     "size": "4 oz / 118 ml",
-     "price": 24.99,
-     "compareAt": 0,
-     "available": 0,
-     "digital": false
-    },
-    {
-     "sku": "GSOMS1",
-     "label": "1 oz",
-     "size": "1 oz / 30 ml",
-     "price": 10,
-     "compareAt": 0,
-     "available": 0,
-     "digital": false
-    }
-   ]
-  },
-  {
    "id": "PSESC",
    "slug": "selah-sugar-scrub",
    "name": "Selah Sugar Scrub",
@@ -1649,47 +1549,6 @@
      "price": 24.99,
      "compareAt": 0,
      "available": 2,
-     "digital": false
-    }
-   ]
-  },
-  {
-   "id": "PSOSC",
-   "slug": "spiced-offering-sugar-scrub",
-   "name": "Spiced Offering Sugar Scrub",
-   "scent": "Spiced Offering",
-   "scentSlug": "spiced-offering",
-   "format": "Sugar Scrub",
-   "tagline": "Warmth offered with an open heart.",
-   "shortDescription": "A softening sugar scrub that polishes away dullness and leaves skin smooth.",
-   "description": "Our sugar scrub gently polishes and softens, leaving skin smooth and delicately scented. An unhurried ritual for the days you choose to care for yourself well.",
-   "notes": {
-    "top": "",
-    "heart": "",
-    "base": ""
-   },
-   "ingredients": "",
-   "directions": "On damp skin, massage a small amount in gentle circles, then rinse with warm water. Use two to three times a week. Take care: oils can make the shower floor slippery.",
-   "images": [],
-   "collections": [
-    "body-scrubs"
-   ],
-   "featured": false,
-   "bestSeller": false,
-   "newArrival": true,
-   "sort": 37,
-   "popularity": 0,
-   "createdAt": "2026-12-20T00:00:00.000Z",
-   "seoTitle": "",
-   "seoDescription": "",
-   "variants": [
-    {
-     "sku": "GSOSC",
-     "label": "4 oz",
-     "size": "4 oz / 113 g",
-     "price": 24.99,
-     "compareAt": 0,
-     "available": 0,
      "digital": false
     }
    ]
@@ -2039,47 +1898,6 @@
    ]
   },
   {
-   "id": "PSOSP",
-   "slug": "spiced-offering-soap",
-   "name": "Spiced Offering Soap",
-   "scent": "Spiced Offering",
-   "scentSlug": "spiced-offering",
-   "format": "Soap",
-   "tagline": "Warmth offered with an open heart.",
-   "shortDescription": "A handmade bar that cleanses gently and leaves a soft trace of fragrance.",
-   "description": "Each bar is handmade in small batches for a gentle, creamy lather and a soft trace of fragrance. A small luxury for every day.",
-   "notes": {
-    "top": "",
-    "heart": "",
-    "base": ""
-   },
-   "ingredients": "",
-   "directions": "Lather between wet hands or with a washcloth, cleanse, and rinse. Let the bar dry between uses so it lasts longer.",
-   "images": [],
-   "collections": [
-    "body-wash-soaps"
-   ],
-   "featured": false,
-   "bestSeller": false,
-   "newArrival": true,
-   "sort": 46,
-   "popularity": 0,
-   "createdAt": "2026-12-20T00:00:00.000Z",
-   "seoTitle": "",
-   "seoDescription": "",
-   "variants": [
-    {
-     "sku": "GSOSP",
-     "label": "Bar",
-     "size": "4 oz / 113 g",
-     "price": 5,
-     "compareAt": 0,
-     "available": 0,
-     "digital": false
-    }
-   ]
-  },
-  {
    "id": "PHJ",
    "slug": "the-hunger-journal",
    "name": "The Hunger Journal",
@@ -2368,7 +2186,9 @@
    },
    "ingredients": "",
    "directions": "",
-   "images": [],
+   "images": [
+    "https://lh3.googleusercontent.com/d/1YgqwtpNMPycOfQAMnVXvEvud6PDFlGdb"
+   ],
    "collections": [
     "gift-sets-bundles",
     "digital-downloads"
@@ -2384,6 +2204,48 @@
    "variants": [
     {
      "sku": "WFW-DIGITAL",
+     "label": "Digital download",
+     "size": "",
+     "price": 15,
+     "compareAt": 0,
+     "available": 1,
+     "digital": true
+    }
+   ]
+  },
+  {
+   "id": "P9EC15D12",
+   "slug": "the-art-of-nurturing-digital-journal",
+   "name": "The Art of Nurturing: Digital Journal",
+   "scent": "",
+   "scentSlug": "",
+   "format": "",
+   "tagline": "",
+   "shortDescription": "An undated twelve-week gratitude and reflection journal you can download and type in on your computer, tablet or phone.",
+   "description": "This is a digital journal. It is a file you download and type in. No printed book will be shipped.\n\nYour life is happening in the small hours: the first cup, the last lamp, everything in between.\n\nIn the morning, gather what is good and choose how to begin. In the evening, keep what mattered and set the rest down. All it asks is a few quiet minutes.\n\nInside you will find:\n\n84 days, with fresh questions every day\n12 weekly themes, from Arriving to Becoming\nA new affirmation every day and a small adventure every week\nWeekly and monthly reflections, milestones and open pages\nNo dates, so you can begin any morning you like\nThis journal is for personal reflection. It is not medical, psychological or other professional advice.\n\nYou get one download. On a computer or tablet it is the full-size journal. On a phone you get an edition laid out for a small screen, with the same questions and the same typing spaces.\n\nType in the shaded spaces, tap to mark the boxes and circles, and save the file each time. Your words stay in your own copy. Please open it in the free Adobe Acrobat Reader app, because other previews may not let you type or save.\n\nThis is a digital file (PDF) for personal use only.",
+   "notes": {
+    "top": "",
+    "heart": "",
+    "base": ""
+   },
+   "ingredients": "",
+   "directions": "",
+   "images": [],
+   "collections": [
+    "gift-sets-bundles",
+    "digital-downloads"
+   ],
+   "featured": false,
+   "bestSeller": false,
+   "newArrival": false,
+   "sort": 999,
+   "popularity": 0,
+   "createdAt": "2027-01-02T03:35:14.294Z",
+   "seoTitle": "",
+   "seoDescription": "",
+   "variants": [
+    {
+     "sku": "AON-DIGITAL",
      "label": "Digital download",
      "size": "",
      "price": 15,
